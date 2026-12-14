@@ -83,10 +83,9 @@ h1{font-size:34px;letter-spacing:-1.2px}
 <body>
 <header>
   <h1><img class="logo" src="logo.png" alt="ezWinner" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><span>ez<b>Winner</b></span></h1>
-  <div class="sub">Pronostics et Betcodes du jour</div>
+  <div class="sub">Montantes et Betcodes du jour</div>
   <div id="upd"></div>
 </header>
-<div class="sections" id="sections"></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <main id="list"><div class="msg">Chargement des pronostics…</div></main>
@@ -136,8 +135,8 @@ function toTickets(csv){
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 }
 
-let tickets = [], filtre = "all", section = "pronos";
-const isM = t => (t.type || "").toLowerCase().startsWith("montan");
+let tickets = [], filtre = "all", section = "montantes";
+const isM = () => true;
 const NBA_RE = /\b(nba|hawks|celtics|nets|hornets|bulls|cavaliers|cavs|mavericks|mavs|nuggets|pistons|warriors|rockets|pacers|clippers|lakers|grizzlies|heat|bucks|timberwolves|wolves|pelicans|knicks|thunder|magic|76ers|sixers|suns|blazers|trail blazers|raptors|jazz|wizards|san antonio|sacramento kings)\b/i;
 const SCORE_RE = /^\s*\d{1,2}\s*[-:–]\s*\d{1,2}\s*$/;
 const kind = t => {
@@ -151,7 +150,7 @@ const kind = t => {
   if(pr.length && pr.every(p => SCORE_RE.test(p))) return "score";
   return "pronos";
 };
-const sectionTickets = () => tickets.filter(t => kind(t) === section);
+const sectionTickets = () => tickets;
 const LABELS = {win:"Gagné", lose:"Perdu", wait:"En cours"};
 
 function fmtDate(d){
@@ -262,7 +261,7 @@ async function load(){
   }
   if(csv === null){ $("list").innerHTML = ""; $("list").appendChild(el("div", "msg", "Impossible de charger les pronostics. Vérifie ta connexion et réessaie.")); return; }
   tickets = toTickets(csv);
-  renderSections(); renderStats(); renderTabs(); renderList();
+  renderStats(); renderTabs(); renderList();
 }
 load();
 setInterval(load, 120000);
