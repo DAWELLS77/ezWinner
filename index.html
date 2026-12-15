@@ -219,7 +219,7 @@ function dayLabel(d){
 // Votes 👍 / 👎
 // Pour des compteurs partagés entre tous les utilisateurs, colle ici l'URL de ton Apps Script (voir votes-apps-script.gs).
 // Si vide : le vote est enregistré seulement sur l'appareil de l'utilisateur, sans compteur.
-const VOTE_URL = "";
+const VOTE_URL = "https://script.google.com/macros/s/AKfycbzW5mzya9n5XeHryRVjIlbDzieQcpgCbFnXvvHqk1Rf_2CWD3WLfVJw52uq_zhee25Oyg/exec";
 let myVotes = {}, counts = {};
 try { myVotes = JSON.parse(localStorage.getItem("ezw_votes") || "{}"); } catch(e){}
 const tid = t => (t.date || "") + "|" + (t.betcode || t.match1 || "");
