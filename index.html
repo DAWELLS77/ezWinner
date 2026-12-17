@@ -85,6 +85,25 @@ h1 b{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-ba
 .code{border:0;background:linear-gradient(135deg,var(--gold-hi),var(--gold-lo));color:#111;border-radius:10px;padding:10px 14px;font:inherit;text-align:right;box-shadow:0 4px 16px rgba(224,178,74,.3)}
 .code span{display:block;font-size:11px;color:rgba(0,0,0,.65);font-weight:600}
 .code b{font-size:18px;letter-spacing:1.5px;color:#111}
+.bet{display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;border-top:1px solid var(--line)}
+.bet .stk{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:32px;line-height:1}
+.bet .bc{flex:1;min-width:0}
+.bet .bc span{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}
+.bet .bc b{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:#fff}
+.bet .bc small{display:block;font-size:12px;margin-top:1px}
+.bet .bc.r{text-align:right}
+.bet.win{background:linear-gradient(90deg,rgba(34,197,94,.18),rgba(34,197,94,.05))}
+.bet.win .stk{background:rgba(34,197,94,.2);box-shadow:0 0 0 2px var(--win),0 0 22px rgba(34,197,94,.45);animation:pop 1.8s ease-in-out infinite}
+.bet.win .bc.r b,.bet.win .bc.r small{color:#5fe08f}
+.bet.lose{background:linear-gradient(90deg,rgba(239,68,68,.16),rgba(239,68,68,.04))}
+.bet.lose .stk{background:rgba(239,68,68,.2);box-shadow:0 0 0 2px var(--lose),0 0 18px rgba(239,68,68,.35);animation:sad 3s ease-in-out infinite}
+.bet.lose .bc.l b{text-decoration:line-through;text-decoration-color:var(--lose);color:#ff9a9a}
+.bet.lose .bc.r b,.bet.lose .bc.r small{color:#ff7d7d}
+.bet.wait .stk{background:rgba(224,178,74,.15);box-shadow:0 0 0 2px var(--gold);font-size:26px}
+.bet.wait .bc.r b{color:var(--gold-hi)}
+@keyframes pop{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.14) rotate(-8deg)}50%{transform:scale(1)}75%{transform:scale(1.14) rotate(8deg)}}
+@keyframes sad{0%,100%{transform:translateY(0)}50%{transform:translateY(3px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.bet .stk{animation:none!important}}
 .site{padding:10px 16px 12px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 
 .vote{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
@@ -169,6 +188,15 @@ const kind = t => {
   return "pronos";
 };
 const sectionTickets = () => tickets;
+// Mise utilisée quand la colonne « Mise » du Sheet est vide (mise supposée)
+const DEFAULT_MISE = 1000;
+const num = v => { const n = parseFloat(String(v || "").replace(/\s/g, "").replace(",", ".").replace(/[^\d.\-]/g, "")); return isNaN(n) ? 0 : n; };
+const fmt = n => n.toLocaleString("fr-FR", {maximumFractionDigits:2});
+function bilan(t){
+  const given = num(t.mise), mise = given > 0 ? given : DEFAULT_MISE, cote = num(t.cote);
+  const unit = given > 0 ? (t.mise || "").replace(/[\d\s.,\-]/g, "") : "";
+  return {mise, cote, gain: mise * cote, simu: !(given > 0), unit};
+}
 const LABELS = {win:"Gagné", lose:"Perdu", wait:"En cours"};
 
 function fmtDate(d){
@@ -180,10 +208,12 @@ function renderStats(){
   const T = sectionTickets();
   const w = T.filter(t => t.etat === "win").length;
   const l = T.filter(t => t.etat === "lose").length;
+  const net = T.reduce((a, t) => { const b = bilan(t); return t.etat === "win" ? a + b.gain - b.mise : t.etat === "lose" ? a - b.mise : a; }, 0);
   const rate = (w + l) ? Math.round(100 * w / (w + l)) + " %" : "–";
   const box = $("stats"); box.innerHTML = "";
-  [[rate, "Réussite"], [w, "Gagnés"], [l, "Perdus"], [T.length, "Tickets"]].forEach(([v, k], i) => {
+  [[rate, "Réussite"], [w, "Gagnés"], [l, "Perdus"], [(net > 0 ? "+" : "") + fmt(net), "Bilan"]].forEach(([v, k], i) => {
     const s = el("div", "stat c" + i); s.append(el("strong", "", v), el("span", "", k)); box.appendChild(s);
+    if(i === 3) s.firstChild.style.color = net > 0 ? "var(--win)" : net < 0 ? "var(--lose)" : "var(--ink)";
   });
 }
 
@@ -296,6 +326,17 @@ function renderList(){
     }
     f.append(c, a); s.appendChild(f);
     if(t.site) s.appendChild(el("div", "site", "À jouer sur " + t.site));
+    if(t.cote){
+      const b = bilan(t), u = b.unit ? " " + b.unit : "";
+      const bet = el("div", "bet " + t.etat);
+      const L = el("div", "bc l"); L.append(el("span", "", b.simu ? "Mise (simulée)" : "Mise"), el("b", "", fmt(b.mise) + u));
+      const R = el("div", "bc r");
+      if(t.etat === "win"){ R.append(el("span", "", "Gain encaissé"), el("b", "", fmt(b.gain) + u), el("small", "", "+" + fmt(b.gain - b.mise) + u + " de bénéfice")); }
+      else if(t.etat === "lose"){ R.append(el("span", "", "Mise perdue"), el("b", "", "−" + fmt(b.mise) + u)); }
+      else { R.append(el("span", "", "Gain potentiel"), el("b", "", fmt(b.gain) + u)); }
+      const stk = el("div", "stk", t.etat === "win" ? "😄" : t.etat === "lose" ? "😢" : "🤞");
+      bet.append(stk, L, R); s.appendChild(bet);
+    }
     box.appendChild(s);
   });
 }
