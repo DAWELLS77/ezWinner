@@ -82,6 +82,10 @@ h1 b{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-ba
 .cote b{font-size:28px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
 .acts{display:flex;gap:8px}
 .share{border:1px solid #4a3d1c;background:none;color:var(--gold-hi);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600}
+.acts.full{width:100%}
+.acts.full .code{flex:1;min-width:0}
+.go{flex:none;display:grid;place-items:center;width:54px;border:1px solid #4a3d1c;border-radius:10px;background:rgba(224,178,74,.1);color:var(--gold-hi);text-decoration:none;font-size:24px;line-height:1;transition:.15s}
+.go:active{transform:scale(.93)}
 .code{border:0;background:linear-gradient(135deg,var(--gold-hi),var(--gold-lo));color:#111;border-radius:10px;padding:10px 14px;font:inherit;text-align:right;box-shadow:0 4px 16px rgba(224,178,74,.3)}
 .code span{display:block;font-size:11px;color:rgba(0,0,0,.65);font-weight:600}
 .code b{font-size:18px;letter-spacing:1.5px;color:#111}
@@ -131,6 +135,10 @@ h1 b{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-ba
 <script>
 // Lien de ton Google Sheet publié (CSV)
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBVGQOquwmXm5NUR67Fms_-UuliwBz0SRYQY-7tkBt89rgG6YsS-pMrkP1boWEJFo7aEBkOGNGeMKq/pub?gid=0&single=true&output=csv";
+
+// Lien court : le Betcode est ajouté à la fin (ex. https://ks.gy/1KN00S905139)
+const BET_LINK = "https://ks.gy/1KN00S";
+const betUrl = c => BET_LINK + encodeURIComponent(c);
 
 const $ = id => document.getElementById(id);
 function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
@@ -280,7 +288,7 @@ function voteBar(t){
 }
 
 async function partager(t, ms, b){
-  const txt = "ezWinner\n" + ms.map(m => m[0] + " → " + m[1]).join("\n") + "\nCote : " + (t.cote || "–") + (t.betcode ? "\nBetcode : " + t.betcode + (t.site ? " (" + t.site + ")" : "") : "") + "\n" + location.href.split("#")[0];
+  const txt = "ezWinner\n" + ms.map(m => m[0] + " → " + m[1]).join("\n") + "\nCote : " + (t.cote || "–") + (t.betcode ? "\nBetcode : " + t.betcode + (t.site ? " (" + t.site + ")" : "") + "\n👉 " + betUrl(t.betcode) : "\n" + location.href.split("#")[0]);
   try {
     if(navigator.share) await navigator.share({title:"ezWinner", text:txt});
     else { await navigator.clipboard.writeText(txt); b.textContent = "Copié ✓"; setTimeout(() => b.textContent = "Partager", 1800); }
@@ -313,7 +321,7 @@ function renderList(){
     s.appendChild(el("div", "cut"));
     const f = el("div", "foot");
     const c = el("div", "cote"); c.append(el("span", "", "Cote totale"), el("b", "", t.cote || "–"));
-    const a = el("div", "acts");
+    const a = el("div", t.betcode ? "acts full" : "acts");
     const sh = el("button", "share", "Partager"); sh.onclick = () => partager(t, ms, sh); a.appendChild(sh);
     if(t.betcode){
       const b = el("button", "code"); b.append(el("span", "", "Betcode · toucher pour copier"), el("b", "", t.betcode));
@@ -323,6 +331,8 @@ function renderList(){
         setTimeout(() => b.firstChild.textContent = "Betcode · toucher pour copier", 1800);
       };
       a.appendChild(b);
+      const go = el("a", "go", "🌐"); go.href = betUrl(t.betcode); go.target = "_blank"; go.rel = "noopener";
+      go.setAttribute("aria-label", "Ouvrir le ticket sur le site"); a.appendChild(go);
     }
     f.append(c, a); s.appendChild(f);
     if(t.site) s.appendChild(el("div", "site", "À jouer sur " + t.site));
