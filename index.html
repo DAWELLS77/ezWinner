@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07070a">
+<meta name="description" content="ezWinner — pronostics sportifs du jour : montantes, betcodes, NBA et correct score. Statistiques de réussite et bilan en temps réel. 18+, joue avec modération.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ezWinner">
+<meta property="og:title" content="ezWinner — Pronostics sportifs du jour">
+<meta property="og:description" content="Montantes et betcodes du jour, statistiques de réussite et bilan en temps réel. 18+, joue avec modération.">
+<meta property="og:url" content="https://dawells77.github.io/ezWinner/">
+<meta property="og:image" content="https://dawells77.github.io/ezWinner/logo.png">
+<meta name="twitter:card" content="summary">
 <title>ezWinner</title>
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -15,6 +23,7 @@
   --win:#22c55e;--lose:#ef4444;--wait:#e0b24a
 }
 *{box-sizing:border-box;margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 body{
   background:radial-gradient(800px 380px at 50% -140px,rgba(224,178,74,.22) 0,transparent 70%),var(--bg);
   background-attachment:fixed;min-height:100vh;color:var(--ink);
@@ -162,7 +171,7 @@ h1 b,.cote b{background-size:220% 100%;animation:sheen 5s linear infinite}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ===== Partage (menu + image) & fond ===== */
-body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(rgba(7,7,10,.7),rgba(7,7,10,.88)),url(fond.jpg) center/cover no-repeat,url(fond.png) center/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(rgba(7,7,10,.7),rgba(7,7,10,.88)),url(fond.png) center/cover no-repeat}
 .ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both;transition:opacity .2s}
 .ov.out{opacity:0}
 .sheet{width:100%;max-width:560px;background:linear-gradient(180deg,#1a1710,#0e0e11);border:1px solid #3a3320;border-bottom:0;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:slideUp .3s cubic-bezier(.2,.9,.3,1) both}
@@ -174,7 +183,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .cancel{width:100%;border:0;background:none;color:var(--mute);padding:10px;font:inherit}
 @keyframes fade{from{opacity:0}}
 @keyframes slideUp{from{transform:translateY(100%)}}
-.shot{position:fixed;left:-9999px;top:0;width:430px;padding:22px 20px 18px;background:linear-gradient(rgba(7,7,10,.7),rgba(7,7,10,.88)),url(fond.jpg) center/cover,url(fond.png) center/cover,#07070a;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.shot{position:fixed;left:-9999px;top:0;width:430px;padding:22px 20px 18px;background:linear-gradient(rgba(7,7,10,.7),rgba(7,7,10,.88)),url(fond.png) center/cover,#07070a;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .shot *,.shot *::before,.shot *::after{animation:none!important;transition:none!important}
 .shot .slip{opacity:1;transform:none;margin:0}
 .shot .cote b{background:none;color:var(--gold-hi);filter:none}
@@ -334,8 +343,13 @@ let myVotes = {}, counts = {};
 try { myVotes = JSON.parse(localStorage.getItem("ezw_votes") || "{}"); } catch(e){}
 const tid = t => (t.date || "") + "|" + (t.betcode || t.match1 || "");
 
+const lastVoteAt = {};
 function vote(t, dir){
-  const id = tid(t), cur = myVotes[id] || 0, nxt = cur === dir ? 0 : dir;
+  const id = tid(t);
+  const now = Date.now();
+  if(now - (lastVoteAt[id] || 0) < 2000) return; // anti-clics répétés
+  lastVoteAt[id] = now;
+  const cur = myVotes[id] || 0, nxt = cur === dir ? 0 : dir;
   let du = 0, dd = 0;
   if(cur === 1) du--; if(cur === -1) dd--;
   if(nxt === 1) du++; if(nxt === -1) dd++;
