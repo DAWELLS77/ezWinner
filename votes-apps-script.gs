@@ -7,7 +7,8 @@
  * Coller l'URL obtenue dans VOTE_URL dans index.html.
  *
  * Protections :
- * - seules les variations -1, 0, +1 sont acceptées, jamais up et down ensemble
+ * - seules les variations -1, 0, +1 sont acceptées ; up et down ensemble
+ *   uniquement en sens inverse (-1/+1 ou +1/-1), cas du changement de vote
  * - identifiant de ticket limité en longueur et en caractères
  * - verrou LockService : pas d'écritures simultanées qui écrasent les compteurs
  * - les compteurs ne descendent jamais sous 0
@@ -52,7 +53,7 @@ function doPost(e) {
 
     var validDelta = function (n) { return n === -1 || n === 0 || n === 1; };
     if (!id || id.length > MAX_ID_LENGTH || /[\u0000-\u001f]/.test(id) ||
-        !validDelta(up) || !validDelta(down) || (up !== 0 && down !== 0)) {
+        !validDelta(up) || !validDelta(down) || (up !== 0 && up === down)) {
       return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'invalid' }))
         .setMimeType(ContentService.MimeType.JSON);
     }
