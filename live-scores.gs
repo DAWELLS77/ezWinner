@@ -41,18 +41,30 @@ function updateLiveScores() {
 
   var today = Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
   var yesterday = Utilities.formatDate(new Date(now.getTime() - 86400000), TZ, 'yyyy-MM-dd');
+  var tomorrow = Utilities.formatDate(new Date(now.getTime() + 86400000), TZ, 'yyyy-MM-dd');
 
   // Lignes à traiter : aujourd'hui / hier, avec des matchs, pas toutes FT.
+  // Demain aussi, mais uniquement tant qu'un score n'a pas encore son
+  // heure de coup d'envoi (🕐) : une fois les heures écrites, plus
+  // d'appel API pour demain, le quota reste préservé.
   var pending = [];
   for (var r = 1; r < values.length; r++) {
     var d = formatCellDate_(values[r][col['date']]);
-    if (d !== today && d !== yesterday) continue;
+    if (d !== today && d !== yesterday && d !== tomorrow) continue;
     var matches = [];
     for (var n = 1; n <= 4; n++) {
       var name = String(values[r][col['match' + n]] || '').trim();
       if (name) matches.push(n);
     }
     if (!matches.length) continue;
+    if (d === tomorrow) {
+      var needsHour = matches.some(function (n) {
+        var s = String(values[r][col['score' + n]] || '').trim();
+        return s === '' || s === 'Not started';
+      });
+      if (needsHour) pending.push({ row: r, date: d, matches: matches });
+      continue;
+    }
     var allFt = matches.every(function (n) {
       return /^FT/.test(String(values[r][col['score' + n]] || ''));
     });
@@ -66,7 +78,7 @@ function updateLiveScores() {
   // les appels toute la journée et épuiserait les 100 requêtes gratuites
   // (68 passages x 2 dates = 136 > 100).
   var fixturesByDate = {};
-  [today, yesterday].forEach(function (d) {
+  [today, yesterday, tomorrow].forEach(function (d) {
     if (d === yesterday && hour >= 12) return;
     if (pending.some(function (p) { return p.date === d; })) {
       fixturesByDate[d] = fetchFixtures_(key, d);
@@ -242,7 +254,15 @@ function scoreInfo_(fx, pickText, oldScore) {
   if (pick.twoUp && /2UP/.test(oldScore)) {
     return { text: oldScore, result: 'won' };
   }
-  if (st === 'NS' || st === 'TBD') return { text: 'Not started', result: 'pending' };
+  if (st === 'NS' || st === 'TBD') {
+    // Pas encore commencé : on affiche l'heure du coup d'envoi
+    // (heure d'Haïti) à la place de « Not started », dans la même
+    // petite case score du ticket.
+    var kickoff = fx.fixture.date
+      ? Utilities.formatDate(new Date(fx.fixture.date), TZ, "H'h'mm")
+      : '';
+    return { text: kickoff ? '🕐 ' + kickoff : 'Not started', result: 'pending' };
+  }
   if (['PST', 'CANC', 'ABD', 'WO', 'AWD'].indexOf(st) >= 0) {
     return { text: st, result: 'pending' };
   }
