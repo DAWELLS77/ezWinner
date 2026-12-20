@@ -1,0 +1,230 @@
+/**
+ * ezWinner — scores en direct automatiques (API-Football)
+ *
+ * Installation :
+ * 1. Ajouter ce fichier au projet Apps Script accroché à la feuille PRONOAPP.
+ * 2. Paramètres du projet > Propriétés du script : ajouter
+ *    API_FOOTBALL_KEY = <clé du dashboard api-football.com, Account > My Access>
+ * 3. Exécuter installLiveScoresTrigger() une fois et autoriser.
+ *
+ * Ensuite updateLiveScores() tourne toutes les 15 minutes : il lit les lignes
+ * du jour et de la veille non terminées, récupère les matchs via l'API
+ * (1 requête par date, uniquement s'il y a des matchs en attente et entre
+ * 7h et minuit heure locale, pour rester sous les 100 requêtes/jour gratuites),
+ * met à jour score1..score4 et le statut (En cours / Gagné / Perdu).
+ */
+
+var API_BASE = 'https://v3.football.api-sports.io';
+var TZ = 'America/Port-au-Prince';
+
+function installLiveScoresTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'updateLiveScores') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('updateLiveScores').timeBased().everyMinutes(15).create();
+}
+
+function updateLiveScores() {
+  var now = new Date();
+  var hour = Number(Utilities.formatDate(now, TZ, 'H'));
+  if (hour < 7) return; // nuit : pas d'appel API, on économise le quota
+
+  var key = PropertiesService.getScriptProperties().getProperty('API_FOOTBALL_KEY');
+  if (!key) { Logger.log('API_FOOTBALL_KEY manquante'); return; }
+
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var values = sheet.getDataRange().getValues();
+  var header = values[0].map(function (h) { return String(h).trim().toLowerCase(); });
+  var col = {};
+  header.forEach(function (h, i) { col[h] = i; });
+  if (col['date'] === undefined || col['match1'] === undefined) return;
+
+  var today = Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
+  var yesterday = Utilities.formatDate(new Date(now.getTime() - 86400000), TZ, 'yyyy-MM-dd');
+
+  // Lignes à traiter : aujourd'hui / hier, avec des matchs, pas toutes FT.
+  var pending = [];
+  for (var r = 1; r < values.length; r++) {
+    var d = formatCellDate_(values[r][col['date']]);
+    if (d !== today && d !== yesterday) continue;
+    var matches = [];
+    for (var n = 1; n <= 4; n++) {
+      var name = String(values[r][col['match' + n]] || '').trim();
+      if (name) matches.push(n);
+    }
+    if (!matches.length) continue;
+    var allFt = matches.every(function (n) {
+      return /^FT/.test(String(values[r][col['score' + n]] || ''));
+    });
+    if (!allFt) pending.push({ row: r, date: d, matches: matches });
+  }
+  if (!pending.length) return;
+
+  // Un appel API par date concernée.
+  var fixturesByDate = {};
+  [today, yesterday].forEach(function (d) {
+    if (pending.some(function (p) { return p.date === d; })) {
+      fixturesByDate[d] = fetchFixtures_(key, d);
+    }
+  });
+
+  pending.forEach(function (p) {
+    var fixtures = fixturesByDate[p.date] || [];
+    var results = []; // 'won' | 'lost' | 'pending' par match
+    p.matches.forEach(function (n) {
+      var matchName = String(values[p.row][col['match' + n]]);
+      var pick = String(values[p.row][col['prono' + n]] || '');
+      var oldScore = String(values[p.row][col['score' + n]] || '');
+      var fx = findFixture_(fixtures, matchName);
+      if (!fx) { results.push('pending'); return; }
+      var info = scoreInfo_(fx, pick, oldScore);
+      if (info.text && info.text !== oldScore) {
+        sheet.getRange(p.row + 1, col['score' + n] + 1).setValue(info.text);
+      }
+      results.push(info.result);
+    });
+    var statut = null;
+    if (results.indexOf('lost') >= 0) statut = 'Perdu';
+    else if (results.length && results.every(function (x) { return x === 'won'; })) statut = 'Gagné';
+    else statut = 'En cours';
+    if (col['statut'] !== undefined &&
+        String(values[p.row][col['statut']]) !== statut) {
+      sheet.getRange(p.row + 1, col['statut'] + 1).setValue(statut);
+    }
+  });
+}
+
+function fetchFixtures_(key, date) {
+  var url = API_BASE + '/fixtures?date=' + date + '&timezone=' + encodeURIComponent(TZ);
+  var resp = UrlFetchApp.fetch(url, {
+    headers: { 'x-apisports-key': key },
+    muteHttpExceptions: true
+  });
+  if (resp.getResponseCode() !== 200) {
+    Logger.log('API ' + resp.getResponseCode() + ' ' + resp.getContentText().slice(0, 200));
+    return [];
+  }
+  var data = JSON.parse(resp.getContentText());
+  if (data.errors && Object.keys(data.errors).length) {
+    Logger.log('API errors ' + JSON.stringify(data.errors));
+    return [];
+  }
+  return data.response || [];
+}
+
+function formatCellDate_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, TZ, 'yyyy-MM-dd');
+  return String(v || '').trim().slice(0, 10);
+}
+
+/* ---------- Correspondance des noms d'équipes ---------- */
+
+function normalize_(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\b(fc|cf|sc|ac|as|cd|ud|sd|rc|club|de|the|city|united|utd)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function teamScore_(a, b) {
+  var na = normalize_(a), nb = normalize_(b);
+  if (!na || !nb) return 0;
+  if (na === nb) return 100;
+  if (na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0) return 80;
+  var ta = na.split(' '), tb = nb.split(' ');
+  var common = ta.filter(function (t) { return t.length > 2 && tb.indexOf(t) >= 0; }).length;
+  if (!common) return 0;
+  return 40 + 20 * common;
+}
+
+function findFixture_(fixtures, matchName) {
+  var parts = matchName.split(/\s+-\s+/);
+  if (parts.length < 2) return null;
+  var home = parts[0], away = parts.slice(1).join(' - ');
+  var best = null, bestScore = 0;
+  fixtures.forEach(function (fx) {
+    var s = teamScore_(home, fx.teams.home.name) + teamScore_(away, fx.teams.away.name);
+    if (s > bestScore) { bestScore = s; best = fx; }
+  });
+  return bestScore >= 120 ? best : null;
+}
+
+/* ---------- Score + évaluation du prono ---------- */
+
+function parsePick_(pick) {
+  var p = String(pick || '').toUpperCase();
+  var twoUp = p.indexOf('2UP') >= 0;
+  var m = p.match(/(?:PICK\s*:?\s*)?(1X|X2|12|V1|V2|X|1|2)\b/);
+  var code = m ? m[1] : null;
+  if (code === 'V1') code = '1';
+  if (code === 'V2') code = '2';
+  var over = p.match(/PLUS DE\s*([0-9]+[.,][0-9]+)/);
+  var under = p.match(/MOINS DE\s*([0-9]+[.,][0-9]+)/);
+  var btts = /BTTS|LES DEUX.*MARQU/.test(p);
+  return {
+    code: code, twoUp: twoUp,
+    over: over ? Number(over[1].replace(',', '.')) : null,
+    under: under ? Number(under[1].replace(',', '.')) : null,
+    btts: btts
+  };
+}
+
+function pickWonAt_(pick, home, away) {
+  // true / false si tranché à ce score, null si inconnu (prono non reconnu)
+  if (pick.over !== null) return home + away > pick.over;
+  if (pick.under !== null) return home + away < pick.under;
+  if (pick.btts) return home > 0 && away > 0;
+  switch (pick.code) {
+    case '1': return home > away;
+    case '2': return away > home;
+    case 'X': return home === away;
+    case '1X': return home >= away;
+    case 'X2': return away >= home;
+    case '12': return home !== away;
+  }
+  return null;
+}
+
+function scoreInfo_(fx, pickText, oldScore) {
+  var st = fx.fixture.status.short;
+  var elapsed = fx.fixture.status.elapsed;
+  var home = fx.goals.home, away = fx.goals.away;
+  var pick = parsePick_(pickText);
+  var finished = ['FT', 'AET', 'PEN'].indexOf(st) >= 0;
+  var live = ['1H', 'HT', '2H', 'ET', 'BT', 'P', 'LIVE', 'INT'].indexOf(st) >= 0;
+
+  // 2UP déjà acquis lors d'un passage précédent : il reste acquis.
+  if (pick.twoUp && /2UP/.test(oldScore)) {
+    return { text: oldScore, result: 'won' };
+  }
+  if (st === 'NS' || st === 'TBD') return { text: 'Not started', result: 'pending' };
+  if (['PST', 'CANC', 'ABD', 'WO', 'AWD'].indexOf(st) >= 0) {
+    return { text: st, result: 'pending' };
+  }
+  if (home === null || away === null) return { text: oldScore, result: 'pending' };
+
+  // 2UP : avance de 2 buts de l'équipe choisie = gagné immédiatement.
+  if (pick.twoUp && live) {
+    var diff = pick.code === '1' ? home - away : pick.code === '2' ? away - home : 0;
+    if (diff >= 2) {
+      return { text: '2UP ' + home + ' - ' + away + ' 🟢', result: 'won' };
+    }
+  }
+
+  if (finished) {
+    var won = pickWonAt_(pick, home, away);
+    var emoji = won === null ? '' : won ? ' 🟢' : ' 🔴';
+    return {
+      text: 'FT ' + home + ' - ' + away + emoji,
+      result: won === null ? 'pending' : won ? 'won' : 'lost'
+    };
+  }
+  if (live) {
+    var label = st === 'HT' ? 'HT' : (elapsed ? elapsed + "'" : st);
+    return { text: label + ' ' + home + ' - ' + away, result: 'pending' };
+  }
+  return { text: oldScore, result: 'pending' };
+}
