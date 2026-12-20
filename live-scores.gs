@@ -144,6 +144,26 @@ function normalize_(s) {
 var QUALIFIERS_ = ['city', 'united', 'rovers', 'wanderers', 'albion',
                    'athletic', 'atletico', 'real'];
 
+// Orthographes différentes selon les sources : Neftchi/Neftci,
+// Bakou/Baku, Gabala/Qabala... Deux mots longs à 1 lettre près
+// comptent comme le même mot.
+function editDist1_(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  var i = 0, j = 0, diff = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else { i++; j++; }
+  }
+  return diff + (a.length - i) + (b.length - j) <= 1;
+}
+
+function tokenSimilar_(a, b) {
+  return a === b || (a.length >= 5 && b.length >= 5 && editDist1_(a, b));
+}
+
 function teamScore_(a, b) {
   var na = normalize_(a), nb = normalize_(b);
   if (!na || !nb) return 0;
@@ -155,7 +175,8 @@ function teamScore_(a, b) {
       !qa.some(function (t) { return qb.indexOf(t) >= 0; })) return 0;
   if (na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0) return 80;
   var common = ta.filter(function (t) {
-    return t.length > 2 && QUALIFIERS_.indexOf(t) < 0 && tb.indexOf(t) >= 0;
+    return t.length > 2 && QUALIFIERS_.indexOf(t) < 0 &&
+      tb.some(function (u) { return tokenSimilar_(t, u); });
   }).length;
   if (!common) return 0;
   return 40 + 20 * common;
