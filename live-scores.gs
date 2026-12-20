@@ -60,9 +60,14 @@ function updateLiveScores() {
   }
   if (!pending.length) return;
 
-  // Un appel API par date concernée.
+  // Un appel API par date concernée. La veille n'est revérifiée que le
+  // matin (rattrapage des matchs finis tard) : sinon, une ligne de la
+  // veille jamais « FT » (match reporté, nom non reconnu...) doublerait
+  // les appels toute la journée et épuiserait les 100 requêtes gratuites
+  // (68 passages x 2 dates = 136 > 100).
   var fixturesByDate = {};
   [today, yesterday].forEach(function (d) {
+    if (d === yesterday && hour >= 12) return;
     if (pending.some(function (p) { return p.date === d; })) {
       fixturesByDate[d] = fetchFixtures_(key, d);
     }
@@ -70,6 +75,9 @@ function updateLiveScores() {
 
   pending.forEach(function (p) {
     var fixtures = fixturesByDate[p.date] || [];
+    // Pas de données (API en erreur, quota, veille l'après-midi) :
+    // on ne touche à rien, surtout pas au statut déjà tranché.
+    if (!fixtures.length) return;
     var results = []; // 'won' | 'lost' | 'pending' par match
     p.matches.forEach(function (n) {
       var matchName = String(values[p.row][col['match' + n]]);
@@ -124,18 +132,31 @@ function normalize_(s) {
     .toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9 ]/g, ' ')
-    .replace(/\b(fc|cf|sc|ac|as|cd|ud|sd|rc|club|de|the|city|united|utd)\b/g, ' ')
+    .replace(/\b(fc|cf|sc|ac|as|cd|ud|sd|rc|club|de|the|utd)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+// Mots qui distinguent deux clubs d'une même ville / famille :
+// Manchester City ≠ Manchester United, Real Madrid ≠ Atlético Madrid.
+// Ils ne comptent pas comme point commun, et s'ils diffèrent des deux
+// côtés, ce n'est pas la même équipe.
+var QUALIFIERS_ = ['city', 'united', 'rovers', 'wanderers', 'albion',
+                   'athletic', 'atletico', 'real'];
 
 function teamScore_(a, b) {
   var na = normalize_(a), nb = normalize_(b);
   if (!na || !nb) return 0;
   if (na === nb) return 100;
-  if (na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0) return 80;
   var ta = na.split(' '), tb = nb.split(' ');
-  var common = ta.filter(function (t) { return t.length > 2 && tb.indexOf(t) >= 0; }).length;
+  var qa = ta.filter(function (t) { return QUALIFIERS_.indexOf(t) >= 0; });
+  var qb = tb.filter(function (t) { return QUALIFIERS_.indexOf(t) >= 0; });
+  if (qa.length && qb.length &&
+      !qa.some(function (t) { return qb.indexOf(t) >= 0; })) return 0;
+  if (na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0) return 80;
+  var common = ta.filter(function (t) {
+    return t.length > 2 && QUALIFIERS_.indexOf(t) < 0 && tb.indexOf(t) >= 0;
+  }).length;
   if (!common) return 0;
   return 40 + 20 * common;
 }
@@ -224,7 +245,19 @@ function scoreInfo_(fx, pickText, oldScore) {
   }
   if (live) {
     var label = st === 'HT' ? 'HT' : (elapsed ? elapsed + "'" : st);
-    return { text: label + ' ' + home + ' - ' + away, result: 'pending' };
+    var text = label + ' ' + home + ' - ' + away;
+    // Pronos déjà tranchés en plein match : plus de buts, plus de
+    // suspense. (Le 1X2, lui, peut toujours basculer.)
+    if (pick.over !== null && home + away > pick.over) {
+      return { text: text + ' 🟢', result: 'won' };
+    }
+    if (pick.under !== null && home + away > pick.under) {
+      return { text: text + ' 🔴', result: 'lost' };
+    }
+    if (pick.btts && home > 0 && away > 0) {
+      return { text: text + ' 🟢', result: 'won' };
+    }
+    return { text: text, result: 'pending' };
   }
   return { text: oldScore, result: 'pending' };
 }
