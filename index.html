@@ -15,6 +15,7 @@
 <title>ezWinner</title>
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --bg:#07070a;--bg2:#121215;--card:#101013;
@@ -542,14 +543,14 @@ function noticeBox(level, title, lines){
   return box;
 }
 
-// Icône + manifeste pour « Ajouter à l’écran d’accueil »
-(function(){
-  const icon = "https://dawells77.github.io/ezWinner/logo.png";
-  const m = {name:"ezWinner", short_name:"ezWinner", display:"standalone", background_color:"#07070a", theme_color:"#07070a", icons:[{src:icon, sizes:"512x512", type:"image/png"}]};
-  const l = el("link"); l.rel = "manifest"; l.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
-  document.head.appendChild(l);
-  const i = el("link"); i.rel = "icon"; i.href = icon; document.head.appendChild(i);
-})();
+// PWA : manifeste réel (manifest.webmanifest, lié dans le <head>) +
+// service worker pour l'installation sur Android. Enregistrement
+// défensif : un échec ne doit jamais casser l'app.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("service-worker.js").catch(() => {});
+  });
+}
 
 function parseCSV(t){
   const rows = []; let row = [], f = "", q = false;
