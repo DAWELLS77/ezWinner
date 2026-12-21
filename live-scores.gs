@@ -22,7 +22,7 @@
  * score1..score4 et le statut (En cours / Gagné / Perdu).
  */
 
-var ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
+var ESPN_BASE = 'https://site.web.api.espn.com/apis/site/v2/sports/soccer';
 var TZ = 'America/Port-au-Prince';
 
 // Slugs de ligues ESPN vérifiés le 2026-12-21 (HTTP 200, structure
@@ -146,7 +146,14 @@ function fetchEspnScoreboard_(slug, date) {
   var url = ESPN_BASE + '/' + slug + '/scoreboard?dates=' +
     date.replace(/-/g, '');
   try {
-    var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    var resp = UrlFetchApp.fetch(url, {
+      muteHttpExceptions: true,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+        'Accept': 'application/json',
+        'Referer': 'https://www.espn.com/'
+      }
+    });
     if (resp.getResponseCode() !== 200) {
       Logger.log('ESPN ' + slug + ' ' + resp.getResponseCode());
       return [];
