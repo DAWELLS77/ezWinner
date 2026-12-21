@@ -1,21 +1,45 @@
 /**
- * ezWinner — scores en direct automatiques (API-Football)
+ * ezWinner — scores en direct automatiques (ESPN, gratuit sans clé)
+ *
+ * Source : API publique ESPN (site.api.espn.com), NON officielle,
+ * gratuite et sans clé. Elle remplace API-Football (compte suspendu
+ * le 2026-12-21 malgré 0/100 requêtes utilisées). Couverture plus
+ * étroite qu'API-Football : les ligues mineures/exotiques peuvent
+ * être absentes. Dans ce cas le match reste introuvable et la ligne
+ * est laissée intacte — jamais de faux règlement.
  *
  * Installation :
- * 1. Ajouter ce fichier au projet Apps Script accroché à la feuille PRONOAPP.
- * 2. Paramètres du projet > Propriétés du script : ajouter
- *    API_FOOTBALL_KEY = <clé du dashboard api-football.com, Account > My Access>
- * 3. Exécuter installLiveScoresTrigger() une fois et autoriser.
+ * 1. Remplacer le contenu de LiveScores.gs par ce fichier.
+ * 2. Le déclencheur existant (toutes les 15 minutes) continue de
+ *    fonctionner ; sinon exécuter installLiveScoresTrigger() une fois.
+ * Aucune clé API requise.
  *
- * Ensuite updateLiveScores() tourne toutes les 15 minutes : il lit les lignes
- * du jour et de la veille non terminées, récupère les matchs via l'API
- * (1 requête par date, uniquement s'il y a des matchs en attente et entre
- * 7h et minuit heure locale, pour rester sous les 100 requêtes/jour gratuites),
- * met à jour score1..score4 et le statut (En cours / Gagné / Perdu).
+ * updateLiveScores() tourne toutes les 15 minutes entre 7h et minuit
+ * (heure d'Haïti) : il lit les lignes du jour et de la veille non
+ * terminées, cherche les matchs chez ESPN (d'abord le flux « all »,
+ * puis les ligues une à une seulement si des matchs restent
+ * introuvables, arrêt dès que tous sont trouvés), met à jour
+ * score1..score4 et le statut (En cours / Gagné / Perdu).
  */
 
-var API_BASE = 'https://v3.football.api-sports.io';
+var ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 var TZ = 'America/Port-au-Prince';
+
+// Slugs de ligues ESPN vérifiés le 2026-12-21 (HTTP 200, structure
+// valide). Ordre = probabilité dans les tickets, pour arrêter tôt.
+var ESPN_LEAGUES = [
+  'eng.1', 'eng.2', 'eng.3', 'eng.4', 'eng.5', 'eng.fa',
+  'eng.league_cup', 'por.1', 'esp.1', 'esp.2', 'ita.1', 'ita.2',
+  'ger.1', 'ger.2', 'fra.1', 'fra.2', 'ned.1', 'bel.1', 'sco.1',
+  'sco.2', 'tur.1', 'ksa.1', 'nga.1', 'uefa.champions',
+  'uefa.europa', 'uefa.europa.conf', 'esp.copa_del_rey',
+  'ita.coppa_italia', 'ger.dfb_pokal', 'fra.coupe_de_france',
+  'aut.1', 'sui.1', 'gre.1', 'cze.1', 'den.1', 'nor.1', 'swe.1',
+  'rus.1', 'bra.1', 'arg.1', 'uru.1', 'col.1', 'per.1', 'ecu.1',
+  'par.1', 'bol.1', 'ven.1', 'mex.1', 'usa.1', 'crc.1', 'hon.1',
+  'jam.1', 'jpn.1', 'aus.1', 'rsa.1', 'gha.1', 'ind.1', 'tha.1',
+  'chi.1'
+];
 
 function installLiveScoresTrigger() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
@@ -28,9 +52,6 @@ function updateLiveScores() {
   var now = new Date();
   var hour = Number(Utilities.formatDate(now, TZ, 'H'));
   if (hour < 7) return; // nuit : pas d'appel API, on économise le quota
-
-  var key = PropertiesService.getScriptProperties().getProperty('API_FOOTBALL_KEY');
-  if (!key) { Logger.log('API_FOOTBALL_KEY manquante'); return; }
 
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   var values = sheet.getDataRange().getValues();
@@ -72,17 +93,24 @@ function updateLiveScores() {
   }
   if (!pending.length) return;
 
-  // Un appel API par date concernée. La veille n'est revérifiée que le
-  // matin (rattrapage des matchs finis tard) : sinon, une ligne de la
-  // veille jamais « FT » (match reporté, nom non reconnu...) doublerait
-  // les appels toute la journée et épuiserait les 100 requêtes gratuites
-  // (68 passages x 2 dates = 136 > 100).
+  // Recherche ESPN par date. La veille n'est revérifiée que le matin
+  // (rattrapage des matchs finis tard), comme avant. Pour chaque
+  // date : flux « all » d'abord, puis les ligues une à une tant que
+  // des matchs cherchés restent introuvables (arrêt dès que tous
+  // sont trouvés). Pire cas : 1 + 59 appels par date et par passage,
+  // très loin du quota UrlFetchApp (~20 000/jour).
   var fixturesByDate = {};
   [today, yesterday, tomorrow].forEach(function (d) {
     if (d === yesterday && hour >= 12) return;
-    if (pending.some(function (p) { return p.date === d; })) {
-      fixturesByDate[d] = fetchFixtures_(key, d);
-    }
+    var rows = pending.filter(function (p) { return p.date === d; });
+    if (!rows.length) return;
+    var wanted = [];
+    rows.forEach(function (p) {
+      p.matches.forEach(function (n) {
+        wanted.push(String(values[p.row][col['match' + n]]));
+      });
+    });
+    fixturesByDate[d] = fetchFixturesEspn_(d, wanted);
   });
 
   pending.forEach(function (p) {
@@ -114,22 +142,89 @@ function updateLiveScores() {
   });
 }
 
-function fetchFixtures_(key, date) {
-  var url = API_BASE + '/fixtures?date=' + date + '&timezone=' + encodeURIComponent(TZ);
-  var resp = UrlFetchApp.fetch(url, {
-    headers: { 'x-apisports-key': key },
-    muteHttpExceptions: true
+function fetchEspnScoreboard_(slug, date) {
+  var url = ESPN_BASE + '/' + slug + '/scoreboard?dates=' +
+    date.replace(/-/g, '');
+  try {
+    var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) {
+      Logger.log('ESPN ' + slug + ' ' + resp.getResponseCode());
+      return [];
+    }
+    var data = JSON.parse(resp.getContentText());
+    return (data.events || []).map(espnEventToFixture_).filter(Boolean);
+  } catch (e) {
+    Logger.log('ESPN ' + slug + ' erreur ' + e);
+    return [];
+  }
+}
+
+function fetchFixturesEspn_(date, wantedNames) {
+  var seen = {};
+  var fixtures = [];
+  function add(list) {
+    list.forEach(function (fx) {
+      if (!seen[fx.id]) { seen[fx.id] = true; fixtures.push(fx); }
+    });
+  }
+  function allFound() {
+    return wantedNames.every(function (name) {
+      return !!findFixture_(fixtures, name);
+    });
+  }
+  add(fetchEspnScoreboard_('all', date));
+  for (var i = 0; i < ESPN_LEAGUES.length && !allFound(); i++) {
+    add(fetchEspnScoreboard_(ESPN_LEAGUES[i], date));
+  }
+  return fixtures;
+}
+
+// Convertit un événement ESPN vers la structure interne historique
+// (celle d'API-Football) pour conserver correspondance et règlement.
+function espnEventToFixture_(ev) {
+  var comp = (ev.competitions || [])[0];
+  if (!comp || !comp.competitors) return null;
+  var home = null, away = null;
+  comp.competitors.forEach(function (c) {
+    if (c.homeAway === 'home') home = c;
+    else if (c.homeAway === 'away') away = c;
   });
-  if (resp.getResponseCode() !== 200) {
-    Logger.log('API ' + resp.getResponseCode() + ' ' + resp.getContentText().slice(0, 200));
-    return [];
+  if (!home || !away) return null;
+  var type = (ev.status && ev.status.type) || {};
+  var name = String(type.name || '');
+  var short;
+  if (name.indexOf('POSTPONED') >= 0) short = 'PST';
+  else if (name.indexOf('CANCEL') >= 0) short = 'CANC';
+  else if (name.indexOf('ABANDON') >= 0) short = 'ABD';
+  else if (name.indexOf('HALFTIME') >= 0) short = 'HT';
+  else if (name.indexOf('FIRST_HALF') >= 0) short = '1H';
+  else if (name.indexOf('SECOND_HALF') >= 0) short = '2H';
+  else if (name.indexOf('EXTRA_TIME') >= 0 || name.indexOf('OVERTIME') >= 0) short = 'ET';
+  else if (name.indexOf('PENALT') >= 0 || name.indexOf('SHOOTOUT') >= 0) short = 'P';
+  else if (name.indexOf('FINAL_AET') >= 0) short = 'AET';
+  else if (name.indexOf('FINAL_PEN') >= 0) short = 'PEN';
+  else if (type.completed || type.state === 'post') short = 'FT';
+  else if (type.state === 'in') short = 'LIVE';
+  else short = 'NS';
+  var clock = String((ev.status && ev.status.displayClock) || '');
+  var elapsed = parseInt(clock, 10);
+  function goals(c) {
+    if (short === 'NS') return null;
+    var g = parseInt(c.score, 10);
+    return isNaN(g) ? null : g;
   }
-  var data = JSON.parse(resp.getContentText());
-  if (data.errors && Object.keys(data.errors).length) {
-    Logger.log('API errors ' + JSON.stringify(data.errors));
-    return [];
-  }
-  return data.response || [];
+  return {
+    id: String(ev.id),
+    teams: {
+      home: { name: home.team.displayName },
+      away: { name: away.team.displayName }
+    },
+    goals: { home: goals(home), away: goals(away) },
+    fixture: {
+      date: ev.date,
+      status: { short: short, elapsed: isNaN(elapsed) ? null : elapsed }
+    }
+  };
 }
 
 function formatCellDate_(v) {
