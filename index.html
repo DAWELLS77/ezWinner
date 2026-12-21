@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07070a">
-<meta name="description" content="ezWinner — pronostics sportifs du jour : montantes, BIG TIKETS et betcodes. Statistiques de réussite et bilan en temps réel. 18+, joue avec modération.">
+<meta name="description" content="ezWinner — pronostics sportifs du jour : montantes, BIG TIKETS, NBA, correct score et betcodes. Statistiques de réussite et bilan en temps réel. 18+, joue avec modération.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ezWinner">
 <meta property="og:title" content="ezWinner — Pronostics sportifs du jour">
@@ -394,6 +394,8 @@ details.xgdetails[open] summary::after{content:"−"}
   <nav id="mainMenu" class="mainmenu" aria-label="Navigation principale" hidden>
     <button class="menu-item" type="button" data-view="pronostics"><span class="mi">🏆</span><span class="mc"><b>Pronostics</b><small>Montantes et scores en direct</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bigtikets"><span class="mi">🔥</span><span class="mc"><b>BIG TIKETS</b><small>Combinés risqués : week-end, LDC et Europa League</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="nba"><span class="mi">🏀</span><span class="mc"><b>NBA</b><small>Tickets basket et scores en direct</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="correct-score"><span class="mi">🎯</span><span class="mc"><b>Correct score</b><small>Scores exacts foot, réglés au coup de sifflet</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="analyser"><span class="mi">📊</span><span class="mc"><b>Analyser xG</b><small>Meilleurs écarts, probabilités et value des cotes</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
@@ -428,6 +430,32 @@ details.xgdetails[open] summary::after{content:"−"}
   <div class="filter-label">Statut</div>
   <div class="tabs" id="bigtabs" aria-label="Filtrer les BIG TIKETS par statut"></div>
   <main id="biglist"><div class="msg">Chargement des BIG TIKETS…</div></main>
+</section>
+
+<section id="screen-nba" class="screen" data-screen="nba" hidden>
+  <div class="screen-head">
+    <div class="eyebrow">Basket, la nuit</div>
+    <h2>NBA</h2>
+    <p>Les tickets NBA de la nuit : vainqueur, handicap ou total de points. Scores en direct quart-temps par quart-temps, réglés automatiquement à la fin du match.</p>
+    <div id="nbaupd" aria-live="polite"></div>
+  </div>
+  <div class="stats" id="nbastats" aria-label="Statistiques NBA"></div>
+  <div class="filter-label">Statut</div>
+  <div class="tabs" id="nbatabs" aria-label="Filtrer les tickets NBA par statut"></div>
+  <main id="nbalist"><div class="msg">Chargement des tickets NBA…</div></main>
+</section>
+
+<section id="screen-correct-score" class="screen" data-screen="correct-score" hidden>
+  <div class="screen-head">
+    <div class="eyebrow">Le score exact</div>
+    <h2>Correct score</h2>
+    <p>Les pronos de score exact : le ticket ne passe que si le score final est exactement celui annoncé. Scores en direct, règlement automatique au coup de sifflet final.</p>
+    <div id="csupd" aria-live="polite"></div>
+  </div>
+  <div class="stats" id="csstats" aria-label="Statistiques Correct score"></div>
+  <div class="filter-label">Statut</div>
+  <div class="tabs" id="cstabs" aria-label="Filtrer les tickets Correct score par statut"></div>
+  <main id="cslist"><div class="msg">Chargement des tickets Correct score…</div></main>
 </section>
 
 <section id="screen-analyser" class="screen" data-screen="analyser" hidden>
@@ -491,6 +519,13 @@ const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBVGQOquwmXm5N
 // du même classeur PRONOAPP (voir BIG-TIKETS-FEUILLE.md). Tant qu'elle
 // est vide, l'écran affiche proprement « Aucun BIG TIKET pour le moment ».
 const BIG_TICKETS_CSV_URL = "";
+
+// NBA / Correct score : coller ici les URL CSV publiées des onglets
+// « NBA » et « Correct score » du même classeur PRONOAPP (mêmes
+// en-têtes que la montante). Tant qu'elles sont vides, les écrans
+// affichent proprement « Aucun ticket pour le moment ».
+const NBA_CSV_URL = "";
+const CORRECT_SCORE_CSV_URL = "";
 
 // Lien court : le Betcode est ajouté à la fin (ex. https://ks.gy/1KN00S905139)
 const BET_LINK = "https://ks.gy/1KN00S";
@@ -711,7 +746,7 @@ function ticketCard(t, delay){
     for(let n = 1; n <= 20; n++) if(t["match" + n]) ms.push([t["match" + n], t["prono" + n] || "–", t["score" + n] || ""]);
     const s = el("article", "slip " + t.etat); s.style.animationDelay = Math.min(delay || 0, 10) * 60 + "ms";
     const top = el("div", "top");
-    top.append(el("span", "", t._source === "big" ? "BIG TIKET" + (t.titre ? " · " + t.titre : "") + " · " + ms.length + " matchs" : kind(t) === "montantes" ? "Montante · " + (t.palier || "Cote " + (t.cote || "?")) : (ms.length > 1 ? "Combiné · " + ms.length + " matchs" : "Simple")), el("span", "badge " + t.etat, LABELS[t.etat]));
+    top.append(el("span", "", t._source === "big" ? "BIG TIKET" + (t.titre ? " · " + t.titre : "") + " · " + ms.length + " matchs" : t._source === "nba" ? "NBA · " + ms.length + " match" + (ms.length > 1 ? "s" : "") : t._source === "correct" ? "Correct score · " + ms.length + " match" + (ms.length > 1 ? "s" : "") : kind(t) === "montantes" ? "Montante · " + (t.palier || "Cote " + (t.cote || "?")) : (ms.length > 1 ? "Combiné · " + ms.length + " matchs" : "Simple")), el("span", "badge " + t.etat, LABELS[t.etat]));
     s.appendChild(top);
     ms.forEach((m, i) => {
       const r = el("div", "row"), l = el("div", "l");
@@ -768,51 +803,65 @@ function renderList(){
   renderTicketItems($("list"), items, "Aucun ticket dans cette catégorie pour le moment.");
 }
 
-// ===== BIG TIKETS (feuille séparée, combinés multi-matchs) =====
-let bigTickets = [], bigFiltre = "all", bigLoaded = false;
-function renderBigStats(){
-  const w = bigTickets.filter(t => t.etat === "win").length;
-  const l = bigTickets.filter(t => t.etat === "lose").length;
-  const net = bigTickets.reduce((a, t) => { const b = bilan(t); return t.etat === "win" ? a + b.gain - b.mise : t.etat === "lose" ? a - b.mise : a; }, 0);
-  const box = $("bigstats"); box.innerHTML = "";
+// ===== Sections à feuille dédiée : BIG TIKETS, NBA, Correct score =====
+// Même mécanique pour les trois : CSV publié d'un onglet PRONOAPP,
+// cartes tickets réutilisées, stats + filtre par statut, cache local.
+// URL vide = repli propre « Aucun ticket pour le moment », sans erreur.
+const SHEET_SECTIONS = {
+  big:     { url: () => BIG_TICKETS_CSV_URL,     cache: "ezw_big_csv",     stats: "bigstats", tabs: "bigtabs", list: "biglist", upd: "bigupd", empty: "Aucun BIG TIKET pour le moment.",            loadError: "Impossible de charger les BIG TIKETS. Vérifie ta connexion et réessaie." },
+  nba:     { url: () => NBA_CSV_URL,             cache: "ezw_nba_csv",     stats: "nbastats", tabs: "nbatabs", list: "nbalist", upd: "nbaupd", empty: "Aucun ticket NBA pour le moment.",          loadError: "Impossible de charger les tickets NBA. Vérifie ta connexion et réessaie." },
+  correct: { url: () => CORRECT_SCORE_CSV_URL,   cache: "ezw_correct_csv", stats: "csstats",  tabs: "cstabs",  list: "cslist",  upd: "csupd",  empty: "Aucun ticket Correct score pour le moment.", loadError: "Impossible de charger les tickets Correct score. Vérifie ta connexion et réessaie." }
+};
+const sheetState = {};
+Object.keys(SHEET_SECTIONS).forEach(k => { sheetState[k] = { tickets: [], filtre: "all", loaded: false }; });
+
+function renderSheetStats(key){
+  const cfg = SHEET_SECTIONS[key], T = sheetState[key].tickets;
+  const w = T.filter(t => t.etat === "win").length;
+  const l = T.filter(t => t.etat === "lose").length;
+  const net = T.reduce((a, t) => { const b = bilan(t); return t.etat === "win" ? a + b.gain - b.mise : t.etat === "lose" ? a - b.mise : a; }, 0);
+  const box = $(cfg.stats); box.innerHTML = "";
   [[(w + l) ? Math.round(100 * w / (w + l)) + " %" : "–", "Réussite"], [w, "Gagnés"], [l, "Perdus"], [(net > 0 ? "+" : "") + fmt(net), "Bilan"]].forEach(([v, k], i) => {
     const s = el("div", "stat c" + i); s.append(el("strong", "", String(v)), el("span", "", k)); box.appendChild(s);
   });
 }
-function renderBigTabs(){
-  const box = $("bigtabs"); box.innerHTML = "";
+function renderSheetTabs(key){
+  const cfg = SHEET_SECTIONS[key], st = sheetState[key];
+  const box = $(cfg.tabs); box.innerHTML = "";
   [["all","Tous"],["wait","En cours"],["win","Gagnés"],["lose","Perdus"]].forEach(([k, n]) => {
-    const b = el("button", k === bigFiltre ? "on" : "", n);
-    b.onclick = () => { bigFiltre = k; renderBigTabs(); renderBigList(); };
+    const b = el("button", k === st.filtre ? "on" : "", n);
+    b.onclick = () => { st.filtre = k; renderSheetTabs(key); renderSheetList(key); };
     box.appendChild(b);
   });
 }
-function renderBigList(){
-  renderTicketItems($("biglist"), bigTickets.filter(t => bigFiltre === "all" || t.etat === bigFiltre), "Aucun BIG TIKET pour le moment.");
+function renderSheetList(key){
+  const cfg = SHEET_SECTIONS[key], st = sheetState[key];
+  renderTicketItems($(cfg.list), st.tickets.filter(t => st.filtre === "all" || t.etat === st.filtre), cfg.empty);
 }
-async function loadBigTickets(){
-  if(!BIG_TICKETS_CSV_URL){
-    bigTickets = []; renderBigStats(); renderBigTabs(); renderBigList(); return;
+async function loadSheetSection(key){
+  const cfg = SHEET_SECTIONS[key], st = sheetState[key], url = cfg.url();
+  if(!url){
+    st.tickets = []; renderSheetStats(key); renderSheetTabs(key); renderSheetList(key); return;
   }
   let csv = null;
   try {
-    const sep = BIG_TICKETS_CSV_URL.includes("?") ? "&" : "?";
-    const r = await fetch(BIG_TICKETS_CSV_URL + sep + "t=" + Date.now());
+    const sep = url.includes("?") ? "&" : "?";
+    const r = await fetch(url + sep + "t=" + Date.now());
     if(!r.ok) throw new Error(r.status);
     csv = await r.text();
-    $("bigupd").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
-    try { localStorage.setItem("ezw_big_csv", csv); } catch(e){}
+    $(cfg.upd).textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+    try { localStorage.setItem(cfg.cache, csv); } catch(e){}
   } catch(e){
-    try { csv = localStorage.getItem("ezw_big_csv"); } catch(e2){}
+    try { csv = localStorage.getItem(cfg.cache); } catch(e2){}
   }
   if(csv === null){
-    $("biglist").innerHTML = "";
-    $("biglist").appendChild(el("div", "msg", "Impossible de charger les BIG TIKETS. Vérifie ta connexion et réessaie."));
-    renderBigStats(); renderBigTabs(); return;
+    $(cfg.list).innerHTML = "";
+    $(cfg.list).appendChild(el("div", "msg", cfg.loadError));
+    renderSheetStats(key); renderSheetTabs(key); return;
   }
-  bigTickets = toTickets(csv).map(t => { t._source = "big"; return t; });
-  renderBigStats(); renderBigTabs(); renderBigList();
-  if(VOTE_URL) fetch(VOTE_URL + "?t=" + Date.now()).then(r => r.json()).then(j => { counts = j || {}; renderBigList(); }).catch(() => {});
+  st.tickets = toTickets(csv).map(t => { t._source = key; return t; });
+  renderSheetStats(key); renderSheetTabs(key); renderSheetList(key);
+  if(VOTE_URL) fetch(VOTE_URL + "?t=" + Date.now()).then(r => r.json()).then(j => { counts = j || {}; renderSheetList(key); }).catch(() => {});
 }
 
 async function load(){
@@ -834,7 +883,7 @@ async function load(){
 
 // ===== Analyser xG (données via Apps Script, clé PitchAPI côté serveur) =====
 let xgLoaded = false, xgHistoryLoaded = false, currentView = "pronostics";
-const VIEWS = ["pronostics", "bigtikets", "analyser", "ticket", "bankroll", "historique"];
+const VIEWS = ["pronostics", "bigtikets", "nba", "correct-score", "analyser", "ticket", "bankroll", "historique"];
 function setMenu(open){
   $("mainMenu").hidden = !open;
   $("menuBtn").setAttribute("aria-expanded", String(open));
@@ -851,7 +900,8 @@ function showView(v, pushHash = true){
   });
   setMenu(false);
   if(pushHash && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
-  if(v === "bigtikets" && !bigLoaded){ bigLoaded = true; loadBigTickets(); }
+  const sheetKey = {bigtikets: "big", nba: "nba", "correct-score": "correct"}[v];
+  if(sheetKey && !sheetState[sheetKey].loaded){ sheetState[sheetKey].loaded = true; loadSheetSection(sheetKey); }
   if(v === "analyser" && !xgLoaded){ xgLoaded = true; loadXg(); }
   if(v === "historique" && !xgHistoryLoaded){ xgHistoryLoaded = true; loadXgHistory(); }
   window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
@@ -1263,7 +1313,10 @@ renderSections(); renderTabs(); renderTicket(); renderBank();
 showView(location.hash.slice(1) || "pronostics", false);
 
 load();
-setInterval(load, 120000);
+setInterval(() => {
+  load();
+  Object.keys(SHEET_SECTIONS).forEach(k => { if(sheetState[k].loaded && SHEET_SECTIONS[k].url()) loadSheetSection(k); });
+}, 120000);
 document.addEventListener("click", e => {
   const k = e.target.closest(".bet.win .stk"); if(!k) return;
   const r = k.getBoundingClientRect();
