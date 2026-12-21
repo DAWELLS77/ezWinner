@@ -4,20 +4,25 @@
  * - Cache versionné : bumper CACHE_VERSION à CHAQUE publication qui
  *   change le code livré, sinon le correctif reste invisible sur le
  *   téléphone.
- * - Précache tout-ou-rien : si un fichier de l'app shell échoue,
- *   l'installation avorte et le cache incomplet est supprimé — jamais
- *   de shell mélangé entre deux versions.
+ * - Précache : fichiers critiques (./, index.html, manifeste) en
+ *   tout-ou-rien — si l'un échoue, l'installation avorte et le cache
+ *   incomplet est supprimé. Fichiers non critiques (icônes, fond)
+ *   précachés un par un, échecs individuels tolérés : un 404 pendant
+ *   une fenêtre de déploiement ne doit jamais empêcher le service
+ *   worker (et donc l'installabilité PWA) de s'installer.
  * - Scores jamais périmés : docs.google.com (CSV PRONOAPP) et
  *   script.google.com (votes, xG, historique) vont TOUJOURS au réseau,
  *   sans lecture ni écriture de cache.
  * - index.html en network-first (repli cache hors ligne) ; images
  *   statiques en cache-first.
  */
-const CACHE_VERSION = "ezwinner-v2";
-const APP_SHELL = [
+const CACHE_VERSION = "ezwinner-v3";
+const APP_SHELL_CRITICAL = [
   "./",
   "index.html",
-  "manifest.webmanifest",
+  "manifest.webmanifest"
+];
+const APP_SHELL_OPTIONAL = [
   "logo.png",
   "icon-maskable-512.png",
   "fond.webp"
@@ -27,13 +32,17 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
     try {
-      // addAll est atomique : un seul échec rejette tout le lot.
-      await cache.addAll(APP_SHELL);
+      // addAll est atomique : un seul échec critique rejette le lot.
+      await cache.addAll(APP_SHELL_CRITICAL);
     } catch (err) {
       // Ne pas laisser un shell incomplet actif.
       await caches.delete(CACHE_VERSION);
       throw err;
     }
+    // Non critiques : un par un, échecs tolérés (404 transitoire OK).
+    await Promise.allSettled(
+      APP_SHELL_OPTIONAL.map((path) => cache.add(path))
+    );
     await self.skipWaiting();
   })());
 });
