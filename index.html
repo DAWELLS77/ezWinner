@@ -206,6 +206,24 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .xgteam b{display:block;color:#fff;font-size:14px;margin-bottom:6px}
 .xgteam div{display:flex;justify-content:space-between;font-size:13px;color:#cfc7ae;padding:2px 0;font-variant-numeric:tabular-nums}
 .xglimits{font-size:12.5px;color:#a49d88;line-height:1.6;border:1px solid #3a3320;border-radius:14px;padding:12px 14px;margin-bottom:14px;background:rgba(224,178,74,.05)}
+
+.xgprob{display:flex;justify-content:space-between;gap:8px;margin:10px 0 0;font-size:13px;color:#cfc7ae;font-variant-numeric:tabular-nums}
+.xgprob b{color:#fff}
+.xgvalue{margin-top:12px;border-top:1px dashed #3a3320;padding-top:12px}
+.xgvalue label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.xgvalue .row{display:flex;gap:10px;align-items:stretch}
+.xgvalue input{flex:1;min-width:0;background:#0b0b0d;border:1px solid #4a3f22;border-radius:12px;color:#fff;font:inherit;font-size:20px;font-weight:700;padding:12px 14px;font-variant-numeric:tabular-nums}
+.xgvalue input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.xgverdict{margin-top:10px;font-size:14px;line-height:1.55;color:#cfc7ae}
+.xgverdict .tag{display:inline-block;font-weight:800;border-radius:8px;padding:2px 10px;margin-right:8px}
+.xgverdict .ok{background:rgba(46,160,67,.18);color:#5fd97a;border:1px solid rgba(46,160,67,.5)}
+.xgverdict .no{background:rgba(224,178,74,.12);color:var(--gold-hi);border:1px solid rgba(224,178,74,.4)}
+.xgverdict .bad{background:rgba(200,60,60,.14);color:#ff8a8a;border:1px solid rgba(200,60,60,.45)}
+.xghist{border:1px solid #3a3320;border-radius:14px;padding:12px 14px;margin-bottom:14px;background:rgba(224,178,74,.05);font-size:13.5px;color:#cfc7ae;line-height:1.65}
+.xghist h3{color:#fff;font-size:16px;margin-bottom:6px}
+.xghist table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.xghist td,.xghist th{padding:4px 2px;text-align:right}
+.xghist td:first-child,.xghist th:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -217,7 +235,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 <a class="wa" href="https://chat.whatsapp.com/BVqs6UZzItY47C5e2UWDuw?s=cl&p=a&iam=2" target="_blank" rel="noopener"><span class="wai"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></span><span class="wat"><b>Rejoins le groupe WhatsApp</b><small>Reste connecté à la communauté ezWinner</small></span><i>›</i></a>
 <div class="viewnav" id="viewnav"><button id="vn-pronos" class="on">Pronostics</button><button id="vn-analyser">Analyser xG</button></div>
 <section id="analyser" hidden>
-<div class="xglimits"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.</div>
+<div class="xglimits"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.<br><b>Probabilité modèle :</b> estimation Poisson prudente à partir des xG créés/concédés domicile/extérieur sur 20 matchs, régressée vers la moyenne et plafonnée entre 8 % et 92 % — elle ignore absences, motivation et météo, que le marché connaît. « Value » seulement si la probabilité modèle dépasse celle de ta cote d'au moins 5 points. Estimation expérimentale, pas une garantie.</div>
+<div id="xghistory" class="xghist"><h3>Historique du modèle</h3><div>Chargement…</div></div>
 <div id="xglist"><div class="msg">Chargement de l'analyse xG…</div></div>
 </section>
 <div class="stats" id="stats"></div>
@@ -522,7 +541,7 @@ function showView(v){
   $("stats").hidden = ana; $("tabs").hidden = ana; $("list").hidden = ana;
   $("vn-pronos").classList.toggle("on", !ana);
   $("vn-analyser").classList.toggle("on", ana);
-  if(ana && !xgLoaded){ xgLoaded = true; loadXg(); }
+  if(ana && !xgLoaded){ xgLoaded = true; loadXg(); loadXgHistory(); }
 }
 $("vn-pronos").onclick = () => showView("pronos");
 $("vn-analyser").onclick = () => showView("analyser");
@@ -538,6 +557,104 @@ function xgTeamBox(name, venue, stats, form){
     b.append(head,line,line2);
   });
   return b;
+}
+
+// ===== Modèle de probabilité (expérimental, prudent) =====
+// Poisson multiplicatif : buts attendus domicile = xG créé dom. de l'hôte
+// x xG concédé ext. du visiteur / moyenne de ligue (1,35), et inverse pour
+// le visiteur ; régression de 15 % vers la moyenne (échantillon de 20 matchs
+// bruité, adversaires non ajustés) ; correction Dixon-Coles légère pour les
+// scores bas/nuls ; probabilités plafonnées entre 8 % et 92 %.
+function xgPoisson(l, k){ let p = Math.exp(-l); for(let i = 1; i <= k; i++) p *= l / i; return p; }
+function xgProbabilities(m){
+  const h = m.homeStats && m.homeStats.last20, a = m.awayStats && m.awayStats.last20;
+  if(!h || !a) return null;
+  const AVG = 1.35, SHRINK = 0.85, RHO = -0.08;
+  let lh = h.xgf * a.xga / AVG, la = a.xgf * h.xga / AVG;
+  lh = SHRINK * lh + (1 - SHRINK) * AVG;
+  la = SHRINK * la + (1 - SHRINK) * AVG;
+  let ph = 0, pd = 0, pa = 0;
+  for(let i = 0; i <= 10; i++) for(let k = 0; k <= 10; k++){
+    let p = xgPoisson(lh, i) * xgPoisson(la, k);
+    if(i === 0 && k === 0) p *= 1 - lh * la * RHO;
+    else if(i === 0 && k === 1) p *= 1 + lh * RHO;
+    else if(i === 1 && k === 0) p *= 1 + la * RHO;
+    else if(i === 1 && k === 1) p *= 1 - RHO;
+    if(i > k) ph += p; else if(i === k) pd += p; else pa += p;
+  }
+  const cap = x => Math.min(0.92, Math.max(0.08, x / (ph + pd + pa)));
+  const home = cap(ph), draw = cap(pd), away = cap(pa);
+  return { home, draw, away, fav: m.favored === m.home ? home : away, lh, la };
+}
+const xgPct = x => Math.round(x * 100) + " %";
+const xgOddsKey = m => "ezw_xg_odds|" + m.date + "|" + m.home + "|" + m.away;
+function xgValueBox(m, prob){
+  const box = el("div", "xgvalue");
+  const lab = el("label", "", "Cote Paryaj Lakay de " + m.favored + " (favori xG)");
+  const row = el("div", "row");
+  const input = document.createElement("input");
+  input.type = "text"; input.inputMode = "decimal"; input.placeholder = "ex. 1,45";
+  input.setAttribute("aria-label", "Cote de " + m.favored);
+  try{ input.value = localStorage.getItem(xgOddsKey(m)) || ""; }catch(e){}
+  const verdict = el("div", "xgverdict");
+  function render(){
+    const odds = parseFloat(String(input.value).replace(",", "."));
+    if(!odds || odds <= 1){ verdict.textContent = "Saisis la cote pour comparer au modèle (" + xgPct(prob.fav) + ")."; return; }
+    try{ localStorage.setItem(xgOddsKey(m), String(input.value)); }catch(e){}
+    const implied = 1 / odds, diff = prob.fav - implied;
+    const pts = (diff >= 0 ? "+" : "") + Math.round(diff * 100) + " pts";
+    let tag, cls, txt;
+    if(diff >= 0.05){ tag = "Value estimée"; cls = "ok"; txt = "le modèle voit " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + "). Reste prudent : absences et contexte peuvent expliquer l'écart."; }
+    else if(diff >= -0.02){ tag = "Pas de value"; cls = "no"; txt = "modèle " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + ") : le marché est d'accord avec le xG."; }
+    else { tag = "Cote trop basse"; cls = "bad"; txt = "modèle " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + ") : tu paierais ce favori plus cher que sa probabilité estimée."; }
+    verdict.innerHTML = "";
+    const t = el("span", "tag " + cls, tag);
+    verdict.append(t, document.createTextNode(txt));
+  }
+  input.addEventListener("input", render);
+  row.appendChild(input);
+  box.append(lab, row, verdict);
+  render();
+  return box;
+}
+async function loadXgHistory(){
+  const box = $("xghistory");
+  const fallback = msg => { box.innerHTML = ""; box.append(el("h3", "", "Historique du modèle"), el("div", "", msg)); };
+  try{
+    const r = await fetch(VOTE_URL + "?action=xghistory");
+    const j = await r.json();
+    if(!j || !Array.isArray(j.settled)) throw new Error("absent");
+    const settled = j.settled, n = settled.length;
+    box.innerHTML = "";
+    box.appendChild(el("h3", "", "Historique du modèle"));
+    if(!n){ box.appendChild(el("div", "", "Historique en cours de constitution : les prédictions sont enregistrées avant les matchs et réglées après. Reviens dans quelques jours pour les premiers résultats.")); return; }
+    const wins = settled.filter(x => x.favWon).length;
+    box.appendChild(el("div", "", n + " prédiction" + (n > 1 ? "s" : "") + " réglée" + (n > 1 ? "s" : "") + " · favori xG vainqueur : " + wins + "/" + n + " (" + Math.round(wins / n * 100) + " %)" + (n < 30 ? " · échantillon faible, trop tôt pour conclure." : ".")));
+    const bands = [["Écart 0 – 0,5", 0, 0.5], ["Écart 0,5 – 1", 0.5, 1], ["Écart 1 et +", 1, Infinity]];
+    const table = el("table");
+    const head = el("tr"); ["Tranche", "Matchs", "Favori vainqueur"].forEach(t => head.appendChild(el("th", "", t)));
+    table.appendChild(head);
+    bands.forEach(([label, lo, hi]) => {
+      const sub = settled.filter(x => Math.abs(x.edge) >= lo && Math.abs(x.edge) < hi);
+      const w = sub.filter(x => x.favWon).length;
+      const tr = el("tr");
+      tr.append(el("td", "", label), el("td", "", String(sub.length)), el("td", "", sub.length ? w + " (" + Math.round(w / sub.length * 100) + " %)" : "–"));
+      table.appendChild(tr);
+    });
+    box.appendChild(table);
+    // ROI théorique à mise fixe, uniquement sur les cotes saisies sur cet appareil
+    let bets = 0, profit = 0;
+    settled.forEach(x => {
+      let odds = NaN;
+      try{ odds = parseFloat(String(localStorage.getItem("ezw_xg_odds|" + x.date + "|" + x.home + "|" + x.away) || "").replace(",", ".")); }catch(e){}
+      if(odds > 1){ bets++; profit += x.favWon ? (odds - 1) : -1; }
+    });
+    if(bets) box.appendChild(el("div", "", "ROI théorique (mise fixe, " + bets + " cote" + (bets > 1 ? "s" : "") + " saisie" + (bets > 1 ? "s" : "") + " sur cet appareil) : " + (profit >= 0 ? "+" : "") + profit.toFixed(2) + " unités (" + (profit / bets * 100).toFixed(1) + " %)."));
+    const recent = settled.slice(-5).reverse();
+    box.appendChild(el("div", "", "Derniers réglés : " + recent.map(x => x.home + " " + x.scoreHome + "-" + x.scoreAway + " " + x.away + (x.favWon ? " ✓" : " ✗")).join(" · ")));
+  }catch(e){
+    fallback("Historique en cours de constitution : les prédictions seront enregistrées avant les matchs et réglées après, pour mesurer honnêtement le modèle.");
+  }
 }
 async function loadXg(){
   const box = $("xglist");
@@ -559,6 +676,13 @@ async function loadXg(){
       const g = el("div","xggrid");
       g.append(xgTeamBox(m.home,"domicile",m.homeStats,m.homeForm), xgTeamBox(m.away,"extérieur",m.awayStats,m.awayForm));
       c.appendChild(g);
+      const prob = xgProbabilities(m);
+      if(prob){
+        const pr = el("div","xgprob");
+        pr.append(el("span","","Modèle : "+m.home+" "+xgPct(prob.home)), el("span","","Nul "+xgPct(prob.draw)), el("span","",m.away+" "+xgPct(prob.away)));
+        c.appendChild(pr);
+        c.appendChild(xgValueBox(m, prob));
+      }
       box.appendChild(c);
     });
   }catch(err){
