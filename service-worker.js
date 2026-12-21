@@ -13,12 +13,13 @@
  * - index.html en network-first (repli cache hors ligne) ; images
  *   statiques en cache-first.
  */
-const CACHE_VERSION = "ezwinner-v1";
+const CACHE_VERSION = "ezwinner-v2";
 const APP_SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "logo.png",
+  "icon-maskable-512.png",
   "fond.webp"
 ];
 
