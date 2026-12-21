@@ -5,14 +5,17 @@
  * gratuite et sans clé. Elle remplace API-Football (compte suspendu
  * le 2026-12-21 malgré 0/100 requêtes utilisées). Couverture plus
  * étroite qu'API-Football : les ligues mineures/exotiques peuvent
- * être absentes. Dans ce cas le match reste introuvable et la ligne
- * est laissée intacte — jamais de faux règlement.
+ * être absentes. Secours : si ESPN ne trouve pas un match cherché,
+ * Highlightly (plan gratuit BASIC, 100 requêtes/jour) est interrogé
+ * une fois par date, clé lue dans la propriété de script
+ * HIGHLIGHTLY_KEY (absente = secours inactif). Si les deux sources
+ * échouent, la ligne est laissée intacte — jamais de faux règlement.
  *
  * Installation :
  * 1. Remplacer le contenu de LiveScores.gs par ce fichier.
  * 2. Le déclencheur existant (toutes les 15 minutes) continue de
  *    fonctionner ; sinon exécuter installLiveScoresTrigger() une fois.
- * Aucune clé API requise.
+ * Aucune clé requise pour ESPN ; HIGHLIGHTLY_KEY optionnelle (secours).
  *
  * updateLiveScores() tourne toutes les 15 minutes entre 7h et minuit
  * (heure d'Haïti) : il lit les lignes du jour et de la veille non
@@ -183,7 +186,133 @@ function fetchFixturesEspn_(date, wantedNames) {
   for (var i = 0; i < ESPN_LEAGUES.length && !allFound(); i++) {
     add(fetchEspnScoreboard_(ESPN_LEAGUES[i], date));
   }
+  if (!allFound()) {
+    // Secours Highlightly : un appel par date (pagination plafonnée),
+    // seulement pour les matchs qu'ESPN n'a pas trouvés.
+    add(fetchHighlightlyFixtures_(date, function () { return allFound(); }));
+  }
   return fixtures;
+}
+
+
+/* ---------- Secours Highlightly (gratuit, clé en propriété) ---------- */
+
+// Structure confirmée dans la documentation publique Highlightly
+// (2026-12-21) : { data: [ { id, date, homeTeam:{name},
+// awayTeam:{name}, state:{ description, clock,
+// score:{ current:"3 - 1", penalties } } } ],
+// pagination:{ totalCount, offset, limit } }.
+// Le parsing reste défensif sur les variantes de score.
+function fetchHighlightlyFixtures_(date, allFoundFn) {
+  var key = '';
+  try {
+    key = PropertiesService.getScriptProperties()
+      .getProperty('HIGHLIGHTLY_KEY') || '';
+  } catch (e) { key = ''; }
+  if (!key) return []; // secours inactif sans clé
+  var fixtures = [];
+  var offset = 0;
+  var maxPages = 3; // plafond : 300 matchs/date, quota 100 req/jour
+  for (var page = 0; page < maxPages; page++) {
+    if (page > 0) Utilities.sleep(1100); // limite 1 req/sec
+    var url = 'https://soccer.highlightly.net/matches?date=' + date +
+      '&timezone=' + encodeURIComponent(TZ) +
+      '&limit=100&offset=' + offset;
+    var data;
+    try {
+      var resp = UrlFetchApp.fetch(url, {
+        muteHttpExceptions: true,
+        headers: { 'x-rapidapi-key': key, 'Accept': 'application/json' }
+      });
+      if (resp.getResponseCode() !== 200) {
+        Logger.log('Highlightly ' + resp.getResponseCode());
+        return fixtures;
+      }
+      data = JSON.parse(resp.getContentText());
+    } catch (e) {
+      Logger.log('Highlightly erreur ' + e);
+      return fixtures;
+    }
+    var list = (data && data.data) || [];
+    list.forEach(function (m) {
+      var fx = highlightlyMatchToFixture_(m);
+      if (fx) fixtures.push(fx);
+    });
+    var total = data && data.pagination &&
+      Number(data.pagination.totalCount);
+    offset += list.length;
+    if (!list.length || (total && offset >= total)) break;
+    // Arrêt dès que les matchs cherchés sont couverts par l'ensemble
+    // ESPN + Highlightly déjà récupéré (vérifié par l'appelant via
+    // allFoundFn après ajout — ici on ne peut pas le savoir, donc on
+    // continue jusqu'au plafond seulement si la page était pleine).
+    if (list.length < 100) break;
+  }
+  return fixtures;
+}
+
+function highlightlyMatchToFixture_(m) {
+  if (!m || !m.homeTeam || !m.awayTeam) return null;
+  var homeName = m.homeTeam.name || m.homeTeam.displayName || '';
+  var awayName = m.awayTeam.name || m.awayTeam.displayName || '';
+  if (!homeName || !awayName) return null;
+  var state = m.state || {};
+  var desc = String(state.description || '').toLowerCase();
+  var short;
+  if (desc.indexOf('not started') >= 0 ||
+      desc.indexOf('to be announced') >= 0) short = 'NS';
+  else if (desc.indexOf('first half') >= 0) short = '1H';
+  else if (desc.indexOf('half time') >= 0) short = 'HT';
+  else if (desc.indexOf('second half') >= 0) short = '2H';
+  else if (desc.indexOf('extra time') >= 0) short = 'ET';
+  else if (desc.indexOf('break time') >= 0) short = 'BT';
+  else if (desc.indexOf('penalties') >= 0 &&
+           desc.indexOf('finished') < 0) short = 'P';
+  else if (desc.indexOf('finished after extra') >= 0) short = 'AET';
+  else if (desc.indexOf('finished after penalties') >= 0) short = 'PEN';
+  else if (desc.indexOf('finished') >= 0 ||
+           desc.indexOf('awarded') >= 0) short = 'FT';
+  else if (desc.indexOf('postponed') >= 0) short = 'PST';
+  else if (desc.indexOf('cancel') >= 0) short = 'CANC';
+  else if (desc.indexOf('abandon') >= 0) short = 'ABD';
+  else if (desc.indexOf('suspended') >= 0 ||
+           desc.indexOf('interrupted') >= 0) short = 'INT';
+  else if (desc.indexOf('in progress') >= 0) short = 'LIVE';
+  else short = 'NS';
+  var goals = parseHighlightlyScore_(state.score);
+  if (short === 'NS') goals = { home: null, away: null };
+  var elapsed = parseInt(state.clock, 10);
+  return {
+    id: 'hl-' + String(m.id),
+    teams: { home: { name: homeName }, away: { name: awayName } },
+    goals: goals,
+    fixture: {
+      date: m.date || null,
+      status: { short: short, elapsed: isNaN(elapsed) ? null : elapsed }
+    }
+  };
+}
+
+function parseHighlightlyScore_(score) {
+  // Forme documentée : { current: "3 - 1", penalties: "6 - 4" }.
+  // Défensif : chaîne "3 - 1", { home: 3, away: 1 }, [3, 1].
+  var text = null;
+  if (typeof score === 'string') text = score;
+  else if (score && typeof score.current === 'string') text = score.current;
+  if (text) {
+    var m = text.match(/(\d+)\s*[-:]\s*(\d+)/);
+    if (m) return { home: Number(m[1]), away: Number(m[2]) };
+    return { home: null, away: null };
+  }
+  if (score && score.home !== undefined && score.away !== undefined) {
+    var h = parseInt(score.home, 10), a = parseInt(score.away, 10);
+    return { home: isNaN(h) ? null : h, away: isNaN(a) ? null : a };
+  }
+  if (score && score.length === 2) {
+    var h2 = parseInt(score[0], 10), a2 = parseInt(score[1], 10);
+    return { home: isNaN(h2) ? null : h2, away: isNaN(a2) ? null : a2 };
+  }
+  return { home: null, away: null };
 }
 
 // Convertit un événement ESPN vers la structure interne historique
