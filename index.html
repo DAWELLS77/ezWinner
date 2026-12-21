@@ -224,6 +224,39 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .xghist table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .xghist td,.xghist th{padding:4px 2px;text-align:right}
 .xghist td:first-child,.xghist th:first-child{text-align:left}
+
+/* ===== Ticket + Bankroll (phase 3) ===== */
+.xgquick{display:grid;gap:8px;margin-bottom:14px}
+.xgquick h3,.xgpanel h3{color:#fff;font-size:16px;margin-bottom:8px}
+.xgqcard{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid rgba(224,178,74,.35);background:rgba(224,178,74,.07);border-radius:12px;padding:10px 12px;font-size:13.5px;color:#e8e0c8}
+.xgqcard b{color:var(--gold-hi);font-variant-numeric:tabular-nums;white-space:nowrap}
+.xgpanel{border:1px solid #3a3320;border-radius:14px;padding:14px;margin-bottom:14px;background:linear-gradient(180deg,#15151a,#0e0e11);font-size:14px;color:#cfc7ae;line-height:1.55}
+.xgpanel .sub2{font-size:12.5px;color:#a49d88}
+.xgmkts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.xgmkts button{flex:1 1 30%;border:1px solid #4a3f22;background:#0b0b0d;color:#e8e0c8;border-radius:10px;padding:9px 4px;font:inherit;font-size:13px;font-weight:700}
+.xgmkts button.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#111;border-color:transparent}
+.xgmkts button small{display:block;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.tksel{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed #3a3320;padding:8px 0}
+.tksel button{border:0;background:none;color:#ff8a8a;font:inherit;font-size:18px;padding:4px 8px}
+.tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.tkgrid div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.tkgrid b{display:block;color:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+.xgpanel label{display:block;font-size:13px;color:var(--mute);margin:10px 0 5px}
+.xgpanel input{width:100%;box-sizing:border-box;background:#0b0b0d;border:1px solid #4a3f22;border-radius:12px;color:#fff;font:inherit;font-size:18px;font-weight:700;padding:11px 13px;font-variant-numeric:tabular-nums}
+.xgpanel input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.tkbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tkbtns button{flex:1;border:0;border-radius:12px;padding:12px 8px;font:inherit;font-weight:800;font-size:14px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#111}
+.tkbtns button.ghost{background:none;border:1px solid #4a3f22;color:#e8e0c8}
+.tkwarn{margin-top:10px;border:1px solid rgba(200,60,60,.5);background:rgba(200,60,60,.12);color:#ffb3b3;border-radius:10px;padding:9px 12px;font-size:13.5px}
+.tkok{margin-top:10px;border:1px solid rgba(46,160,67,.5);background:rgba(46,160,67,.12);color:#9fe8ae;border-radius:10px;padding:9px 12px;font-size:13.5px}
+.bkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xgpanel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;margin-top:8px}
+.xgpanel td,.xgpanel th{padding:4px 2px;text-align:right}
+.xgpanel td:first-child,.xgpanel th:first-child{text-align:left}
+.jentry{border-bottom:1px dashed #3a3320;padding:9px 0;font-size:13.5px}
+.jentry .jb{display:flex;gap:6px;margin-top:6px}
+.jentry .jb button{flex:1;border:1px solid #4a3f22;background:#0b0b0d;color:#e8e0c8;border-radius:9px;padding:8px 4px;font:inherit;font-size:13px;font-weight:700}
+#tkbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;border:0;border-radius:14px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#111;box-shadow:0 14px 34px rgba(0,0,0,.65)}
 </style>
 </head>
 <body>
@@ -236,12 +269,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 <div class="viewnav" id="viewnav"><button id="vn-pronos" class="on">Pronostics</button><button id="vn-analyser">Analyser xG</button></div>
 <section id="analyser" hidden>
 <div class="xglimits"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.<br><b>Probabilité modèle :</b> estimation Poisson prudente à partir des xG créés/concédés domicile/extérieur sur 20 matchs, régressée vers la moyenne et plafonnée entre 8 % et 92 % — elle ignore absences, motivation et météo, que le marché connaît. « Value » seulement si la probabilité modèle dépasse celle de ta cote d'au moins 5 points. Estimation expérimentale, pas une garantie.</div>
+<div id="xgquick" class="xgquick" hidden></div>
+<div id="tkticket" class="xgpanel"></div>
+<div id="tkbank" class="xgpanel"></div>
 <div id="xghistory" class="xghist"><h3>Historique du modèle</h3><div>Chargement…</div></div>
 <div id="xglist"><div class="msg">Chargement de l'analyse xG…</div></div>
 </section>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <main id="list"><div class="msg">Chargement des pronostics…</div></main>
+<button id="tkbar" hidden></button>
 <p class="warn">Les pronostics ne garantissent aucun gain. Les paris comportent des risques : joue avec modération, 18 ans et plus.</p>
 
 <script>
@@ -573,7 +610,7 @@ function xgProbabilities(m){
   let lh = h.xgf * a.xga / AVG, la = a.xgf * h.xga / AVG;
   lh = SHRINK * lh + (1 - SHRINK) * AVG;
   la = SHRINK * la + (1 - SHRINK) * AVG;
-  let ph = 0, pd = 0, pa = 0;
+  let ph = 0, pd = 0, pa = 0, pover = 0, pbtts = 0;
   for(let i = 0; i <= 10; i++) for(let k = 0; k <= 10; k++){
     let p = xgPoisson(lh, i) * xgPoisson(la, k);
     if(i === 0 && k === 0) p *= 1 - lh * la * RHO;
@@ -581,10 +618,13 @@ function xgProbabilities(m){
     else if(i === 1 && k === 0) p *= 1 + la * RHO;
     else if(i === 1 && k === 1) p *= 1 - RHO;
     if(i > k) ph += p; else if(i === k) pd += p; else pa += p;
+    if(i + k >= 3) pover += p;
+    if(i >= 1 && k >= 1) pbtts += p;
   }
   const cap = x => Math.min(0.92, Math.max(0.08, x / (ph + pd + pa)));
   const home = cap(ph), draw = cap(pd), away = cap(pa);
-  return { home, draw, away, fav: m.favored === m.home ? home : away, lh, la };
+  const tot = ph + pd + pa;
+  return { home, draw, away, fav: m.favored === m.home ? home : away, lh, la, over25: cap(pover), under25: cap(tot - pover), btts: cap(pbtts), nobtts: cap(tot - pbtts) };
 }
 const xgPct = x => Math.round(x * 100) + " %";
 const xgOddsKey = m => "ezw_xg_odds|" + m.date + "|" + m.home + "|" + m.away;
@@ -666,6 +706,7 @@ async function loadXg(){
     const upd = el("p","xgmeta","Source : "+(j.source||"xG")+" · mis à jour "+new Date(j.updated).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" · ligues : "+(j.leagues||[]).join(", "));
     box.appendChild(upd);
     if(!j.matches || !j.matches.length){ box.appendChild(el("div","msg","Aucun match à venir analysable pour le moment.")); return; }
+    renderQuick(j.matches);
     j.matches.forEach(m => {
       const c = el("article","xgcard");
       c.appendChild(el("div","xgmeta",m.league+" · "+new Date(m.date).toLocaleString("fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})));
@@ -682,6 +723,7 @@ async function loadXg(){
         pr.append(el("span","","Modèle : "+m.home+" "+xgPct(prob.home)), el("span","","Nul "+xgPct(prob.draw)), el("span","",m.away+" "+xgPct(prob.away)));
         c.appendChild(pr);
         c.appendChild(xgValueBox(m, prob));
+        c.appendChild(xgMarketButtons(m, prob));
       }
       box.appendChild(c);
     });
@@ -690,6 +732,233 @@ async function loadXg(){
     box.appendChild(el("div","msg","Analyse xG indisponible pour le moment. Réessaie plus tard."));
   }
 }
+
+// ===== Phase 3 : ticket intelligent + bankroll (100 % local) =====
+const tkStore = {
+  get(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let tkSels = tkStore.get("ezw_ticket_v1", []);
+let tkBank = Object.assign({capital: 10000, palier: 1, base: 100, target: 1.65}, tkStore.get("ezw_bankroll_v1", {}));
+let tkJournal = tkStore.get("ezw_journal_v1", []);
+let tkMsg = "";
+const tkKey = m => m.date + "|" + m.home + "|" + m.away;
+const tkFmtG = n => Math.round(n).toLocaleString("fr-FR") + " G";
+function tkCombined(){ return tkSels.reduce((p, s) => p * s.prob, 1); }
+function tkKelly(prob, odds, capital){
+  if(!odds || odds <= 1 || prob - 1 / odds < 0) return 0; // value négative : on passe
+  const b = odds - 1, f = (b * prob - (1 - prob)) / b;   // Kelly plein
+  return Math.max(0, Math.min(f / 4, 0.05)) * capital;    // quart de Kelly, plafond 5 %
+}
+function tkNote(prob, odds){
+  if(!tkSels.length) return null;
+  const diff = odds > 1 ? prob - 1 / odds : null;
+  if(prob < 0.25 || (diff != null && diff <= -0.05)) return {label:"À éviter", cls:"tkwarn", why:"probabilité combinée faible ou cote nettement sous la probabilité modèle : mathématiquement perdant sur la durée."};
+  if(prob >= 0.55 && (diff == null || diff >= -0.02)) return {label:"Solide", cls:"tkok", why:"probabilité combinée correcte et cote pas inférieure au modèle. Solide ne veut pas dire gagné : le modèle ignore absences et contexte."};
+  return {label:"Risqué", cls:"tkwarn", why:"probabilité combinée moyenne : un seul échec casse tout le ticket. Réduis les sélections ou la mise."};
+}
+function xgMarketButtons(m, prob){
+  const wrap = el("div", "xgmkts");
+  const mkts = [
+    ["1", "1 · " + m.home, prob.home], ["X", "X · Nul", prob.draw], ["2", "2 · " + m.away, prob.away],
+    ["O25", "+2,5 buts", prob.over25], ["U25", "−2,5 buts", prob.under25],
+    ["BTTS", "Les 2 marquent", prob.btts], ["NBTTS", "Pas les 2", prob.nobtts]
+  ];
+  mkts.forEach(([code, label, p]) => {
+    const b = el("button", "", label);
+    b.appendChild(el("small", "", xgPct(p) + " modèle"));
+    const refresh = () => b.classList.toggle("on", tkSels.some(s => s.id === tkKey(m) && s.code === code));
+    refresh(); b.dataset.tkrefresh = "1"; b._refresh = refresh;
+    b.onclick = () => {
+      const i = tkSels.findIndex(s => s.id === tkKey(m) && s.code === code);
+      if(i >= 0){ tkSels.splice(i, 1); tkMsg = ""; }
+      else if(tkSels.some(s => s.id === tkKey(m))){
+        tkMsg = "Corrélation bloquée : un seul pari par match dans le ticket (deux paris du même match ne sont pas indépendants). Retire d'abord la sélection existante.";
+      } else {
+        tkSels.push({id: tkKey(m), league: m.league, date: m.date, home: m.home, away: m.away, code, label, prob: p});
+        tkMsg = "";
+      }
+      tkStore.set("ezw_ticket_v1", tkSels);
+      document.querySelectorAll("[data-tkrefresh]").forEach(x => x._refresh && x._refresh());
+      renderTicket();
+    };
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+function renderQuick(matches){
+  const box = $("xgquick"); box.innerHTML = ""; box.hidden = false;
+  box.appendChild(el("h3", "", "⚡ Mode rapide — les 5 plus gros écarts xG"));
+  matches.slice(0, 5).forEach(m => {
+    const prob = xgProbabilities(m);
+    const c = el("div", "xgqcard");
+    const left = el("span", "", m.home + " — " + m.away);
+    left.appendChild(el("div", "sub2", m.league + " · " + new Date(m.date).toLocaleString("fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) + " · favori " + m.favored + (prob ? " · modèle " + xgPct(prob.fav) : "")));
+    c.append(left, el("b", "", (m.edge > 0 ? "+" : "") + xgFmt(m.edge)));
+    box.appendChild(c);
+  });
+  box.appendChild(el("div", "sub2", "Écart de production d'occasions sur 20 matchs — pas une promesse de résultat. Détail et cotes plus bas."));
+}
+function renderTicket(){
+  const box = $("tkticket"); if(!box) return;
+  const odds = parseFloat(String(tkStore.get("ezw_ticket_odds", "")).replace(",", "."));
+  const prob = tkCombined(), note = tkNote(prob, odds);
+  box.innerHTML = "";
+  box.appendChild(el("h3", "", "🎟️ Mon ticket (" + tkSels.length + " sélection" + (tkSels.length > 1 ? "s" : "") + ")"));
+  if(tkMsg) box.appendChild(el("div", "tkwarn", tkMsg));
+  if(!tkSels.length){
+    box.appendChild(el("div", "", "Ajoute des sélections depuis les cartes match ci-dessous (boutons 1 / X / 2 / buts). Aujourd'hui, si rien ne te convainc, rien ne vaut ton argent : passer est aussi une décision."));
+  } else {
+    tkSels.forEach((s, i) => {
+      const row = el("div", "tksel");
+      row.appendChild(el("span", "", s.home + " — " + s.away + " · " + s.label + " · " + xgPct(s.prob)));
+      const x = el("button", "", "✕"); x.setAttribute("aria-label", "Retirer");
+      x.onclick = () => { tkSels.splice(i, 1); tkStore.set("ezw_ticket_v1", tkSels); document.querySelectorAll("[data-tkrefresh]").forEach(y => y._refresh && y._refresh()); renderTicket(); };
+      row.appendChild(x); box.appendChild(row);
+    });
+    const grid = el("div", "tkgrid");
+    const fair = prob > 0 ? 1 / prob : 0;
+    [["Probabilité combinée", xgPct(prob)], ["Cote juste modèle", fair.toFixed(2).replace(".", ",")]].forEach(([l, v]) => {
+      const d = el("div", "", l); d.appendChild(el("b", "", v)); grid.appendChild(d);
+    });
+    box.appendChild(grid);
+    box.appendChild(el("label", "", "Cote totale Paryaj Lakay du ticket"));
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.inputMode = "decimal"; inp.placeholder = "ex. 1,65";
+    inp.value = tkStore.get("ezw_ticket_odds", "");
+    inp.oninput = () => { tkStore.set("ezw_ticket_odds", inp.value); renderTicketKeepFocus(inp); };
+    box.appendChild(inp);
+    if(odds > 1){
+      const diff = prob - 1 / odds;
+      box.appendChild(el("div", diff >= 0.05 ? "tkok" : "tkwarn",
+        "Value du ticket : " + (diff >= 0 ? "+" : "") + Math.round(diff * 100) + " pts (modèle " + xgPct(prob) + " contre " + xgPct(1 / odds) + " pour la cote)." +
+        (diff < 0 ? " Le modèle dit de passer : mise conseillée 0 G." : "")));
+      const stake = tkKelly(prob, odds, Number(tkBank.capital) || 0);
+      box.appendChild(el("div", "", "Mise conseillée (quart de Kelly, plafond 5 % du capital) : " + (stake > 0 ? tkFmtG(Math.max(stake, 10)) + (stake < 10 ? " (plancher affiché 10 G)" : "") : "0 G — passe ton tour") + "."));
+    }
+    if(note) box.appendChild(el("div", note.cls, "Note du ticket : " + note.label + " — " + note.why));
+    if(prob < 0.25 && tkSels.length > 1) box.appendChild(el("div", "tkwarn", "Attention : même avec des favoris, " + tkSels.length + " sélections donnent moins d'1 chance sur 4 de tout passer."));
+    const btns = el("div", "tkbtns");
+    const copy = el("button", "ghost", "Copier le résumé");
+    copy.onclick = async () => {
+      const txt = "🎟️ Ticket ezWinner\n" + tkSels.map(s => "• " + s.home + " — " + s.away + " : " + s.label + " (" + xgPct(s.prob) + " modèle)").join("\n") +
+        "\nProbabilité combinée modèle : " + xgPct(prob) + " · cote juste " + fair.toFixed(2).replace(".", ",") +
+        (odds > 1 ? " · cote prise " + String(odds).replace(".", ",") : "") +
+        (note ? "\nNote : " + note.label : "") + "\nEstimation expérimentale, aucune garantie.";
+      try{ await navigator.clipboard.writeText(txt); copy.textContent = "Copié ✓"; }
+      catch(e){ copy.textContent = "Copie impossible ici"; }
+      setTimeout(() => copy.textContent = "Copier le résumé", 2000);
+    };
+    const save = el("button", "", "Enregistrer au journal");
+    save.onclick = () => {
+      const stake = odds > 1 ? tkKelly(prob, odds, Number(tkBank.capital) || 0) : 0;
+      tkJournal.unshift({id: Date.now(), date: new Date().toISOString(), sels: tkSels.map(s => s.home + " — " + s.away + " : " + s.label), prob, odds: odds > 1 ? odds : null, stake: Math.round(stake > 0 ? Math.max(stake, 10) : Number(tkBank.base) || 100), status: "pending"});
+      tkStore.set("ezw_journal_v1", tkJournal); renderBank();
+      save.textContent = "Enregistré ✓"; setTimeout(() => save.textContent = "Enregistrer au journal", 2000);
+    };
+    const clear = el("button", "ghost", "Vider");
+    clear.onclick = () => { tkSels = []; tkStore.set("ezw_ticket_v1", tkSels); document.querySelectorAll("[data-tkrefresh]").forEach(y => y._refresh && y._refresh()); renderTicket(); };
+    btns.append(copy, save, clear); box.appendChild(btns);
+  }
+  const bar = $("tkbar");
+  if(bar){
+    bar.hidden = !tkSels.length;
+    if(tkSels.length) bar.textContent = "🎟️ Ticket : " + tkSels.length + " sél. · " + xgPct(prob) + (note ? " · " + note.label : "") + " — voir";
+    bar.onclick = () => box.scrollIntoView({behavior: "smooth", block: "start"});
+  }
+}
+function renderTicketKeepFocus(inp){
+  const v = inp.value, pos = inp.selectionStart;
+  renderTicket();
+  const n = $("tkticket").querySelector("input");
+  if(n){ n.focus(); n.value = v; try{ n.setSelectionRange(pos, pos); }catch(e){} }
+}
+function renderBank(){
+  const box = $("tkbank"); if(!box) return;
+  box.innerHTML = "";
+  box.appendChild(el("h3", "", "🛡️ Bankroll — protège ton capital"));
+  box.appendChild(el("div", "sub2", "Réglages et journal stockés uniquement sur cet appareil (localStorage), aucun compte. La mise conseillée suit le quart de Kelly, plafonné à 5 % du capital ; value négative = 0 G, on passe."));
+  const grid = el("div", "bkgrid");
+  [["capital", "Capital total (G)"], ["base", "Mise de base palier 1 (G)"], ["palier", "Palier actuel"], ["target", "Cote cible montante"]].forEach(([k, label]) => {
+    const d = el("div");
+    d.appendChild(el("label", "", label));
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.inputMode = "decimal"; inp.value = String(tkBank[k]).replace(".", ",");
+    inp.oninput = () => {
+      const v = parseFloat(String(inp.value).replace(",", "."));
+      if(v > 0){ tkBank[k] = v; tkStore.set("ezw_bankroll_v1", tkBank); renderBankSim(); renderTicket(); }
+    };
+    d.appendChild(inp); grid.appendChild(d);
+  });
+  box.appendChild(grid);
+  const sim = el("div"); sim.id = "bksim"; box.appendChild(sim);
+  const jbox = el("div"); jbox.id = "bkjournal"; box.appendChild(jbox);
+  renderBankSim(); renderJournal();
+}
+function renderBankSim(){
+  const sim = $("bksim"); if(!sim) return;
+  const cap = Number(tkBank.capital) || 0, base = Number(tkBank.base) || 100, odds = Number(tkBank.target) || 1.65;
+  sim.innerHTML = "";
+  sim.appendChild(el("h3", "", "Simulateur de montante (cote " + String(odds).replace(".", ",") + ")"));
+  sim.appendChild(el("div", "sub2", "Chaque palier vise à récupérer les pertes précédentes + le bénéfice du palier 1. Le risque honnête : enchaîner les pertes arrive, et la mise explose."));
+  const table = el("table");
+  const head = el("tr"); ["Palier", "Mise", "Risque cumulé", "% capital"].forEach(t => head.appendChild(el("th", "", t)));
+  table.appendChild(head);
+  let lost = 0;
+  for(let i = 1; i <= 6; i++){
+    const stake = lost / (odds - 1) + base;
+    lost += stake;
+    const tr = el("tr");
+    tr.append(el("td", "", "Palier " + i + (i === Number(tkBank.palier) ? " ← actuel" : "")), el("td", "", tkFmtG(stake)), el("td", "", tkFmtG(lost)), el("td", "", cap ? Math.round(stake / cap * 100) + " %" : "–"));
+    table.appendChild(tr);
+    if(cap && stake > cap * 0.10) sim.appendChild(el("div", "tkwarn", "⚠️ Au palier " + i + ", la mise (" + tkFmtG(stake) + ") dépasse 10 % de ton capital : c'est le moment de réduire ou d'arrêter la montante, pas de forcer."));
+    if(cap && lost > cap){ sim.appendChild(el("div", "tkwarn", "⛔ Risque cumulé supérieur à tout ton capital dès le palier " + i + " : cette montante peut te ruiner.")); break; }
+  }
+  sim.appendChild(table);
+  const pLose = 1 - 1 / odds;
+  sim.appendChild(el("div", "", "Probabilité d'enchaîner 3 pertes : " + xgPct(Math.pow(pLose, 3)) + " · 5 pertes : " + xgPct(Math.pow(pLose, 5)) + " (à cote juste). Sur une saison de tickets, ces séries arrivent : dimensionne pour survivre, pas pour rêver."));
+}
+function renderJournal(){
+  const jbox = $("bkjournal"); if(!jbox) return;
+  jbox.innerHTML = "";
+  jbox.appendChild(el("h3", "", "Journal personnel (cet appareil)"));
+  const settled = tkJournal.filter(j => j.status !== "pending");
+  if(!tkJournal.length){ jbox.appendChild(el("div", "", "Aucun ticket enregistré. Compose un ticket ci-dessus puis « Enregistrer au journal ».")); return; }
+  const staked = settled.reduce((a, j) => a + j.stake, 0);
+  const profit = settled.reduce((a, j) => a + (j.status === "won" ? j.stake * ((j.odds || 1) - 1) : -j.stake), 0);
+  jbox.appendChild(el("div", "", settled.length + " ticket(s) réglé(s) · profit " + (profit >= 0 ? "+" : "") + tkFmtG(profit) +
+    (staked ? " · ROI personnel " + (profit / staked * 100).toFixed(1).replace(".", ",") + " %" : "") +
+    (settled.length < 30 ? " · échantillon faible, trop tôt pour conclure." : ".")));
+  if(settled.length > 1){
+    let cum = 0; const pts = settled.slice().reverse().map(j => { cum += j.status === "won" ? j.stake * ((j.odds || 1) - 1) : -j.stake; return cum; });
+    const min = Math.min(0, ...pts), max = Math.max(0, ...pts), rg = (max - min) || 1;
+    const coords = pts.map((v, i) => (i / (pts.length - 1) * 300).toFixed(1) + "," + (58 - (v - min) / rg * 52).toFixed(1)).join(" ");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 300 64"); svg.setAttribute("style", "width:100%;height:64px;margin-top:6px");
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    line.setAttribute("points", coords); line.setAttribute("fill", "none");
+    line.setAttribute("stroke", profit >= 0 ? "#5fd97a" : "#ff8a8a"); line.setAttribute("stroke-width", "2.5");
+    svg.appendChild(line); jbox.appendChild(svg);
+    jbox.appendChild(el("div", "sub2", "Courbe de profit cumulé (tickets réglés, du plus ancien au plus récent)."));
+  }
+  tkJournal.slice(0, 10).forEach(j => {
+    const d = el("div", "jentry");
+    d.appendChild(el("div", "", new Date(j.date).toLocaleDateString("fr-FR") + " · " + j.sels.join(" + ") + " · cote " + (j.odds ? String(j.odds).replace(".", ",") : "–") + " · mise " + tkFmtG(j.stake) + " · " +
+      (j.status === "won" ? "✅ Gagné" : j.status === "lost" ? "❌ Perdu" : "⏳ En cours")));
+    const jb = el("div", "jb");
+    [["won", "Gagné"], ["lost", "Perdu"], ["pending", "En cours"], ["del", "Supprimer"]].forEach(([st, label]) => {
+      const b = el("button", "", label);
+      b.onclick = () => {
+        if(st === "del") tkJournal = tkJournal.filter(x => x.id !== j.id);
+        else j.status = st;
+        tkStore.set("ezw_journal_v1", tkJournal); renderJournal();
+      };
+      jb.appendChild(b);
+    });
+    d.appendChild(jb); jbox.appendChild(d);
+  });
+}
+renderTicket(); renderBank();
 
 load();
 setInterval(load, 120000);
