@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07070a">
-<meta name="description" content="ezWinner — pronostics sportifs du jour : montantes, betcodes, NBA et correct score. Statistiques de réussite et bilan en temps réel. 18+, joue avec modération.">
+<meta name="description" content="ezWinner — pronostics sportifs du jour : montantes, BIG TIKETS et betcodes. Statistiques de réussite et bilan en temps réel. 18+, joue avec modération.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ezWinner">
 <meta property="og:title" content="ezWinner — Pronostics sportifs du jour">
@@ -392,7 +392,8 @@ details.xgdetails[open] summary::after{content:"−"}
     </div>
   </div>
   <nav id="mainMenu" class="mainmenu" aria-label="Navigation principale" hidden>
-    <button class="menu-item" type="button" data-view="pronostics"><span class="mi">🏆</span><span class="mc"><b>Pronostics</b><small>Montantes, NBA, correct score et scores en direct</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="pronostics"><span class="mi">🏆</span><span class="mc"><b>Pronostics</b><small>Montantes et scores en direct</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="bigtikets"><span class="mi">🔥</span><span class="mc"><b>BIG TIKETS</b><small>Combinés risqués : week-end, LDC et Europa League</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="analyser"><span class="mi">📊</span><span class="mc"><b>Analyser xG</b><small>Meilleurs écarts, probabilités et value des cotes</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
@@ -414,6 +415,19 @@ details.xgdetails[open] summary::after{content:"−"}
   <div class="tabs" id="tabs" aria-label="Filtrer par statut"></div>
   <main id="list"><div class="msg">Chargement des pronostics…</div></main>
   <a class="wa" href="https://chat.whatsapp.com/BVqs6UZzItY47C5e2UWDuw?s=cl&p=a&iam=2" target="_blank" rel="noopener"><span class="wai"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></span><span class="wat"><b>Rejoins le groupe WhatsApp</b><small>Reste connecté à la communauté ezWinner</small></span><i>›</i></a>
+</section>
+
+<section id="screen-bigtikets" class="screen" data-screen="bigtikets" hidden>
+  <div class="screen-head">
+    <div class="eyebrow">Combinés risqués</div>
+    <h2>BIG TIKETS</h2>
+    <p>Les gros combinés du week-end, de Ligue des champions ou d’Europa League — et en semaine quand il n’y a pas de LDC. Plus de matchs, plus de risque : mise petite, plaisir grand.</p>
+    <div id="bigupd" aria-live="polite"></div>
+  </div>
+  <div class="stats" id="bigstats" aria-label="Statistiques BIG TIKETS"></div>
+  <div class="filter-label">Statut</div>
+  <div class="tabs" id="bigtabs" aria-label="Filtrer les BIG TIKETS par statut"></div>
+  <main id="biglist"><div class="msg">Chargement des BIG TIKETS…</div></main>
 </section>
 
 <section id="screen-analyser" class="screen" data-screen="analyser" hidden>
@@ -473,6 +487,11 @@ details.xgdetails[open] summary::after{content:"−"}
 // Lien de ton Google Sheet publié (CSV)
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBVGQOquwmXm5NUR67Fms_-UuliwBz0SRYQY-7tkBt89rgG6YsS-pMrkP1boWEJFo7aEBkOGNGeMKq/pub?gid=0&single=true&output=csv";
 
+// BIG TIKETS : coller ici l'URL CSV publiée de l'onglet « BIG TIKETS »
+// du même classeur PRONOAPP (voir BIG-TIKETS-FEUILLE.md). Tant qu'elle
+// est vide, l'écran affiche proprement « Aucun BIG TIKET pour le moment ».
+const BIG_TICKETS_CSV_URL = "";
+
 // Lien court : le Betcode est ajouté à la fin (ex. https://ks.gy/1KN00S905139)
 const BET_LINK = "https://ks.gy/1KN00S";
 const betUrl = c => BET_LINK + encodeURIComponent(c);
@@ -529,17 +548,9 @@ function toTickets(csv){
 
 let tickets = [], filtre = "all", section = "all";
 const isM = () => true;
-const NBA_RE = /\b(nba|hawks|celtics|nets|hornets|bulls|cavaliers|cavs|mavericks|mavs|nuggets|pistons|warriors|rockets|pacers|clippers|lakers|grizzlies|heat|bucks|timberwolves|wolves|pelicans|knicks|thunder|magic|76ers|sixers|suns|blazers|trail blazers|raptors|jazz|wizards|san antonio|sacramento kings)\b/i;
-const SCORE_RE = /^\s*\d{1,2}\s*[-:–]\s*\d{1,2}\s*$/;
 const kind = t => {
   const y = (t.type || "").toLowerCase().replace(/[^a-z]/g, "");
-  if(y.startsWith("montan")) return "montantes";
-  if(y === "nba") return "nba";
-  if(y.startsWith("correct") || y.startsWith("score")) return "score";
-  const ms = [], pr = [];
-  for(let n = 1; n <= 20; n++){ if(t["match" + n]) ms.push(t["match" + n]); if(t["prono" + n]) pr.push(t["prono" + n]); }
-  if(ms.length && ms.every(m => NBA_RE.test(m))) return "nba";
-  if(pr.length && pr.every(p => SCORE_RE.test(p))) return "score";
+  if(y.startsWith("montan") || t.palier) return "montantes";
   return "pronos";
 };
 const sectionTickets = () => section === "all" ? tickets : tickets.filter(t => kind(t) === section);
@@ -582,7 +593,7 @@ function renderStats(){
 
 function renderSections(){
   const box = $("sections"); box.innerHTML = "";
-  [["all","Tous"],["montantes","Montantes"],["nba","NBA"],["score","Correct score"],["pronos","Autres pronostics"]].forEach(([k, n]) => {
+  [["all","Tous"],["montantes","Montantes"],["pronos","Autres pronostics"]].forEach(([k, n]) => {
     const b = el("button", k === section ? "on" : "", n);
     b.onclick = () => { section = k; filtre = "all"; renderSections(); renderStats(); renderTabs(); renderList(); };
     box.appendChild(b);
@@ -615,7 +626,7 @@ function dayLabel(d){
 const VOTE_URL = "https://script.google.com/macros/s/AKfycbzW5mzya9n5XeHryRVjIlbDzieQcpgCbFnXvvHqk1Rf_2CWD3WLfVJw52uq_zhee25Oyg/exec";
 let myVotes = {}, counts = {};
 try { myVotes = JSON.parse(localStorage.getItem("ezw_votes") || "{}"); } catch(e){}
-const tid = t => (t.date || "") + "|" + (t.betcode || t.match1 || "");
+const tid = t => (t._source ? t._source + "|" : "") + (t.date || "") + "|" + (t.betcode || t.match1 || "");
 
 const lastVoteAt = {};
 function vote(t, dir){
@@ -695,19 +706,12 @@ async function partagerImage(slip, t){
   } finally { wrap.remove(); }
 }
 
-function renderList(){
-  const box = $("list"); box.innerHTML = "";
-  const items = sectionTickets().filter(t => filtre === "all" || t.etat === filtre);
-  if(section === "montantes") items.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (parseFloat(a.cote) || 0) - (parseFloat(b.cote) || 0));
-  if(!items.length){ box.appendChild(el("div", "msg", "Aucun ticket dans cette catégorie pour le moment.")); return; }
-  let last = null;
-  items.forEach(t => {
-    if(t.date !== last){ last = t.date; box.appendChild(el("h2", "day", dayLabel(t.date))); }
+function ticketCard(t, delay){
     const ms = [];
     for(let n = 1; n <= 20; n++) if(t["match" + n]) ms.push([t["match" + n], t["prono" + n] || "–", t["score" + n] || ""]);
-    const s = el("article", "slip " + t.etat); s.style.animationDelay = Math.min(box.children.length, 10) * 60 + "ms";
+    const s = el("article", "slip " + t.etat); s.style.animationDelay = Math.min(delay || 0, 10) * 60 + "ms";
     const top = el("div", "top");
-    top.append(el("span", "", kind(t) === "montantes" ? "Montante · " + (t.palier || "Cote " + (t.cote || "?")) : kind(t) === "nba" ? "NBA" : kind(t) === "score" ? "Correct score" : (ms.length > 1 ? "Combiné · " + ms.length + " matchs" : "Simple")), el("span", "badge " + t.etat, LABELS[t.etat]));
+    top.append(el("span", "", t._source === "big" ? "BIG TIKET" + (t.titre ? " · " + t.titre : "") + " · " + ms.length + " matchs" : kind(t) === "montantes" ? "Montante · " + (t.palier || "Cote " + (t.cote || "?")) : (ms.length > 1 ? "Combiné · " + ms.length + " matchs" : "Simple")), el("span", "badge " + t.etat, LABELS[t.etat]));
     s.appendChild(top);
     ms.forEach((m, i) => {
       const r = el("div", "row"), l = el("div", "l");
@@ -747,8 +751,68 @@ function renderList(){
       const stk = el("div", "stk", t.etat === "win" ? "😄" : t.etat === "lose" ? "😢" : "🤞");
       bet.append(stk, L, R); s.appendChild(bet);
     }
-    box.appendChild(s);
+    return s;
+}
+function renderTicketItems(box, items, emptyText){
+  box.innerHTML = "";
+  if(!items.length){ box.appendChild(el("div", "msg", emptyText)); return; }
+  let last = null;
+  items.forEach((t, i) => {
+    if(t.date !== last){ last = t.date; box.appendChild(el("h2", "day", dayLabel(t.date))); }
+    box.appendChild(ticketCard(t, i));
   });
+}
+function renderList(){
+  const items = sectionTickets().filter(t => filtre === "all" || t.etat === filtre);
+  if(section === "montantes") items.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (parseFloat(a.cote) || 0) - (parseFloat(b.cote) || 0));
+  renderTicketItems($("list"), items, "Aucun ticket dans cette catégorie pour le moment.");
+}
+
+// ===== BIG TIKETS (feuille séparée, combinés multi-matchs) =====
+let bigTickets = [], bigFiltre = "all", bigLoaded = false;
+function renderBigStats(){
+  const w = bigTickets.filter(t => t.etat === "win").length;
+  const l = bigTickets.filter(t => t.etat === "lose").length;
+  const net = bigTickets.reduce((a, t) => { const b = bilan(t); return t.etat === "win" ? a + b.gain - b.mise : t.etat === "lose" ? a - b.mise : a; }, 0);
+  const box = $("bigstats"); box.innerHTML = "";
+  [[(w + l) ? Math.round(100 * w / (w + l)) + " %" : "–", "Réussite"], [w, "Gagnés"], [l, "Perdus"], [(net > 0 ? "+" : "") + fmt(net), "Bilan"]].forEach(([v, k], i) => {
+    const s = el("div", "stat c" + i); s.append(el("strong", "", String(v)), el("span", "", k)); box.appendChild(s);
+  });
+}
+function renderBigTabs(){
+  const box = $("bigtabs"); box.innerHTML = "";
+  [["all","Tous"],["wait","En cours"],["win","Gagnés"],["lose","Perdus"]].forEach(([k, n]) => {
+    const b = el("button", k === bigFiltre ? "on" : "", n);
+    b.onclick = () => { bigFiltre = k; renderBigTabs(); renderBigList(); };
+    box.appendChild(b);
+  });
+}
+function renderBigList(){
+  renderTicketItems($("biglist"), bigTickets.filter(t => bigFiltre === "all" || t.etat === bigFiltre), "Aucun BIG TIKET pour le moment.");
+}
+async function loadBigTickets(){
+  if(!BIG_TICKETS_CSV_URL){
+    bigTickets = []; renderBigStats(); renderBigTabs(); renderBigList(); return;
+  }
+  let csv = null;
+  try {
+    const sep = BIG_TICKETS_CSV_URL.includes("?") ? "&" : "?";
+    const r = await fetch(BIG_TICKETS_CSV_URL + sep + "t=" + Date.now());
+    if(!r.ok) throw new Error(r.status);
+    csv = await r.text();
+    $("bigupd").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+    try { localStorage.setItem("ezw_big_csv", csv); } catch(e){}
+  } catch(e){
+    try { csv = localStorage.getItem("ezw_big_csv"); } catch(e2){}
+  }
+  if(csv === null){
+    $("biglist").innerHTML = "";
+    $("biglist").appendChild(el("div", "msg", "Impossible de charger les BIG TIKETS. Vérifie ta connexion et réessaie."));
+    renderBigStats(); renderBigTabs(); return;
+  }
+  bigTickets = toTickets(csv).map(t => { t._source = "big"; return t; });
+  renderBigStats(); renderBigTabs(); renderBigList();
+  if(VOTE_URL) fetch(VOTE_URL + "?t=" + Date.now()).then(r => r.json()).then(j => { counts = j || {}; renderBigList(); }).catch(() => {});
 }
 
 async function load(){
@@ -770,7 +834,7 @@ async function load(){
 
 // ===== Analyser xG (données via Apps Script, clé PitchAPI côté serveur) =====
 let xgLoaded = false, xgHistoryLoaded = false, currentView = "pronostics";
-const VIEWS = ["pronostics", "analyser", "ticket", "bankroll", "historique"];
+const VIEWS = ["pronostics", "bigtikets", "analyser", "ticket", "bankroll", "historique"];
 function setMenu(open){
   $("mainMenu").hidden = !open;
   $("menuBtn").setAttribute("aria-expanded", String(open));
@@ -787,6 +851,7 @@ function showView(v, pushHash = true){
   });
   setMenu(false);
   if(pushHash && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
+  if(v === "bigtikets" && !bigLoaded){ bigLoaded = true; loadBigTickets(); }
   if(v === "analyser" && !xgLoaded){ xgLoaded = true; loadXg(); }
   if(v === "historique" && !xgHistoryLoaded){ xgHistoryLoaded = true; loadXgHistory(); }
   window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
