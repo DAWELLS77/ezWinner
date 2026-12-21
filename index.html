@@ -215,10 +215,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .xgvalue input{flex:1;min-width:0;background:#0b0b0d;border:1px solid #4a3f22;border-radius:12px;color:#fff;font:inherit;font-size:20px;font-weight:700;padding:12px 14px;font-variant-numeric:tabular-nums}
 .xgvalue input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .xgverdict{margin-top:10px;font-size:14px;line-height:1.55;color:#cfc7ae}
-.xgverdict .tag{display:inline-block;font-weight:800;border-radius:8px;padding:2px 10px;margin-right:8px}
-.xgverdict .ok{background:rgba(46,160,67,.18);color:#5fd97a;border:1px solid rgba(46,160,67,.5)}
-.xgverdict .no{background:rgba(224,178,74,.12);color:var(--gold-hi);border:1px solid rgba(224,178,74,.4)}
-.xgverdict .bad{background:rgba(200,60,60,.14);color:#ff8a8a;border:1px solid rgba(200,60,60,.45)}
 .xghist{border:1px solid #3a3320;border-radius:14px;padding:12px 14px;margin-bottom:14px;background:rgba(224,178,74,.05);font-size:13.5px;color:#cfc7ae;line-height:1.65}
 .xghist h3{color:#fff;font-size:16px;margin-bottom:6px}
 .xghist table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -247,8 +243,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .tkbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .tkbtns button{flex:1;border:0;border-radius:12px;padding:12px 8px;font:inherit;font-weight:800;font-size:14px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#111}
 .tkbtns button.ghost{background:none;border:1px solid #4a3f22;color:#e8e0c8}
-.tkwarn{margin-top:10px;border:1px solid rgba(200,60,60,.5);background:rgba(200,60,60,.12);color:#ffb3b3;border-radius:10px;padding:9px 12px;font-size:13.5px}
-.tkok{margin-top:10px;border:1px solid rgba(46,160,67,.5);background:rgba(46,160,67,.12);color:#9fe8ae;border-radius:10px;padding:9px 12px;font-size:13.5px}
 .bkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .xgpanel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;margin-top:8px}
 .xgpanel td,.xgpanel th{padding:4px 2px;text-align:right}
@@ -356,6 +350,33 @@ details.xgdetails[open] summary::after{content:"−"}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screen{animation:none}}
 
+/* ===== Phase 4b — verdicts et alertes noir/or ===== */
+.notice{--notice:#b3ab97;--notice-border:rgba(179,171,151,.28);--notice-tint:rgba(179,171,151,.045);display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:13px 14px;border:1px solid var(--notice-border);border-left:3px solid var(--notice);border-radius:14px;background:linear-gradient(180deg,var(--notice-tint),rgba(255,255,255,.008)),#121216;color:#f3edda;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.notice-ok{--notice:#63c67d;--notice-border:rgba(99,198,125,.30);--notice-tint:rgba(99,198,125,.055)}
+.notice-warn{--notice:#e3b84f;--notice-border:rgba(227,184,79,.34);--notice-tint:rgba(227,184,79,.055)}
+.notice-bad{--notice:#d96a63;--notice-border:rgba(217,106,99,.32);--notice-tint:rgba(217,106,99,.05)}
+.notice-neutral{--notice:#b3ab97}
+.notice-dot{flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--notice);box-shadow:0 0 0 4px var(--notice-tint)}
+.notice-copy{min-width:0}
+.notice-title{display:block;color:#fff;font-size:15px;font-weight:850;line-height:1.3}
+.notice-line{display:block;color:#d8d0ba;font-size:13.5px;line-height:1.5}
+.notice-title+.notice-line{margin-top:2px}
+.notice-line+.notice-line{margin-top:2px}
+.xgverdict{margin-top:10px}
+.xgverdict .notice{margin-top:0}
+.res{border-left:3px solid var(--gold);background:#121216;color:#f3edda}
+.res.win{border-color:rgba(99,198,125,.30);border-left-color:#63c67d;background:linear-gradient(180deg,rgba(99,198,125,.055),rgba(255,255,255,.008)),#121216;color:#f3edda}
+.res.lose{border-color:rgba(217,106,99,.32);border-left-color:#d96a63;background:linear-gradient(180deg,rgba(217,106,99,.05),rgba(255,255,255,.008)),#121216;color:#f3edda}
+.res.wait{border-color:rgba(227,184,79,.34);border-left-color:var(--gold);background:linear-gradient(180deg,rgba(227,184,79,.055),rgba(255,255,255,.008)),#121216;color:var(--gold-hi)}
+.badge.lose{background:rgba(217,106,99,.16);color:#f3edda;border:1px solid rgba(217,106,99,.45)}
+.bet.lose .bc.l b{color:#e8e0c8;text-decoration-color:#d96a63}
+.bet.lose .bc.r b,.bet.lose .bc.r small{color:#e8e0c8}
+.bet.win .bc.r b,.bet.win .bc.r small{color:#dff5e3}
+.vb.down.on{background:rgba(217,106,99,.10);border-color:rgba(217,106,99,.55);color:#f3edda}
+.vb.up.on{background:rgba(99,198,125,.10);border-color:rgba(99,198,125,.55);color:#f3edda}
+.tksel button{color:#b3ab97}
+.msg{color:#d8d0ba}
+
 </style>
 </head>
 <body>
@@ -458,6 +479,16 @@ const betUrl = c => BET_LINK + encodeURIComponent(c);
 
 const $ = id => document.getElementById(id);
 function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function noticeBox(level, title, lines){
+  const box = el("div", "notice notice-" + level);
+  box.setAttribute("role", "status");
+  const dot = el("span", "notice-dot"); dot.setAttribute("aria-hidden", "true");
+  const copy = el("div", "notice-copy");
+  if(title) copy.appendChild(el("strong", "notice-title", title));
+  (Array.isArray(lines) ? lines : [lines]).filter(Boolean).forEach(line => copy.appendChild(el("span", "notice-line", line)));
+  box.append(dot, copy);
+  return box;
+}
 
 // Icône + manifeste pour « Ajouter à l’écran d’accueil »
 (function(){
@@ -821,17 +852,19 @@ function xgValueBox(m, prob){
   const verdict = el("div", "xgverdict");
   function render(){
     const odds = parseFloat(String(input.value).replace(",", "."));
-    if(!odds || odds <= 1){ verdict.textContent = "Saisis la cote pour comparer au modèle (" + xgPct(prob.fav) + ")."; return; }
+    verdict.innerHTML = "";
+    if(!odds || odds <= 1){
+      verdict.appendChild(noticeBox("neutral", "Comparer la cote", "Saisis une cote pour la confronter au modèle (" + xgPct(prob.fav) + ")."));
+      return;
+    }
     try{ localStorage.setItem(xgOddsKey(m), String(input.value)); }catch(e){}
     const implied = 1 / odds, diff = prob.fav - implied;
     const pts = (diff >= 0 ? "+" : "") + Math.round(diff * 100) + " pts";
-    let tag, cls, txt;
-    if(diff >= 0.05){ tag = "Value estimée"; cls = "ok"; txt = "le modèle voit " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + "). Reste prudent : absences et contexte peuvent expliquer l'écart."; }
-    else if(diff >= -0.02){ tag = "Pas de value"; cls = "no"; txt = "modèle " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + ") : le marché est d'accord avec le xG."; }
-    else { tag = "Cote trop basse"; cls = "bad"; txt = "modèle " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + ") : tu paierais ce favori plus cher que sa probabilité estimée."; }
-    verdict.innerHTML = "";
-    const t = el("span", "tag " + cls, tag);
-    verdict.append(t, document.createTextNode(txt));
+    let tag, level, txt;
+    if(diff >= 0.05){ tag = "Value estimée"; level = "ok"; txt = "Modèle " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + "). Absences et contexte peuvent expliquer l'écart."; }
+    else if(diff >= -0.02){ tag = "Pas de value"; level = "warn"; txt = "Modèle " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + ") : marché et xG sont d'accord."; }
+    else { tag = "Cote trop basse"; level = "bad"; txt = "Modèle " + xgPct(prob.fav) + " contre " + xgPct(implied) + " pour la cote (" + pts + ") : cote trop chère pour la probabilité estimée."; }
+    verdict.appendChild(noticeBox(level, tag, txt));
   }
   input.addEventListener("input", render);
   row.appendChild(input);
@@ -841,7 +874,7 @@ function xgValueBox(m, prob){
 }
 async function loadXgHistory(){
   const box = $("xghistory");
-  const fallback = msg => { box.innerHTML = ""; box.append(el("h3", "", "Résultats mesurés"), el("div", "", msg)); };
+  const fallback = msg => { box.innerHTML = ""; box.append(el("h3", "", "Résultats mesurés"), noticeBox("neutral", "Historique en cours", msg)); };
   try{
     const r = await fetch(VOTE_URL + "?action=xghistory");
     const j = await r.json();
@@ -849,9 +882,10 @@ async function loadXgHistory(){
     const settled = j.settled, n = settled.length;
     box.innerHTML = "";
     box.appendChild(el("h3", "", "Résultats mesurés"));
-    if(!n){ box.appendChild(el("div", "", "Historique en cours de constitution : les prédictions sont enregistrées avant les matchs et réglées après. Reviens dans quelques jours pour les premiers résultats.")); return; }
+    if(!n){ box.appendChild(noticeBox("neutral", "Historique en cours", "Les prédictions sont enregistrées avant les matchs et réglées après. Reviens dans quelques jours pour les premiers résultats.")); return; }
     const wins = settled.filter(x => x.favWon).length;
-    box.appendChild(el("div", "", n + " prédiction" + (n > 1 ? "s" : "") + " réglée" + (n > 1 ? "s" : "") + " · favori xG vainqueur : " + wins + "/" + n + " (" + Math.round(wins / n * 100) + " %)" + (n < 30 ? " · échantillon faible, trop tôt pour conclure." : ".")));
+    box.appendChild(el("div", "", n + " prédiction" + (n > 1 ? "s" : "") + " réglée" + (n > 1 ? "s" : "") + " · favori xG vainqueur : " + wins + "/" + n + " (" + Math.round(wins / n * 100) + " %)."));
+    if(n < 30) box.appendChild(noticeBox("warn", "Échantillon faible", "Trop tôt pour conclure : attends au moins 30 prédictions réglées."));
     const bands = [["Écart 0 – 0,5", 0, 0.5], ["Écart 0,5 – 1", 0.5, 1], ["Écart 1 et +", 1, Infinity]];
     const table = el("table");
     const head = el("tr"); ["Tranche", "Matchs", "Favori vainqueur"].forEach(t => head.appendChild(el("th", "", t)));
@@ -939,9 +973,9 @@ function tkKelly(prob, odds, capital){
 function tkNote(prob, odds){
   if(!tkSels.length) return null;
   const diff = odds > 1 ? prob - 1 / odds : null;
-  if(prob < 0.25 || (diff != null && diff <= -0.05)) return {label:"À éviter", cls:"tkwarn", why:"probabilité combinée faible ou cote nettement sous la probabilité modèle : mathématiquement perdant sur la durée."};
-  if(prob >= 0.55 && (diff == null || diff >= -0.02)) return {label:"Solide", cls:"tkok", why:"probabilité combinée correcte et cote pas inférieure au modèle. Solide ne veut pas dire gagné : le modèle ignore absences et contexte."};
-  return {label:"Risqué", cls:"tkwarn", why:"probabilité combinée moyenne : un seul échec casse tout le ticket. Réduis les sélections ou la mise."};
+  if(prob < 0.25 || (diff != null && diff <= -0.05)) return {label:"À éviter", level:"bad", why:"Probabilité trop faible ou cote trop basse pour le risque."};
+  if(prob >= 0.55 && (diff == null || diff >= -0.02)) return {label:"Solide", level:"ok", why:"Probabilité correcte et cote cohérente. Absences et contexte restent hors modèle."};
+  return {label:"Risqué", level:"warn", why:"Un seul échec casse le ticket. Réduis les sélections ou la mise."};
 }
 function xgMarketButtons(m, prob){
   const wrap = el("div", "xgmkts");
@@ -959,7 +993,7 @@ function xgMarketButtons(m, prob){
       const i = tkSels.findIndex(s => s.id === tkKey(m) && s.code === code);
       if(i >= 0){ tkSels.splice(i, 1); tkMsg = ""; }
       else if(tkSels.some(s => s.id === tkKey(m))){
-        tkMsg = "Corrélation bloquée : un seul pari par match dans le ticket (deux paris du même match ne sont pas indépendants). Retire d'abord la sélection existante.";
+        tkMsg = "Retire d'abord la sélection existante : deux paris du même match ne sont pas indépendants.";
       } else {
         tkSels.push({id: tkKey(m), league: m.league, date: m.date, home: m.home, away: m.away, code, label, prob: p});
         tkMsg = "";
@@ -995,7 +1029,7 @@ function renderTicket(){
   const prob = tkCombined(), note = tkNote(prob, odds);
   box.innerHTML = "";
   box.appendChild(el("h3", "", "Sélections et décision (" + tkSels.length + " sélection" + (tkSels.length > 1 ? "s" : "") + ")"));
-  if(tkMsg) box.appendChild(el("div", "tkwarn", tkMsg));
+  if(tkMsg) box.appendChild(noticeBox("warn", "Un seul pari par match", tkMsg));
   if(!tkSels.length){
     box.appendChild(el("div", "", "Ton ticket est vide. Va dans Analyser xG, choisis un marché sur une carte match, puis reviens ici pour vérifier l'ensemble. Aujourd'hui, si rien ne te convainc, rien ne vaut ton argent : passer est aussi une décision."));
     const goAnalyse = el("button", "empty-action", "Voir les matchs à analyser");
@@ -1021,16 +1055,20 @@ function renderTicket(){
     inp.value = tkStore.get("ezw_ticket_odds", "");
     inp.oninput = () => { tkStore.set("ezw_ticket_odds", inp.value); renderTicketKeepFocus(inp); };
     box.appendChild(inp);
-    if(odds > 1){
-      const diff = prob - 1 / odds;
-      box.appendChild(el("div", diff >= 0.05 ? "tkok" : "tkwarn",
-        "Value du ticket : " + (diff >= 0 ? "+" : "") + Math.round(diff * 100) + " pts (modèle " + xgPct(prob) + " contre " + xgPct(1 / odds) + " pour la cote)." +
-        (diff < 0 ? " Le modèle dit de passer : mise conseillée 0 G." : "")));
-      const stake = tkKelly(prob, odds, Number(tkBank.capital) || 0);
-      box.appendChild(el("div", "", "Mise conseillée (quart de Kelly, plafond 5 % du capital) : " + (stake > 0 ? tkFmtG(Math.max(stake, 10)) + (stake < 10 ? " (plancher affiché 10 G)" : "") : "0 G — passe ton tour") + "."));
+    if(note){
+      const lines = [];
+      if(odds > 1){
+        const diff = prob - 1 / odds;
+        const stake = tkKelly(prob, odds, Number(tkBank.capital) || 0);
+        lines.push("Value " + (diff >= 0 ? "+" : "") + Math.round(diff * 100) + " pts · modèle " + xgPct(prob) + " · cote " + xgPct(1 / odds) + ".");
+        lines.push("Mise conseillée : " + (stake > 0 ? tkFmtG(Math.max(stake, 10)) + (stake < 10 ? " (plancher affiché 10 G)" : "") + " — quart de Kelly, plafond 5 % du capital." : "0 G — le modèle dit de passer."));
+      } else {
+        lines.push("Saisis la cote totale pour mesurer la value et la mise conseillée.");
+      }
+      lines.push(note.why);
+      if(prob < 0.25 && tkSels.length > 1) lines.push(tkSels.length + " sélections : moins d'1 chance sur 4 de tout passer.");
+      box.appendChild(noticeBox(note.level, note.label, lines));
     }
-    if(note) box.appendChild(el("div", note.cls, "Note du ticket : " + note.label + " — " + note.why));
-    if(prob < 0.25 && tkSels.length > 1) box.appendChild(el("div", "tkwarn", "Attention : même avec des favoris, " + tkSels.length + " sélections donnent moins d'1 chance sur 4 de tout passer."));
     const btns = el("div", "tkbtns");
     const copy = el("button", "ghost", "Copier le résumé");
     copy.onclick = async () => {
@@ -1101,18 +1139,20 @@ function renderBankSim(){
   const head = el("tr"); ["Palier", "Mise", "Risque cumulé", "% capital"].forEach(t => head.appendChild(el("th", "", t)));
   table.appendChild(head);
   let lost = 0;
+  const simNotices = [];
   for(let i = 1; i <= 6; i++){
     const stake = lost / (odds - 1) + base;
     lost += stake;
     const tr = el("tr");
     tr.append(el("td", "", "Palier " + i + (i === Number(tkBank.palier) ? " ← actuel" : "")), el("td", "", tkFmtG(stake)), el("td", "", tkFmtG(lost)), el("td", "", cap ? Math.round(stake / cap * 100) + " %" : "–"));
     table.appendChild(tr);
-    if(cap && stake > cap * 0.10) sim.appendChild(el("div", "tkwarn", "⚠️ Au palier " + i + ", la mise (" + tkFmtG(stake) + ") dépasse 10 % de ton capital : c'est le moment de réduire ou d'arrêter la montante, pas de forcer."));
-    if(cap && lost > cap){ sim.appendChild(el("div", "tkwarn", "⛔ Risque cumulé supérieur à tout ton capital dès le palier " + i + " : cette montante peut te ruiner.")); break; }
+    if(cap && stake > cap * 0.10) simNotices.push(noticeBox("warn", "Mise élevée au palier " + i, "La mise (" + tkFmtG(stake) + ") dépasse 10 % de ton capital. Réduis ou arrête la montante, ne force pas."));
+    if(cap && lost > cap){ simNotices.push(noticeBox("bad", "Risque maximal au palier " + i, "Le risque cumulé dépasse tout ton capital : cette montante peut te ruiner.")); break; }
   }
   sim.appendChild(table);
+  simNotices.forEach(n => sim.appendChild(n));
   const pLose = 1 - 1 / odds;
-  sim.appendChild(el("div", "", "Probabilité d'enchaîner 3 pertes : " + xgPct(Math.pow(pLose, 3)) + " · 5 pertes : " + xgPct(Math.pow(pLose, 5)) + " (à cote juste). Sur une saison de tickets, ces séries arrivent : dimensionne pour survivre, pas pour rêver."));
+  sim.appendChild(noticeBox("neutral", "Séries de pertes", "3 pertes d'affilée : " + xgPct(Math.pow(pLose, 3)) + " · 5 pertes : " + xgPct(Math.pow(pLose, 5)) + " (à cote juste). Dimensionne pour survivre, pas pour rêver."));
 }
 function renderJournal(){
   const jbox = $("bkjournal"); if(!jbox) return;
@@ -1123,8 +1163,8 @@ function renderJournal(){
   const staked = settled.reduce((a, j) => a + j.stake, 0);
   const profit = settled.reduce((a, j) => a + (j.status === "won" ? j.stake * ((j.odds || 1) - 1) : -j.stake), 0);
   jbox.appendChild(el("div", "", settled.length + " ticket(s) réglé(s) · profit " + (profit >= 0 ? "+" : "") + tkFmtG(profit) +
-    (staked ? " · ROI personnel " + (profit / staked * 100).toFixed(1).replace(".", ",") + " %" : "") +
-    (settled.length < 30 ? " · échantillon faible, trop tôt pour conclure." : ".")));
+    (staked ? " · ROI personnel " + (profit / staked * 100).toFixed(1).replace(".", ",") + " %" : "") + "."));
+  if(settled.length < 30) jbox.appendChild(noticeBox("warn", "Échantillon faible", "Trop tôt pour conclure sur ton ROI : attends au moins 30 tickets réglés."));
   if(settled.length > 1){
     let cum = 0; const pts = settled.slice().reverse().map(j => { cum += j.status === "won" ? j.stake * ((j.odds || 1) - 1) : -j.stake; return cum; });
     const min = Math.min(0, ...pts), max = Math.max(0, ...pts), rg = (max - min) || 1;
@@ -1133,7 +1173,7 @@ function renderJournal(){
     svg.setAttribute("viewBox", "0 0 300 64"); svg.setAttribute("style", "width:100%;height:64px;margin-top:6px");
     const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
     line.setAttribute("points", coords); line.setAttribute("fill", "none");
-    line.setAttribute("stroke", profit >= 0 ? "#5fd97a" : "#ff8a8a"); line.setAttribute("stroke-width", "2.5");
+    line.setAttribute("stroke", profit >= 0 ? "#63c67d" : "#d96a63"); line.setAttribute("stroke-width", "2.5");
     svg.appendChild(line); jbox.appendChild(svg);
     jbox.appendChild(el("div", "sub2", "Courbe de profit cumulé (tickets réglés, du plus ancien au plus récent)."));
   }
