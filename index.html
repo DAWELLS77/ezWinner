@@ -191,6 +191,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .shh b{color:var(--gold-hi)}.shh img{height:46px;width:auto}
 .shf{text-align:center;margin-top:14px;font-size:12px;color:var(--mute);line-height:1.6}
 .shf b{color:var(--gold-hi);font-size:13px}
+
+/* ===== Analyser xG ===== */
+.viewnav{display:flex;gap:2px;border-radius:14px;padding:4px;margin:12px 0;background:rgba(14,14,17,.88);border:1px solid #2d2615}
+.viewnav button{flex:1;border:0;background:none;color:var(--mute);padding:10px;border-radius:10px;font:inherit;font-size:15px;font-weight:700}
+.viewnav button.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#111}
+.xgcard{background:linear-gradient(180deg,#17171b,#0e0e11);border:1px solid #2d2615;border-left:5px solid var(--gold);border-radius:16px;margin-bottom:14px;padding:14px 16px;box-shadow:0 14px 32px rgba(0,0,0,.6)}
+.xgcard h3{font-size:17px;color:#fff;line-height:1.3}
+.xgmeta{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.xgedge{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:9px 12px;border-radius:10px;background:rgba(224,178,74,.12);border:1px solid rgba(224,178,74,.35);color:var(--gold-hi);font-size:14px}
+.xgedge b{font-size:20px;font-variant-numeric:tabular-nums}
+.xggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xgteam{border:1px solid var(--line);border-radius:12px;padding:10px}
+.xgteam b{display:block;color:#fff;font-size:14px;margin-bottom:6px}
+.xgteam div{display:flex;justify-content:space-between;font-size:13px;color:#cfc7ae;padding:2px 0;font-variant-numeric:tabular-nums}
+.xglimits{font-size:12.5px;color:#a49d88;line-height:1.6;border:1px solid #3a3320;border-radius:14px;padding:12px 14px;margin-bottom:14px;background:rgba(224,178,74,.05)}
 </style>
 </head>
 <body>
@@ -200,6 +215,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
   <div id="upd"></div>
 </header>
 <a class="wa" href="https://chat.whatsapp.com/BVqs6UZzItY47C5e2UWDuw?s=cl&p=a&iam=2" target="_blank" rel="noopener"><span class="wai"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></span><span class="wat"><b>Rejoins le groupe WhatsApp</b><small>Reste connecté à la communauté ezWinner</small></span><i>›</i></a>
+<div class="viewnav" id="viewnav"><button id="vn-pronos" class="on">Pronostics</button><button id="vn-analyser">Analyser xG</button></div>
+<section id="analyser" hidden>
+<div class="xglimits"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.</div>
+<div id="xglist"><div class="msg">Chargement de l'analyse xG…</div></div>
+</section>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <main id="list"><div class="msg">Chargement des pronostics…</div></main>
@@ -493,6 +513,60 @@ async function load(){
   renderStats(); renderTabs(); renderList();
   if(VOTE_URL) fetch(VOTE_URL + "?t=" + Date.now()).then(r => r.json()).then(j => { counts = j || {}; renderList(); }).catch(() => {});
 }
+
+// ===== Analyser xG (données via Apps Script, clé PitchAPI côté serveur) =====
+let xgLoaded = false;
+function showView(v){
+  const ana = v === "analyser";
+  $("analyser").hidden = !ana;
+  $("stats").hidden = ana; $("tabs").hidden = ana; $("list").hidden = ana;
+  $("vn-pronos").classList.toggle("on", !ana);
+  $("vn-analyser").classList.toggle("on", ana);
+  if(ana && !xgLoaded){ xgLoaded = true; loadXg(); }
+}
+$("vn-pronos").onclick = () => showView("pronos");
+$("vn-analyser").onclick = () => showView("analyser");
+const xgFmt = n => n == null ? "–" : Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function xgTeamBox(name, venue, stats, form){
+  const b = el("div","xgteam");
+  b.appendChild(el("b","",name+" · "+venue+(form ? " · "+form : "")));
+  [["20 matchs",stats.last20],["10 matchs",stats.last10]].forEach(([label,st]) => {
+    if(!st) return;
+    const head = el("div",""); head.append(el("span","",label+" ("+st.n+")"), el("span","","diff. "+(st.diff>0?"+":"")+xgFmt(st.diff)));
+    const line = el("div",""); line.append(el("span","","xG créé / concédé"), el("span","",xgFmt(st.xgf)+" / "+xgFmt(st.xga)));
+    const line2 = el("div",""); line2.append(el("span","","Buts / grosses occ."), el("span","",xgFmt(st.gf)+" / "+xgFmt(st.big)));
+    b.append(head,line,line2);
+  });
+  return b;
+}
+async function loadXg(){
+  const box = $("xglist");
+  try{
+    const r = await fetch(VOTE_URL + "?action=xg");
+    const j = await r.json();
+    if(j.error) throw new Error(j.error);
+    box.innerHTML = "";
+    const upd = el("p","xgmeta","Source : "+(j.source||"xG")+" · mis à jour "+new Date(j.updated).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" · ligues : "+(j.leagues||[]).join(", "));
+    box.appendChild(upd);
+    if(!j.matches || !j.matches.length){ box.appendChild(el("div","msg","Aucun match à venir analysable pour le moment.")); return; }
+    j.matches.forEach(m => {
+      const c = el("article","xgcard");
+      c.appendChild(el("div","xgmeta",m.league+" · "+new Date(m.date).toLocaleString("fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})));
+      c.appendChild(el("h3","",m.home+" — "+m.away));
+      const e = el("div","xgedge");
+      e.append(el("span","","Avantage xG : "+m.favored), el("b","",(m.edge>0?"+":"")+xgFmt(m.edge)));
+      c.appendChild(e);
+      const g = el("div","xggrid");
+      g.append(xgTeamBox(m.home,"domicile",m.homeStats,m.homeForm), xgTeamBox(m.away,"extérieur",m.awayStats,m.awayForm));
+      c.appendChild(g);
+      box.appendChild(c);
+    });
+  }catch(err){
+    box.innerHTML = "";
+    box.appendChild(el("div","msg","Analyse xG indisponible pour le moment. Réessaie plus tard."));
+  }
+}
+
 load();
 setInterval(load, 120000);
 document.addEventListener("click", e => {
