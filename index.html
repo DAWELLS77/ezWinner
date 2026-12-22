@@ -380,6 +380,19 @@ details.xgdetails[open] summary::after{content:"−"}
 .tksel button{color:#b3ab97}
 .msg{color:#d8d0ba}
 
+/* ===== Soutenir ezWinner ===== */
+.support-intro{color:#ddd5bd;font-size:15px;line-height:1.6;margin:0 2px 16px}
+.support-intro b{color:#fff}
+.support-card{border:1px solid rgba(227,184,79,.24);border-radius:20px;padding:17px;margin-bottom:16px;background:linear-gradient(180deg,rgba(23,23,29,.96),rgba(12,12,16,.96));box-shadow:0 16px 36px rgba(0,0,0,.42)}
+.support-card h3{color:#fff;font-size:19px;line-height:1.25;margin:0 0 6px}
+.support-card p{color:var(--mute);font-size:14px;line-height:1.55;margin:0 0 12px}
+.support-num{display:block;color:var(--gold-hi);font-size:24px;font-weight:900;letter-spacing:.4px;font-variant-numeric:tabular-nums;margin:2px 0 14px}
+.support-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;min-height:54px;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:900;font-size:16px;text-decoration:none;cursor:pointer}
+.support-btn.wa-btn{background:linear-gradient(180deg,#2ee06f,#1eb856);color:#06280f;box-shadow:0 10px 26px rgba(37,211,102,.28)}
+.support-btn.copy-btn{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;box-shadow:0 10px 26px rgba(224,178,74,.25)}
+.support-btn:active{transform:scale(.985)}
+.support-note{color:var(--mute);font-size:13px;line-height:1.55;margin:2px 2px 0}
+
 </style>
 </head>
 <body>
@@ -403,6 +416,7 @@ details.xgdetails[open] summary::after{content:"−"}
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique du modèle</b><small>Résultats mesurés, réussites et ratés</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir ezWinner</b><small>Garder l’application gratuite et la faire grandir</small></span><span class="chev">›</span></button>
   </nav>
 </header>
 
@@ -510,6 +524,28 @@ details.xgdetails[open] summary::after{content:"−"}
     <summary>Comment lire cet historique</summary>
     <div class="limits-body">Le taux global peut tromper : regarde surtout les tranches d’écart et attends au moins 30 prédictions réglées avant de tirer une conclusion. Le ROI théorique n’utilise que les cotes que tu as saisies sur cet appareil ; ce n’est pas un ROI public inventé.</div>
   </details>
+</section>
+
+<section id="screen-soutenir" class="screen" data-screen="soutenir" hidden>
+  <div class="screen-head">
+    <div class="eyebrow">ezWinner reste gratuit</div>
+    <h2>Soutenir ezWinner</h2>
+    <p>Une application indépendante, sans publicité, construite pour la communauté.</p>
+  </div>
+  <p class="support-intro"><b>ezWinner est gratuit, sans publicité</b>, développé et maintenu bénévolement. Si l’application t’aide au quotidien, tu peux la soutenir volontairement : ta contribution aide à couvrir les coûts et le temps de développement, pour <b>garder ezWinner gratuit</b> et continuer à l’améliorer. Merci pour ta confiance.</p>
+  <div class="support-card">
+    <h3>💬 Soutenir via WhatsApp</h3>
+    <p>Écris-nous directement sur WhatsApp pour soutenir ezWinner et échanger avec l’équipe.</p>
+    <span class="support-num">+509 37 90 88 78</span>
+    <a class="support-btn wa-btn" href="https://wa.me/50937908878?text=Bonjour%2C%20je%20soutiens%20ezWinner" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+  </div>
+  <div class="support-card">
+    <h3>📱 Soutenir via Natcash</h3>
+    <p>Envoie ton soutien par transfert Natcash vers ce numéro, du montant de ton choix.</p>
+    <span class="support-num">+509 41 58 33 97</span>
+    <button id="natcashCopy" class="support-btn copy-btn" type="button">Copier le numéro</button>
+  </div>
+  <p class="support-note">Le soutien est entièrement volontaire et ne change rien à l’accès : toutes les fonctionnalités restent gratuites pour tout le monde, sans accès premium. Il ne garantit aucun gain et n’influence pas les pronostics.</p>
 </section>
 
 <p class="warn">Les pronostics ne garantissent aucun gain. Les paris comportent des risques : joue avec modération, 18 ans et plus.</p>
@@ -884,7 +920,7 @@ async function load(){
 
 // ===== Analyser xG (données via Apps Script, clé PitchAPI côté serveur) =====
 let xgLoaded = false, xgHistoryLoaded = false, currentView = "pronostics";
-const VIEWS = ["pronostics", "bigtikets", "nba", "correct-score", "analyser", "ticket", "bankroll", "historique"];
+const VIEWS = ["pronostics", "bigtikets", "nba", "correct-score", "analyser", "ticket", "bankroll", "historique", "soutenir"];
 function setMenu(open){
   $("mainMenu").hidden = !open;
   $("menuBtn").setAttribute("aria-expanded", String(open));
@@ -910,6 +946,12 @@ function showView(v, pushHash = true){
 $("menuBtn").onclick = () => setMenu($("mainMenu").hidden);
 document.querySelectorAll(".menu-item").forEach(item => { item.onclick = () => showView(item.dataset.view); });
 window.addEventListener("hashchange", () => showView(location.hash.slice(1), false));
+$("natcashCopy").onclick = async () => {
+  const b = $("natcashCopy");
+  try { await navigator.clipboard.writeText("41583397"); b.textContent = "Copié ✓"; }
+  catch(e){ b.textContent = "41583397"; }
+  setTimeout(() => b.textContent = "Copier le numéro", 2000);
+};
 window.addEventListener("popstate", () => showView(location.hash.slice(1), false));
 const xgFmt = n => n == null ? "–" : Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
 function xgTeamBox(name, venue, stats, form){
