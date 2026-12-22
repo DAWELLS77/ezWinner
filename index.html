@@ -365,6 +365,8 @@ details.xgdetails[open] summary::after{content:"−"}
 .notice-line+.notice-line{margin-top:2px}
 .xgverdict{margin-top:10px}
 .xgverdict .notice{margin-top:0}
+.xgmarket{margin-top:12px}
+.xgmarket .notice{margin-top:0}
 .res{border-left:3px solid var(--gold);background:#121216;color:#f3edda}
 .res.win{border-color:rgba(99,198,125,.30);border-left-color:#63c67d;background:linear-gradient(180deg,rgba(99,198,125,.055),rgba(255,255,255,.008)),#121216;color:#f3edda}
 .res.lose{border-color:rgba(217,106,99,.32);border-left-color:#d96a63;background:linear-gradient(180deg,rgba(217,106,99,.05),rgba(255,255,255,.008)),#121216;color:#f3edda}
@@ -472,7 +474,7 @@ details.xgdetails[open] summary::after{content:"−"}
   </div>
   <details class="limits">
     <summary>Comprendre le modèle et ses limites</summary>
-    <div class="limits-body"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.<br><b>Probabilité modèle :</b> estimation Poisson prudente à partir des xG créés/concédés domicile/extérieur sur 20 matchs, régressée vers la moyenne et plafonnée entre 8 % et 92 % — elle ignore absences, motivation et météo, que le marché connaît. « Value » seulement si la probabilité modèle dépasse celle de ta cote d'au moins 5 points. Estimation expérimentale, pas une garantie.</div>
+    <div class="limits-body"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.<br><b>Probabilité modèle :</b> estimation Poisson prudente à partir des xG créés/concédés domicile/extérieur sur 20 matchs, régressée vers la moyenne et plafonnée entre 8 % et 92 % — elle ignore absences, motivation et météo, que le marché connaît. « Value » seulement si la probabilité modèle dépasse celle de ta cote d'au moins 5 points. Estimation expérimentale, pas une garantie.<br><b>Marché :</b> quand il est disponible, le détail affiche aussi les probabilités du marché (cotes justes, marge retirée — Data: TipsAudit) comme deuxième opinion, avec l'écart modèle − marché pour le favori xG. Couverture partielle : tous les matchs n'y sont pas ; si rien ne s'affiche, le match n'est simplement pas couvert ou l'API ne répond pas, l'analyse xG reste complète.</div>
   </details>
   <div id="xgquick" class="xgquick" hidden></div>
   <div class="filter-label">Tous les matchs analysés</div>
@@ -986,6 +988,93 @@ function xgValueBox(m, prob){
   render();
   return box;
 }
+// ===== Marché TipsAudit : deuxième opinion (cotes justes, marge retirée) =====
+// API gratuite sans clé, CORS ouvert. Règles fournisseur respectées :
+// crédit visible « Data: TipsAudit » à côté des chiffres, cache local
+// 10 minutes (jamais plus d'un appel toutes les 5 minutes), échec
+// silencieux : sans réponse, l'Analyser xG reste 100 % fonctionnel.
+const TIPSAUDIT_URL = "https://tipsaudit.com/api/v1/predictions";
+const TIPSAUDIT_KEY = "ezw_tipsaudit_v1";
+const TIPSAUDIT_TTL = 10 * 60 * 1000;
+let tipsAuditPromise = null;
+function taNorm(name){
+  return String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean)
+    .filter(t => !["fc","sc","cf","ac","cd","sd","ud","rc","ca","cp","club","de","da","do","the","futebol","football"].includes(t))
+    .join(" ");
+}
+function taTeamMatch(a, b){
+  const x = taNorm(a), y = taNorm(b);
+  if(!x || !y) return false;
+  if(x === y) return true;
+  const xt = x.split(" "), yt = y.split(" ");
+  const small = xt.length < yt.length ? xt : yt, big = xt.length < yt.length ? yt : xt;
+  if(small.length === 1 && small[0].length < 4) return false;
+  // Tolérance limitée aux suffixes usuels (ex. Estoril / Estoril Praia).
+  // Un qualificatif distinctif (City, United, Sociedad, Madrid…) ne
+  // s'apparie jamais : en cas de doute, pas de donnée marché affichée.
+  const extra = big.filter(t => !small.includes(t));
+  return extra.length > 0 && small.every(t => big.includes(t)) && extra.every(t => t === "praia");
+}
+function taFind(preds, m){
+  const t = new Date(m.date).getTime();
+  if(!isFinite(t)) return null;
+  let best = null, bestDiff = Infinity;
+  for(const p of preds || []){
+    if(!p || !p.fair_probabilities || !p.fair_odds) continue;
+    if(!taTeamMatch(m.home, p.home) || !taTeamMatch(m.away, p.away)) continue;
+    const diff = Math.abs(new Date(p.kickoff_utc).getTime() - t);
+    if(!isFinite(diff) || diff > 48 * 3600 * 1000) continue;
+    if(diff < bestDiff){ best = p; bestDiff = diff; }
+  }
+  return best;
+}
+function loadTipsAudit(){
+  if(tipsAuditPromise) return tipsAuditPromise;
+  tipsAuditPromise = (async () => {
+    let cached = null;
+    try{ cached = JSON.parse(localStorage.getItem(TIPSAUDIT_KEY) || "null"); }catch(e){}
+    if(cached && Array.isArray(cached.predictions) && Date.now() - cached.ts < TIPSAUDIT_TTL) return cached;
+    try{
+      const r = await fetch(TIPSAUDIT_URL);
+      if(!r.ok) throw new Error("http " + r.status);
+      const j = await r.json();
+      if(!j || !Array.isArray(j.predictions)) throw new Error("format");
+      const slim = j.predictions
+        .filter(p => p && p.home && p.away && p.fair_probabilities && p.fair_odds)
+        .map(p => ({league:p.league, home:p.home, away:p.away, kickoff_utc:p.kickoff_utc, fair_odds:p.fair_odds, fair_probabilities:p.fair_probabilities}));
+      const data = {ts: Date.now(), predictions: slim};
+      try{ localStorage.setItem(TIPSAUDIT_KEY, JSON.stringify(data)); }catch(e){}
+      return data;
+    }catch(e){
+      // Repli sur le dernier cache connu, sinon rien : jamais d'erreur affichée.
+      return (cached && Array.isArray(cached.predictions)) ? cached : null;
+    }
+  })();
+  return tipsAuditPromise;
+}
+function xgMarketBox(m, prob, p, ts){
+  const fp = p.fair_probabilities, fo = p.fair_odds;
+  const marketFav = (m.favored === m.home) ? fp.home : fp.away;
+  const diff = prob.fav - marketFav;
+  const pts = (diff >= 0 ? "+" : "") + Math.round(diff * 100) + " pts";
+  const when = ts ? new Date(ts).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}) : "";
+  return noticeBox("neutral", "Marché : deuxième opinion", [
+    m.home + " " + xgPct(fp.home) + " (cote juste " + xgFmt(fo.home) + ") · Nul " + xgPct(fp.draw) + " (" + xgFmt(fo.draw) + ") · " + m.away + " " + xgPct(fp.away) + " (" + xgFmt(fo.away) + ")",
+    "Écart modèle − marché pour " + m.favored + " : modèle " + xgPct(prob.fav) + " contre marché " + xgPct(marketFav) + " (" + pts + ").",
+    "Le marché n'est pas la vérité : il connaît absences et contexte que le xG ignore. Un écart positif n'est pas une promesse de value.",
+    "Data: TipsAudit · cotes justes (marge retirée)" + (when ? ", relevées à " + when : "")
+  ]);
+}
+async function fillMarketSlots(slots){
+  if(!slots.length) return;
+  const data = await loadTipsAudit().catch(() => null);
+  if(!data) return;
+  slots.forEach(s => {
+    const p = taFind(data.predictions, s.m);
+    if(p) s.slot.appendChild(xgMarketBox(s.m, s.prob, p, data.ts));
+  });
+}
 async function loadXgHistory(){
   const box = $("xghistory");
   const fallback = msg => { box.innerHTML = ""; box.append(el("h3", "", "Résultats mesurés"), noticeBox("neutral", "Historique en cours", msg)); };
@@ -1037,6 +1126,7 @@ async function loadXg(){
     box.appendChild(upd);
     if(!j.matches || !j.matches.length){ box.appendChild(el("div","msg","Aucun match à venir analysable pour le moment.")); return; }
     renderQuick(j.matches);
+    const marketSlots = [];
     j.matches.forEach((m, matchIndex) => {
       const c = el("article","xgcard"); c.id = "xg-match-" + matchIndex;
       c.appendChild(el("div","xgmeta",m.league+" · "+new Date(m.date).toLocaleString("fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})));
@@ -1056,11 +1146,14 @@ async function loadXg(){
         details.appendChild(g);
         const pr = el("div","xgprob");
         pr.append(el("span","",m.home+" "+xgPct(prob.home)), el("span","","Nul "+xgPct(prob.draw)), el("span","",m.away+" "+xgPct(prob.away)));
-        details.append(pr, xgValueBox(m, prob));
+        const marketSlot = el("div", "xgmarket");
+        marketSlots.push({m, prob, slot: marketSlot});
+        details.append(pr, marketSlot, xgValueBox(m, prob));
         c.appendChild(details);
       }
       box.appendChild(c);
     });
+    fillMarketSlots(marketSlots);
   }catch(err){
     box.innerHTML = "";
     xgLoaded = false; box.appendChild(el("div","msg","Analyse xG indisponible pour le moment. Reviens sur cet écran pour réessayer."));
