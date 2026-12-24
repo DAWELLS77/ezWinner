@@ -479,17 +479,25 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(prefers-reduced-motion:reduce){.premium-hero,.premium-plan,.premium-card{animation:none!important;transition:none!important}}
 
 
-/* Promo Premium à l’ouverture : fermable, non bloquante */
+/* Promo Premium à l’ouverture : visuelle, courte, fermable, non bloquante */
 .premium-promo{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;padding:max(14px,env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:promoFade .25s ease both}
 .premium-promo[hidden]{display:none}
 @keyframes promoFade{from{opacity:0}to{opacity:1}}
-.premium-promo-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;border:1px solid rgba(248,220,134,.58);border-radius:24px;padding:22px;background:radial-gradient(circle at 90% 0,rgba(248,220,134,.32),transparent 42%),linear-gradient(160deg,#211a0d,#111116 58%,#0c0c10);box-shadow:0 26px 70px rgba(0,0,0,.65);animation:promoUp .42s cubic-bezier(.2,.9,.3,1) both}
+.premium-promo-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;border:1px solid rgba(248,220,134,.58);border-radius:24px;padding:20px;background:radial-gradient(circle at 90% 0,rgba(248,220,134,.34),transparent 42%),linear-gradient(160deg,#211a0d,#111116 58%,#0c0c10);box-shadow:0 26px 70px rgba(0,0,0,.65);animation:promoUp .42s cubic-bezier(.2,.9,.3,1) both}
 @keyframes promoUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
-.premium-promo-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border:1px solid rgba(248,220,134,.35);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
-.premium-promo-card h3{margin:0 48px 8px 0;color:#fff;font-size:25px;line-height:1.15}.premium-promo-card p{color:#ddd5bd;font-size:15px;line-height:1.55;margin:0 0 14px}
-.premium-promo-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.premium-promo-prices span{border:1px solid rgba(227,184,79,.28);border-radius:14px;padding:10px 6px;text-align:center;color:var(--gold-hi);font-weight:900;background:rgba(227,184,79,.08)}.premium-promo-prices small{display:block;color:var(--mute);font-weight:700;margin-top:2px}
+.premium-promo-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border:1px solid rgba(248,220,134,.35);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:20px;font-weight:900;cursor:pointer;z-index:2}
+.premium-promo-card h3{margin:2px 48px 14px 0;color:#fff;font-size:28px;line-height:1.1}
+.premium-promo-benefits{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}
+.premium-promo-benefit{display:flex;align-items:center;gap:9px;border:1px solid rgba(227,184,79,.24);border-radius:15px;padding:11px 12px;background:rgba(255,255,255,.035);color:#fff;font-size:13.5px;font-weight:800;line-height:1.25}
+.premium-promo-benefit .ico{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(227,184,79,.15);border:1px solid rgba(248,220,134,.3);font-size:18px}
+.premium-promo-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px;align-items:stretch}
+.premium-promo-price{position:relative;border:1px solid rgba(227,184,79,.28);border-radius:16px;padding:13px 5px 11px;text-align:center;color:var(--gold-hi);background:rgba(227,184,79,.06)}
+.premium-promo-price b{display:block;font-size:19px;font-weight:900;white-space:nowrap}
+.premium-promo-price small{display:block;color:var(--mute);font-weight:700;margin-top:3px;font-size:12px}
+.premium-promo-price.reco{border-color:rgba(248,220,134,.85);background:linear-gradient(180deg,rgba(248,220,134,.24),rgba(227,184,79,.1));box-shadow:0 10px 26px rgba(227,184,79,.18)}
+.premium-promo-price .badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font-size:9.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .premium-promo-actions{display:grid;gap:10px}.premium-free-btn{min-height:52px;border:1px solid rgba(248,220,134,.38);border-radius:14px;background:transparent;color:#fff;font:inherit;font-weight:900;cursor:pointer}.premium-free-btn:active,.premium-promo-close:active{transform:scale(.97)}
-@media(max-width:430px){.premium-promo-prices{grid-template-columns:1fr}.premium-promo-prices span{text-align:left;padding:11px 13px}.premium-promo-prices small{display:inline;margin-left:6px}}
+@media(max-width:380px){.premium-promo-card{padding:17px}.premium-promo-benefit{font-size:12.5px;padding:10px}.premium-promo-price b{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.premium-promo,.premium-promo-card{animation:none!important}}
 
 
@@ -710,9 +718,18 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   <div class="premium-promo-card">
     <button id="premiumPromoClose" class="premium-promo-close" type="button" aria-label="Fermer">✕</button>
     <div class="eyebrow">Soutenir ezWinner</div>
-    <h3 id="premiumPromoTitle">👑 Passe en Premium</h3>
-    <p>Funtikets en avance, ticket Premium exclusif, analyses de chaque jambe, alertes compositions et groupe WhatsApp Premium. Paiement simple par Natcash, activation après envoi de ton nom et de la capture du message de paiement sur WhatsApp.</p>
-    <div class="premium-promo-prices"><span>250 G<small>1 semaine</small></span><span>750 G<small>1 mois</small></span><span>1 800 G<small>3 mois</small></span></div>
+    <h3 id="premiumPromoTitle">👑 Premium</h3>
+    <div class="premium-promo-benefits">
+      <div class="premium-promo-benefit"><span class="ico">🔥</span>Funtikets en avance</div>
+      <div class="premium-promo-benefit"><span class="ico">🎟️</span>Ticket exclusif</div>
+      <div class="premium-promo-benefit"><span class="ico">🔍</span>Analyses par jambe</div>
+      <div class="premium-promo-benefit"><span class="ico">💬</span>Groupe WhatsApp</div>
+    </div>
+    <div class="premium-promo-prices">
+      <div class="premium-promo-price"><b>250 G</b><small>1 semaine</small></div>
+      <div class="premium-promo-price reco"><span class="badge">Populaire</span><b>750 G</b><small>1 mois</small></div>
+      <div class="premium-promo-price"><b>1 800 G</b><small>3 mois</small></div>
+    </div>
     <div class="premium-promo-actions">
       <button id="premiumPromoSee" class="support-btn copy-btn" type="button">Voir Premium</button>
       <button id="premiumPromoFree" class="premium-free-btn" type="button">Continuer gratuitement</button>
