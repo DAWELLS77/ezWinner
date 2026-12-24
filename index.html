@@ -817,6 +817,9 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
 .ticket-access{display:inline-flex;margin:8px 0 2px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900}
 .ticket-access.free{background:rgba(60,180,90,.18);color:#8fe6a8;border:1px solid rgba(60,180,90,.5)}
 .ticket-access.reserved{background:rgba(248,220,134,.14);color:#ffe9a8;border:1px solid rgba(248,220,134,.55)}
+.ticket-group{font-size:16px;margin:24px 2px 4px;font-weight:900;color:var(--ink)}
+.ticket-group small{display:block;font-size:12.5px;font-weight:600;color:var(--muted,#b8b2a6);margin-top:2px}
+.ticket-group.reserved{color:#ffe9a8}
 .premium-zone{border-color:rgba(248,220,134,.75)!important;background:linear-gradient(160deg,rgba(110,78,8,.5),rgba(14,10,2,.96) 55%)!important}
 .emoney-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .emoney-tiers div{text-align:center;border:1px solid rgba(248,220,134,.35);border-radius:13px;padding:10px 4px}
@@ -1549,7 +1552,7 @@ function countUp(node, n, f){
   requestAnimationFrame(step);
 }
 function renderStats(){
-  const T = sectionTickets();
+  const T = sectionTickets().filter(t => !t.teaser);
   const w = T.filter(t => t.etat === "win").length;
   const l = T.filter(t => t.etat === "lose").length;
   const net = T.reduce((a, t) => { const b = bilan(t); return t.etat === "win" ? a + b.gain - b.mise : t.etat === "lose" ? a - b.mise : a; }, 0);
@@ -1708,10 +1711,23 @@ function ticketCard(t, delay){
 function renderTicketItems(box, items, emptyText){
   box.innerHTML = "";
   if(!items.length){ box.appendChild(el("div", "msg", emptyText)); return; }
-  let last = null;
-  items.forEach((t, i) => {
-    if(t.date !== last){ last = t.date; box.appendChild(el("h2", "day", dayLabel(t.date))); }
-    box.appendChild(ticketCard(t, i));
+  // Deux groupes séparés dans chaque section : gratuits d’abord,
+  // réservés aux abonnés ensuite (silhouette ou contenu selon droits).
+  const groups=[
+    {free:true,title:"🌍 Disponible pour tous",sub:"Tickets gratuits, visibles par tout le monde."},
+    {free:false,title:"👑 Réservé aux abonnés",sub:"Tickets Premium de cette section."}
+  ];
+  let idx=0;
+  groups.forEach(g=>{
+    const list=items.filter(t=>(t.accessFree!==false)===g.free);
+    if(!list.length) return;
+    const h=el("h2","ticket-group"+(g.free?"":" reserved"),g.title);
+    h.appendChild(el("small","",g.sub)); box.appendChild(h);
+    let last=null;
+    list.forEach(t=>{
+      if(t.date!==last){ last=t.date; box.appendChild(el("h3","day",dayLabel(t.date))); }
+      box.appendChild(ticketCard(t,idx++));
+    });
   });
 }
 function renderList(){
@@ -1732,7 +1748,7 @@ const sheetState = {};
 Object.keys(SHEET_SECTIONS).forEach(k => { sheetState[k] = { tickets: [], filtre: "all", loaded: false }; });
 
 function renderSheetStats(key){
-  const cfg = SHEET_SECTIONS[key], T = sheetState[key].tickets;
+  const cfg = SHEET_SECTIONS[key], T = sheetState[key].tickets.filter(t => !t.teaser);
   const w = T.filter(t => t.etat === "win").length;
   const l = T.filter(t => t.etat === "lose").length;
   const net = T.reduce((a, t) => { const b = bilan(t); return t.etat === "win" ? a + b.gain - b.mise : t.etat === "lose" ? a - b.mise : a; }, 0);
@@ -1755,7 +1771,9 @@ function renderSheetList(key){
   renderTicketItems($(cfg.list), st.tickets.filter(t => st.filtre === "all" || t.etat === st.filtre), cfg.empty);
 }
 
-// Tickets publiés directement dans l’app (Supabase), prioritaires sur Sheets.
+// Tickets publiés directement dans l’app (Supabase) FUSIONNÉS avec Sheets :
+// un ticket app (gratuit ou réservé) n’écrase jamais les tickets gratuits
+// Sheets de la section. Déduplication par betcode/date ou titre/date/cote.
 const APP_TICKET_SECTIONS={montante:"montante",big:"funtikets",nba:"basketball"};
 function ezwTicketAccess(row){
   const released=row.release_at && new Date(row.release_at).getTime()<=Date.now();
@@ -1778,6 +1796,42 @@ function appTicketToCard(row,source){
   });
   if(!legs.length && row.notes){ t.match1=row.title||"Ticket"; t.prono1=row.notes; }
   return t;
+}
+
+function ezwTicketKey(t){
+  const bc=String(t.betcode||"").replace(/\D/g,"");
+  if(bc) return "bc:"+(t.date||"")+":"+bc;
+  if(t.appId) return "app:"+t.appId;
+  return "k:"+[t.date||"",String(t.titre||t.palier||"").toLowerCase().trim(),
+    String(t.cote||""),String(t.match1||"").toLowerCase().trim()].join("|");
+}
+function ezwMergeTickets(sheetTickets,appTickets){
+  const byKey=new Map(), order=[];
+  const add=(t,isApp)=>{
+    if(!t) return;
+    if(!isApp){ t.accessFree=true; t.accessLabel="🌍 Disponible pour tous"; }
+    const k=ezwTicketKey(t), prev=byKey.get(k);
+    if(!prev){ byKey.set(k,t); order.push(k); return; }
+    if(isApp && t.teaser) return; // silhouette: le gratuit Sheets reste visible
+    if(isApp) byKey.set(k,t);     // version app complète = plus fraîche
+  };
+  (sheetTickets||[]).forEach(t=>add(t,false));
+  (appTickets||[]).forEach(t=>add(t,true));
+  return order.map(k=>byKey.get(k)).sort((a,b)=>
+    String(b.date||"").localeCompare(String(a.date||"")) ||
+    ((a.accessFree===false)?1:0)-((b.accessFree===false)?1:0));
+}
+async function fetchSheetTickets(url,cacheKey){
+  if(!url) return null;
+  let csv=null;
+  try{
+    const sep=url.includes("?")?"&":"?";
+    const r=await fetch(url+sep+"t="+Date.now());
+    if(!r.ok) throw new Error(r.status);
+    csv=await r.text();
+    try{ localStorage.setItem(cacheKey,csv); }catch(e){}
+  }catch(e){ try{ csv=localStorage.getItem(cacheKey); }catch(e2){} }
+  return csv===null?null:toTickets(csv);
 }
 async function loadAppTickets(section){
   try{
@@ -1804,54 +1858,35 @@ async function loadAppTickets(section){
 }
 async function loadSheetSection(key){
   const cfg = SHEET_SECTIONS[key], st = sheetState[key], url = cfg.url();
-  const appRows = await loadAppTickets(APP_TICKET_SECTIONS[key]);
-  if(appRows.length){
-    st.tickets = appRows.map(row => appTicketToCard(row,key));
-    $(cfg.upd).textContent = "Publié dans l’app · " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
-    renderSheetStats(key); renderSheetTabs(key); renderSheetList(key); return;
-  }
-  if(!url){
-    st.tickets = []; renderSheetStats(key); renderSheetTabs(key); renderSheetList(key); return;
-  }
-  let csv = null;
-  try {
-    const sep = url.includes("?") ? "&" : "?";
-    const r = await fetch(url + sep + "t=" + Date.now());
-    if(!r.ok) throw new Error(r.status);
-    csv = await r.text();
-    $(cfg.upd).textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
-    try { localStorage.setItem(cfg.cache, csv); } catch(e){}
-  } catch(e){
-    try { csv = localStorage.getItem(cfg.cache); } catch(e2){}
-  }
-  if(csv === null){
-    $(cfg.list).innerHTML = "";
-    $(cfg.list).appendChild(el("div", "msg", cfg.loadError));
+  const [appRows, sheetTickets] = await Promise.all([
+    loadAppTickets(APP_TICKET_SECTIONS[key]),
+    fetchSheetTickets(url, cfg.cache)
+  ]);
+  const appCards=(appRows||[]).map(row=>appTicketToCard(row,key));
+  const sheetCards=(sheetTickets||[]).map(t=>{ t._source=key; return t; });
+  if(!appCards.length && sheetTickets===null && url){
+    $(cfg.list).innerHTML="";
+    $(cfg.list).appendChild(el("div","msg",cfg.loadError));
     renderSheetStats(key); renderSheetTabs(key); return;
   }
-  st.tickets = toTickets(csv).map(t => { t._source = key; return t; });
+  st.tickets=ezwMergeTickets(sheetCards,appCards);
+  $(cfg.upd).textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   renderSheetStats(key); renderSheetTabs(key); renderSheetList(key);
 }
 
 async function load(){
-  const appRows = await loadAppTickets("montante");
-  if(appRows.length){
-    tickets = appRows.map(row => appTicketToCard(row,""));
-    $("upd").textContent = "Publié dans l’app · " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
-    renderSections(); renderStats(); renderTabs(); renderList(); return;
+  const [appRows, sheetTickets] = await Promise.all([
+    loadAppTickets("montante"),
+    fetchSheetTickets(CSV_URL,"ezw_csv")
+  ]);
+  const appCards=(appRows||[]).map(row=>appTicketToCard(row,""));
+  if(!appCards.length && sheetTickets===null){
+    $("list").innerHTML="";
+    $("list").appendChild(el("div","msg","Impossible de charger la Montante. Vérifie ta connexion et réessaie."));
+    return;
   }
-  let csv = null;
-  try {
-    const r = await fetch(CSV_URL + "&t=" + Date.now());
-    if(!r.ok) throw new Error(r.status);
-    csv = await r.text();
-    $("upd").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
-    try { localStorage.setItem("ezw_csv", csv); } catch(e){}
-  } catch(e){
-    try { csv = localStorage.getItem("ezw_csv"); } catch(e2){}
-  }
-  if(csv === null){ $("list").innerHTML = ""; $("list").appendChild(el("div", "msg", "Impossible de charger la Montante. Vérifie ta connexion et réessaie.")); return; }
-  tickets = toTickets(csv);
+  tickets=ezwMergeTickets(sheetTickets||[],appCards);
+  $("upd").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   renderSections(); renderStats(); renderTabs(); renderList();
 }
 
