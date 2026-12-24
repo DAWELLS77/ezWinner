@@ -11,12 +11,12 @@
  *   une fenêtre de déploiement ne doit jamais empêcher le service
  *   worker (et donc l'installabilité PWA) de s'installer.
  * - Scores jamais périmés : docs.google.com (CSV PRONOAPP) et
- *   script.google.com (votes, xG, historique) vont TOUJOURS au réseau,
+ *   script.google.com (xG, historique) vont TOUJOURS au réseau,
  *   sans lecture ni écriture de cache.
  * - index.html en network-first (repli cache hors ligne) ; images
  *   statiques en cache-first.
  */
-const CACHE_VERSION = "ezwinner-v20";
+const CACHE_VERSION = "ezwinner-v21";
 const APP_SHELL_CRITICAL = [
   "./",
   "index.html",

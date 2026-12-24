@@ -137,8 +137,6 @@ h1 b{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-ba
 @media (prefers-reduced-motion:reduce){.bet .stk{animation:none!important}}
 .site{padding:10px 16px 12px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 
-.vote{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
-.vote em{font-style:normal;flex:1;font-size:13px;color:var(--mute)}
 .vb{display:flex;align-items:center;justify-content:center;gap:6px;min-width:52px;border:1px solid #3a3320;background:none;color:#cfc7ae;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;transition:.15s}
 .vb:active{transform:scale(.92)}
 .vb.up.on{background:rgba(34,197,94,.16);border-color:var(--win);color:#5fe08f}
@@ -316,7 +314,7 @@ button{min-height:44px}
 .sections button.on,.tabs button.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));border-color:transparent;color:#151005;box-shadow:0 5px 18px rgba(227,184,79,.24)}
 .wa{margin:18px 0 4px;border-radius:18px;padding:14px}
 .slip,.xgcard{border-radius:20px;margin-bottom:16px;border-color:rgba(227,184,79,.24);background:linear-gradient(180deg,#17171d,#0d0d11)}
-.top{padding:16px 17px 11px}.row{padding:12px 17px}.foot{padding:14px 17px 17px}.vote{padding:12px 17px}.site{padding:11px 17px 14px}
+.top{padding:16px 17px 11px}.row{padding:12px 17px}.foot{padding:14px 17px 17px}.site{padding:11px 17px 14px}
 .share,.code,.go{min-height:50px;border-radius:13px}.vb{min-height:44px}
 details.limits{border:1px solid rgba(227,184,79,.28);border-radius:18px;background:rgba(227,184,79,.055);margin:0 0 16px;overflow:hidden}
 details.limits summary{cursor:pointer;list-style:none;padding:15px 16px;color:var(--gold-hi);font-weight:850}
@@ -744,7 +742,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   </div>
   <details class="limits">
     <summary>Comprendre le modèle et ses limites</summary>
-    <div class="limits-body"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.<br><b>Probabilité modèle :</b> estimation Poisson prudente à partir des xG créés/concédés domicile/extérieur sur 20 matchs, régressée vers la moyenne et plafonnée entre 8 % et 92 % — elle ignore absences, motivation et météo, que le marché connaît. « Value » seulement si la probabilité modèle dépasse celle de ta cote d'au moins 5 points. Estimation expérimentale, pas une garantie.<br><b>Marché :</b> quand il est disponible, le détail affiche aussi les probabilités du marché (cotes justes, marge retirée — Data: TipsAudit) comme deuxième opinion, avec l'écart modèle − marché pour le favori xG. Couverture partielle : tous les matchs n'y sont pas ; si rien ne s'affiche, le match n'est simplement pas couvert ou l'API ne répond pas, l'analyse xG reste complète.</div>
+    <div class="limits-body"><b>Comment lire :</b> classement des prochains matchs par écart de xG différentiel — domicile de l'hôte contre extérieur du visiteur, sur les 20 derniers matchs dans ce lieu (détail 10 et 20).<br><b>Limites honnêtes :</b> le xG mesure la qualité des <i>tirs</i> seulement ; une occasion franche gâchée avant le tir n'est pas comptée. « Grosses occasions » = tirs à 0,30 xG ou plus, pas la stat officielle d'Opta. Le xG prédit la production d'occasions sur la durée, pas le résultat d'un match : un favori xG perd régulièrement. Aucune garantie de gain.<br><b>Probabilité modèle :</b> estimation Poisson prudente à partir des xG créés/concédés domicile/extérieur sur 20 matchs, régressée vers la moyenne et plafonnée entre 8 % et 92 % — elle ignore absences, motivation et météo, que le marché connaît. « Value » seulement si la probabilité modèle dépasse celle de ta cote d'au moins 5 points. Estimation expérimentale, pas une garantie.<br><b>Marché :</b> quand il est disponible, le détail affiche aussi les probabilités du marché (cotes justes, marge retirée — Data: TipsAudit) comme deuxième lecture, avec l'écart modèle − marché pour le favori xG. Couverture partielle : tous les matchs n'y sont pas ; si rien ne s'affiche, le match n'est simplement pas couvert ou l'API ne répond pas, l'analyse xG reste complète.</div>
   </details>
   <div id="xgquick" class="xgquick" hidden></div>
   <div class="filter-label">Tous les matchs analysés</div>
@@ -910,8 +908,8 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <button id="adminRefreshCodes" class="admin-btn secondary" type="button" style="width:100%">↻ Actualiser la liste</button>
     <div id="adminCodesList" class="admin-list" aria-live="polite"></div>
 
-    <h3 style="margin-top:24px">Publier du contenu Premium</h3>
-    <p>Publication directe dans Supabase. Seuls les comptes Premium actifs et l’admin peuvent le lire.</p>
+    <h3 style="margin-top:24px">Publier dans l’app</h3>
+    <p>Tickets Montante, Funtikets, Basket-ball ou Premium, directement depuis ici. Gratuit = visible par tous ; Premium = membres actifs seulement.</p>
     <div class="admin-tabs" role="tablist" aria-label="Type de contenu Premium">
       <button class="admin-tab on" type="button" data-admin-tab="ticket">🎟️ Ticket</button>
       <button class="admin-tab" type="button" data-admin-tab="analysis">🧠 Analyse</button>
@@ -921,19 +919,27 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 
     <form id="adminTicketForm" class="admin-form admin-pane" data-admin-pane="ticket">
       <div class="admin-grid">
-        <label>Section<select id="adminTicketSection"><option>Premium</option><option>Funtikets</option><option>Montante</option><option>Basket-ball</option></select></label>
+        <label>Section<select id="adminTicketSection"><option value="montante">🏆 Montante</option><option value="funtikets">🔥 Funtikets</option><option value="basketball">🏀 Basket-ball</option><option value="premium">👑 Premium</option></select></label>
+        <label>Visibilité<select id="adminTicketVisibility"><option value="free">Gratuit — tous</option><option value="premium">Premium seulement</option></select></label>
+        <label>Date du ticket<input id="adminTicketDate" type="date" required></label>
         <label>Statut<select id="adminTicketStatus"><option value="en_cours">En cours</option><option value="gagne">Gagné</option><option value="perdu">Perdu</option><option value="annule">Annulé</option></select></label>
       </div>
-      <label>Titre<input id="adminTicketTitle" required placeholder="Ex. Ticket Premium du jour"></label>
+      <label>Titre / palier<input id="adminTicketTitle" required placeholder="Ex. Palier 5, Funtiket du samedi…"></label>
+      <label>Jambes — une par ligne<textarea id="adminTicketLegs" required placeholder="13:00 | Ceramica – Al Ahly | X2 | 1.13&#10;20:00 | Boston – Portland | V1 | 1.22&#10;Format : heure Haïti | match | pick | cote | score (optionnel)"></textarea></label>
       <div class="admin-grid">
         <label>Betcode<input id="adminTicketBetcode" autocomplete="off" placeholder="Optionnel"></label>
-        <label>Cote<input id="adminTicketOdds" type="number" min="1.01" step="0.01" placeholder="Ex. 2.50"></label>
-        <label>Mise conseillée (G)<input id="adminTicketStake" type="number" min="0" step="1" placeholder="Optionnel"></label>
-        <label>Premier coup d’envoi<input id="adminTicketKickoff" type="datetime-local"></label>
+        <label>Cote totale<input id="adminTicketOdds" type="number" min="1.01" step="0.01" placeholder="Ex. 2.50"></label>
+        <label>Mise (G)<input id="adminTicketStake" type="number" min="0" step="1" placeholder="Optionnel"></label>
+        <label>Retour (G)<input id="adminTicketReturn" type="number" min="0" step="1" placeholder="Auto si vide"></label>
+        <label>Premier coup d’envoi (Haïti)<input id="adminTicketKickoff" type="datetime-local"></label>
+        <label>Résultat<input id="adminTicketResult" placeholder="Ex. 2-1, gagné, perdu…"></label>
       </div>
-      <label>Notes / jambes<textarea id="adminTicketNotes" placeholder="Matchs, sélections, avertissements…"></textarea></label>
-      <button class="admin-btn" type="submit">Publier le ticket Premium</button>
+      <label>Notes<textarea id="adminTicketNotes" placeholder="Avertissements, analyse courte…"></textarea></label>
+      <button class="admin-btn" type="submit">🚀 Publier le ticket dans l’app</button>
     </form>
+    <h3 style="margin-top:22px">Tickets publiés dans l’app</h3>
+    <button id="adminRefreshTickets" class="admin-btn secondary" type="button" style="width:100%">↻ Actualiser les tickets</button>
+    <div id="adminTicketsList" class="admin-list" aria-live="polite"></div>
 
     <form id="adminAnalysisForm" class="admin-form admin-pane" data-admin-pane="analysis" hidden>
       <label>Match<input id="adminAnalysisMatch" required placeholder="Équipe A – Équipe B"></label>
@@ -1173,7 +1179,7 @@ const fmt = n => n.toLocaleString("fr-FR", {maximumFractionDigits:2});
 function bilan(t){
   const given = num(t.mise), mise = given > 0 ? given : DEFAULT_MISE, cote = num(t.cote);
   const unit = given > 0 ? (t.mise || "").replace(/[\d\s.,\-]/g, "") : "";
-  return {mise, cote, gain: mise * cote, simu: !(given > 0), unit};
+  const retour = num(t.retour); return {mise, cote, gain: retour > 0 ? retour : mise * cote, simu: !(given > 0), unit};
 }
 const LABELS = {win:"Gagné", lose:"Perdu", wait:"En cours"};
 
@@ -1232,44 +1238,6 @@ function dayLabel(d){
   return x.toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long"});
 }
 
-// Votes 👍 / 👎
-// Pour des compteurs partagés entre tous les utilisateurs, colle ici l'URL de ton Apps Script (voir votes-apps-script.gs).
-// Si vide : le vote est enregistré seulement sur l'appareil de l'utilisateur, sans compteur.
-const VOTE_URL = "https://script.google.com/macros/s/AKfycbzW5mzya9n5XeHryRVjIlbDzieQcpgCbFnXvvHqk1Rf_2CWD3WLfVJw52uq_zhee25Oyg/exec";
-let myVotes = {}, counts = {};
-try { myVotes = JSON.parse(localStorage.getItem("ezw_votes") || "{}"); } catch(e){}
-const tid = t => (t._source ? t._source + "|" : "") + (t.date || "") + "|" + (t.betcode || t.match1 || "");
-
-const lastVoteAt = {};
-function vote(t, dir){
-  const id = tid(t);
-  const now = Date.now();
-  if(now - (lastVoteAt[id] || 0) < 2000) return; // anti-clics répétés
-  lastVoteAt[id] = now;
-  const cur = myVotes[id] || 0, nxt = cur === dir ? 0 : dir;
-  let du = 0, dd = 0;
-  if(cur === 1) du--; if(cur === -1) dd--;
-  if(nxt === 1) du++; if(nxt === -1) dd++;
-  if(nxt) myVotes[id] = nxt; else delete myVotes[id];
-  try { localStorage.setItem("ezw_votes", JSON.stringify(myVotes)); } catch(e){}
-  const c = counts[id] = counts[id] || {up:0, down:0};
-  c.up = Math.max(0, c.up + du); c.down = Math.max(0, c.down + dd);
-  if(VOTE_URL) fetch(VOTE_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({id, up:du, down:dd})}).catch(() => {});
-}
-
-function voteBar(t){
-  const id = tid(t), cur = myVotes[id] || 0, c = counts[id] || {up:0, down:0};
-  const bar = el("div", "vote");
-  bar.appendChild(el("em", "", "Ce ticket te plaît ?"));
-  [[1, "up", "👍"], [-1, "down", "👎"]].forEach(([d, k, ic]) => {
-    const b = el("button", "vb " + k + (cur === d ? " on" : ""), ic + (VOTE_URL ? " " + (d === 1 ? c.up : c.down) : ""));
-    b.setAttribute("aria-label", d === 1 ? "J'aime" : "Je n'aime pas");
-    b.onclick = () => { vote(t, d); bar.replaceWith(voteBar(t)); };
-    bar.appendChild(b);
-  });
-  return bar;
-}
-
 const H2C = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
 function partager(t, ms, b, slip){
   const txt = "ezWinner\n" + ms.map(m => m[0] + " → " + m[1]).join("\n") + "\nCote : " + (t.cote || "–") + (t.betcode ? "\nBetcode : " + t.betcode + (t.site ? " (" + t.site + ")" : "") + "\n👉 " + betUrl(t.betcode) : "\n" + location.href.split("#")[0]);
@@ -1300,7 +1268,7 @@ async function partagerTexte(txt, b){
 async function partagerImage(slip, t){
   if(!window.html2canvas) await new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = H2C; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
   const wrap = el("div", "shot"), c = slip.cloneNode(true), hd = el("div", "shh"), ft = el("div", "shf");
-  c.querySelectorAll(".vote,.share,.go").forEach(n => n.remove());
+  c.querySelectorAll(".share,.go").forEach(n => n.remove());
   const cs = c.querySelector(".code span"); if(cs) cs.textContent = "Betcode";
   const logo = new Image(); logo.src = "logo.png"; await new Promise(r => { logo.onload = logo.onerror = r; });
   if(logo.naturalWidth) hd.appendChild(logo); else hd.innerHTML = "ez<b>Winner</b>";
@@ -1333,7 +1301,6 @@ function ticketCard(t, delay){
       s.appendChild(r);
     });
     if(t.resultat){ const r = el("div", "res " + t.etat); r.append(el("span", "", "Résultat"), el("b", "", t.resultat)); s.appendChild(r); }
-    s.appendChild(voteBar(t));
     s.appendChild(el("div", "cut"));
     const f = el("div", "foot");
     const c = el("div", "cote"); c.append(el("span", "", "Cote totale"), el("b", "", t.cote || "–"));
@@ -1414,8 +1381,44 @@ function renderSheetList(key){
   const cfg = SHEET_SECTIONS[key], st = sheetState[key];
   renderTicketItems($(cfg.list), st.tickets.filter(t => st.filtre === "all" || t.etat === st.filtre), cfg.empty);
 }
+
+// Tickets publiés directement dans l’app (Supabase), prioritaires sur Sheets.
+const APP_TICKET_SECTIONS={montante:"montante",big:"funtikets",nba:"basketball"};
+function appTicketToCard(row,source){
+  const legs=Array.isArray(row.legs)?row.legs:[];
+  const t={date:row.ticket_date||String(row.kickoff_at||row.published_at||"").slice(0,10),
+    titre:row.title||"",palier:row.palier||"",type:row.section==="montante"?"montante":"",
+    betcode:row.betcode||"",cote:row.odds==null?"":String(row.odds),
+    mise:row.stake_g??row.suggested_stake_g??"",retour:row.return_g??"",
+    statut:row.status||"en_cours",resultat:row.result||"",site:row.site||"",_source:source||""};
+  t.etat=t.statut==="gagne"?"win":t.statut==="perdu"?"lose":"wait";
+  legs.slice(0,20).forEach((leg,i)=>{
+    const n=i+1, o=leg&&typeof leg==="object"?leg:{};
+    t["match"+n]=[o.time,o.match].filter(Boolean).join(" · ")||o.match||"";
+    t["prono"+n]=[o.pick,o.odds?"@ "+o.odds:""].filter(Boolean).join(" ");
+    t["score"+n]=o.score||"";
+  });
+  if(!legs.length && row.notes){ t.match1=row.title||"Ticket"; t.prono1=row.notes; }
+  return t;
+}
+async function loadAppTickets(section){
+  try{
+    const url=EZW_SUPABASE_URL+"/rest/v1/premium_tickets?select=*&visibility=eq.free&section=eq."+
+      encodeURIComponent(section)+"&order=ticket_date.desc,published_at.desc&limit=100";
+    const r=await fetch(url,{headers:{apikey:EZW_SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+EZW_SUPABASE_PUBLISHABLE_KEY}});
+    if(!r.ok) return [];
+    const rows=await r.json();
+    return Array.isArray(rows)?rows:[];
+  }catch(e){ return []; }
+}
 async function loadSheetSection(key){
   const cfg = SHEET_SECTIONS[key], st = sheetState[key], url = cfg.url();
+  const appRows = await loadAppTickets(APP_TICKET_SECTIONS[key]);
+  if(appRows.length){
+    st.tickets = appRows.map(row => appTicketToCard(row,key));
+    $(cfg.upd).textContent = "Publié dans l’app · " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+    renderSheetStats(key); renderSheetTabs(key); renderSheetList(key); return;
+  }
   if(!url){
     st.tickets = []; renderSheetStats(key); renderSheetTabs(key); renderSheetList(key); return;
   }
@@ -1437,10 +1440,15 @@ async function loadSheetSection(key){
   }
   st.tickets = toTickets(csv).map(t => { t._source = key; return t; });
   renderSheetStats(key); renderSheetTabs(key); renderSheetList(key);
-  if(VOTE_URL) fetch(VOTE_URL + "?t=" + Date.now()).then(r => r.json()).then(j => { counts = j || {}; renderSheetList(key); }).catch(() => {});
 }
 
 async function load(){
+  const appRows = await loadAppTickets("montante");
+  if(appRows.length){
+    tickets = appRows.map(row => appTicketToCard(row,""));
+    $("upd").textContent = "Publié dans l’app · " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+    renderSections(); renderStats(); renderTabs(); renderList(); return;
+  }
   let csv = null;
   try {
     const r = await fetch(CSV_URL + "&t=" + Date.now());
@@ -1454,9 +1462,9 @@ async function load(){
   if(csv === null){ $("list").innerHTML = ""; $("list").appendChild(el("div", "msg", "Impossible de charger la Montante. Vérifie ta connexion et réessaie.")); return; }
   tickets = toTickets(csv);
   renderSections(); renderStats(); renderTabs(); renderList();
-  if(VOTE_URL) fetch(VOTE_URL + "?t=" + Date.now()).then(r => r.json()).then(j => { counts = j || {}; renderList(); }).catch(() => {});
 }
 
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzW5mzya9n5XeHryRVjIlbDzieQcpgCbFnXvvHqk1Rf_2CWD3WLfVJw52uq_zhee25Oyg/exec";
 // ===== Analyser xG (données via Apps Script, clé PitchAPI côté serveur) =====
 let xgLoaded = false, xgHistoryLoaded = false, currentView = "montante";
 const VIEWS = ["montante", "funtikets", "basketball", "analyser", "ticket", "bankroll", "historique", "premium", "soutenir"];
@@ -1731,7 +1739,7 @@ async function ezwLoadPremiumContent(){
   box.appendChild(el("div","msg","Chargement du contenu Premium…"));
   try{
     const [tickets,analyses,alerts,history]=await Promise.all([
-      ezwFetch("/rest/v1/premium_tickets?select=*&order=published_at.desc&limit=30"),
+      ezwFetch("/rest/v1/premium_tickets?select=*&visibility=eq.premium&order=published_at.desc&limit=30"),
       ezwFetch("/rest/v1/premium_analyses?select=*&order=created_at.desc&limit=50"),
       ezwFetch("/rest/v1/premium_alerts?select=*&order=created_at.desc&limit=30"),
       ezwFetch("/rest/v1/premium_history?select=*&order=section.asc")
@@ -1743,7 +1751,8 @@ async function ezwLoadPremiumContent(){
     }
     tickets.forEach(t=>box.appendChild(ezwItem("🎟️ "+(t.title||t.section||"Ticket Premium"),[
       [t.section,t.betcode?"Betcode "+t.betcode:"",t.odds?"Cote "+t.odds:"",t.suggested_stake_g?"Mise conseillée "+t.suggested_stake_g+" G":""].filter(Boolean).join(" · "),
-      t.kickoff_at ? "Coup d’envoi : "+new Date(t.kickoff_at).toLocaleString("fr-FR") : "",
+      t.kickoff_at ? "Coup d’envoi : "+new Date(t.kickoff_at).toLocaleString("fr-FR",{timeZone:"America/Port-au-Prince"})+" (Haïti)" : "",
+      ...(Array.isArray(t.legs)?t.legs.map(l=>[l.time,l.match,l.pick,l.odds?"@ "+l.odds:"",l.score].filter(Boolean).join(" · ")) : []),
       [t.status,t.result,t.notes].filter(Boolean).join(" · ")
     ])));
     analyses.forEach(a=>box.appendChild(ezwItem("🧠 "+a.match_label+" — "+a.selection,[
@@ -1796,7 +1805,7 @@ async function ezwLoadAccount(){
   ezwRenderAccount();
   await ezwLoadRoom();
   await ezwLoadPremiumContent();
-  if(ezwIsAdmin) await ezwAdminLoadCodes();
+  if(ezwIsAdmin){ await ezwAdminLoadCodes(); await ezwAdminLoadTickets(); }
 }
 document.querySelectorAll("[data-premium-plan]").forEach(btn=>{
   btn.onclick=()=>{
@@ -2206,23 +2215,81 @@ async function ezwAdminPublish(path,payload,label,form){
   ezwAdminPublishSay("Publication…");
   try{
     await ezwFetch(path,{method:"POST",headers:{"Prefer":path.includes("on_conflict") ? "resolution=merge-duplicates,return=representation" : "return=representation"},body:JSON.stringify(payload)});
-    ezwAdminPublishSay(label+" publié ✓ Les membres Premium peuvent le voir.");
+    ezwAdminPublishSay(label+" publié ✓ Visible dans l’app.");
     if(form) form.reset();
     await ezwLoadPremiumContent();
+    if(typeof load==="function") await load();
+    Object.keys(SHEET_SECTIONS).forEach(k=>{ sheetState[k].loaded=false; });
+    if(typeof ezwAdminLoadTickets==="function") await ezwAdminLoadTickets();
   }catch(err){ ezwAdminPublishSay(err.message||"Publication impossible."); }
 }
 const adminTicketForm=$("adminTicketForm");
+function ezwAdminParseLegs(raw){
+  return String(raw||"").split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>{
+    const parts=line.split("|").map(x=>x.trim());
+    if(parts.length>=3) return {time:parts[0],match:parts[1],pick:parts[2],odds:parts[3]?Number(String(parts[3]).replace(",",".")):null,score:parts[4]||""};
+    return {time:"",match:parts[0]||"",pick:parts[1]||"",odds:null,score:""};
+  }).filter(l=>l.match);
+}
+function ezwAdminSyncTicketVisibility(){
+  const sec=$("adminTicketSection"), vis=$("adminTicketVisibility");
+  if(sec&&vis) vis.value=sec.value==="premium"?"premium":"free";
+  const d=$("adminTicketDate");
+  if(d&&!d.value) d.value=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Port-au-Prince",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+const adminTicketSection=$("adminTicketSection");
+if(adminTicketSection) adminTicketSection.addEventListener("change",ezwAdminSyncTicketVisibility);
+ezwAdminSyncTicketVisibility();
 if(adminTicketForm) adminTicketForm.onsubmit=e=>{
   e.preventDefault();
-  const id="premium-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+  const section=ezwAdminVal("adminTicketSection");
+  const odds=ezwAdminNum("adminTicketOdds"), stake=ezwAdminNum("adminTicketStake");
+  let ret=ezwAdminNum("adminTicketReturn");
+  if(ret==null&&odds&&stake) ret=Math.round(odds*stake*100)/100;
+  const id=section+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
   ezwAdminPublish("/rest/v1/premium_tickets",{
-    id,section:ezwAdminVal("adminTicketSection"),title:ezwAdminVal("adminTicketTitle"),
-    betcode:ezwAdminVal("adminTicketBetcode")||null,odds:ezwAdminNum("adminTicketOdds"),
-    suggested_stake_g:ezwAdminNum("adminTicketStake"),kickoff_at:ezwAdminDate("adminTicketKickoff"),
-    status:ezwAdminVal("adminTicketStatus"),notes:ezwAdminVal("adminTicketNotes")||null,
-    visibility:"premium",published_at:new Date().toISOString()
-  },"Ticket Premium",adminTicketForm);
+    id,section,title:ezwAdminVal("adminTicketTitle"),palier:ezwAdminVal("adminTicketTitle"),
+    ticket_date:ezwAdminVal("adminTicketDate")||null,legs:ezwAdminParseLegs(ezwAdminVal("adminTicketLegs")),
+    betcode:ezwAdminVal("adminTicketBetcode")||null,odds,
+    suggested_stake_g:stake,stake_g:stake,return_g:ret,
+    kickoff_at:ezwAdminDate("adminTicketKickoff"),status:ezwAdminVal("adminTicketStatus"),
+    result:ezwAdminVal("adminTicketResult")||null,notes:ezwAdminVal("adminTicketNotes")||null,
+    visibility:ezwAdminVal("adminTicketVisibility"),published_at:new Date().toISOString()
+  },"Ticket",adminTicketForm).then(()=>ezwAdminSyncTicketVisibility());
 };
+async function ezwAdminLoadTickets(){
+  const box=$("adminTicketsList"); if(!box||!ezwIsAdmin) return;
+  box.innerHTML=""; box.appendChild(el("div","msg","Chargement des tickets…"));
+  try{
+    const rows=await ezwFetch("/rest/v1/premium_tickets?select=*&order=ticket_date.desc,published_at.desc&limit=30");
+    box.innerHTML="";
+    if(!rows||!rows.length){ box.appendChild(el("div","msg","Aucun ticket publié dans l’app pour le moment.")); return; }
+    rows.forEach(row=>{
+      const card=el("article","admin-row");
+      card.appendChild(el("b","",({montante:"🏆 Montante",funtikets:"🔥 Funtikets",basketball:"🏀 Basket-ball",premium:"👑 Premium"}[row.section]||row.section)+" · "+(row.title||"Ticket")));
+      card.appendChild(el("small","",[row.ticket_date,row.visibility==="premium"?"Premium":"Gratuit",row.status,row.betcode?"Betcode "+row.betcode:"",row.odds?"Cote "+row.odds:"",row.stake_g?"Mise "+row.stake_g+" G":"",row.return_g?"Retour "+row.return_g+" G":""].filter(Boolean).join(" · ")));
+      const actions=el("div","admin-actions");
+      [["en_cours","⏳ En cours"],["gagne","✅ Gagné"],["perdu","❌ Perdu"]].forEach(([status,label])=>{
+        const b=el("button","admin-btn secondary",label); b.type="button";
+        b.onclick=async()=>{ b.disabled=true;
+          try{ await ezwFetch("/rest/v1/premium_tickets?id=eq."+encodeURIComponent(row.id),{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status})});
+            ezwAdminPublishSay("Statut mis à jour ✓"); await ezwAdminLoadTickets(); await load();
+            Object.keys(SHEET_SECTIONS).forEach(k=>{sheetState[k].loaded=false;});
+          }catch(err){ ezwAdminPublishSay(err.message||"Mise à jour impossible."); b.disabled=false; } };
+        actions.appendChild(b);
+      });
+      const del=el("button","admin-btn danger","Supprimer"); del.type="button";
+      del.onclick=async()=>{ if(!confirm("Supprimer ce ticket de l’app ?")) return; del.disabled=true;
+        try{ await ezwFetch("/rest/v1/premium_tickets?id=eq."+encodeURIComponent(row.id),{method:"DELETE"});
+          ezwAdminPublishSay("Ticket supprimé ✓"); await ezwAdminLoadTickets(); await load();
+          Object.keys(SHEET_SECTIONS).forEach(k=>{sheetState[k].loaded=false;});
+        }catch(err){ ezwAdminPublishSay(err.message||"Suppression impossible."); del.disabled=false; } };
+      actions.appendChild(del); card.appendChild(actions); box.appendChild(card);
+    });
+  }catch(err){ box.innerHTML=""; box.appendChild(el("div","msg","Tickets app en attente d’activation serveur (SQL v21).")); }
+}
+const adminRefreshTickets=$("adminRefreshTickets");
+if(adminRefreshTickets) adminRefreshTickets.onclick=ezwAdminLoadTickets;
 const adminAnalysisForm=$("adminAnalysisForm");
 if(adminAnalysisForm) adminAnalysisForm.onsubmit=e=>{
   e.preventDefault();
@@ -2361,7 +2428,7 @@ function xgValueBox(m, prob){
   render();
   return box;
 }
-// ===== Marché TipsAudit : deuxième opinion (cotes justes, marge retirée) =====
+// ===== Marché TipsAudit : deuxième lecture (cotes justes, marge retirée) =====
 // API gratuite sans clé, CORS ouvert. Règles fournisseur respectées :
 // crédit visible « Data: TipsAudit » à côté des chiffres, cache local
 // 10 minutes (jamais plus d'un appel toutes les 5 minutes), échec
@@ -2432,7 +2499,7 @@ function xgMarketBox(m, prob, p, ts){
   const diff = prob.fav - marketFav;
   const pts = (diff >= 0 ? "+" : "") + Math.round(diff * 100) + " pts";
   const when = ts ? new Date(ts).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}) : "";
-  return noticeBox("neutral", "Marché : deuxième opinion", [
+  return noticeBox("neutral", "Marché : deuxième lecture", [
     m.home + " " + xgPct(fp.home) + " (cote juste " + xgFmt(fo.home) + ") · Nul " + xgPct(fp.draw) + " (" + xgFmt(fo.draw) + ") · " + m.away + " " + xgPct(fp.away) + " (" + xgFmt(fo.away) + ")",
     "Écart modèle − marché pour " + m.favored + " : modèle " + xgPct(prob.fav) + " contre marché " + xgPct(marketFav) + " (" + pts + ").",
     "Le marché n'est pas la vérité : il connaît absences et contexte que le xG ignore. Un écart positif n'est pas une promesse de value.",
@@ -2452,7 +2519,7 @@ async function loadXgHistory(){
   const box = $("xghistory");
   const fallback = msg => { box.innerHTML = ""; box.append(el("h3", "", "Résultats mesurés"), noticeBox("neutral", "Historique en cours", msg)); };
   try{
-    const r = await fetch(VOTE_URL + "?action=xghistory");
+    const r = await fetch(APPS_SCRIPT_URL + "?action=xghistory");
     const j = await r.json();
     if(!j || !Array.isArray(j.settled)) throw new Error("absent");
     const settled = j.settled, n = settled.length;
@@ -2491,7 +2558,7 @@ async function loadXgHistory(){
 async function loadXg(){
   const box = $("xglist");
   try{
-    const r = await fetch(VOTE_URL + "?action=xg");
+    const r = await fetch(APPS_SCRIPT_URL + "?action=xg");
     const j = await r.json();
     if(j.error) throw new Error(j.error);
     box.innerHTML = "";
