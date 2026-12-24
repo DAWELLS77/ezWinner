@@ -16,7 +16,7 @@
  * - index.html en network-first (repli cache hors ligne) ; images
  *   statiques en cache-first.
  */
-const CACHE_VERSION = "ezwinner-v26";
+const CACHE_VERSION = "ezwinner-v27";
 const APP_SHELL_CRITICAL = [
   "./",
   "index.html",

@@ -784,6 +784,61 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
 .display-toggle{flex-direction:row;min-height:92px}
 @media(max-width:430px){.menu-item{min-height:142px;padding:14px 12px}.menu-item .mi{width:46px;height:46px}.menu-item b{font-size:16px}.menu-item small{font-size:13px}}
 @media(max-width:370px){.menu-item{min-height:136px;padding:12px 10px;gap:8px}.menu-item .mi{width:42px;height:42px;font-size:21px}.menu-item b{font-size:15px}.menu-item small{font-size:12.5px}.menu-item .chev{display:block;top:10px;right:9px;font-size:17px}}
+
+/* ===== v27 eMoney / profils / Premium distinct ===== */
+.emoney-chip{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 10px;border-radius:999px;border:1px solid rgba(248,220,134,.55);background:linear-gradient(180deg,rgba(80,60,10,.9),rgba(25,18,4,.95));color:#ffe9a8;font:inherit;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
+.emoney-chip[hidden]{display:none}
+.emoney-balance{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(248,220,134,.45);background:linear-gradient(135deg,rgba(120,85,10,.35),rgba(0,0,0,.25))}
+.emoney-balance b{font-size:22px;color:#ffe9a8}
+.emoney-balance small{display:block;opacity:.8}
+.profile-admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.profile-admin-actions[hidden]{display:none}
+.profile-admin-actions button{min-height:50px;border-radius:13px;border:1px solid rgba(248,220,134,.5);background:linear-gradient(180deg,var(--gold-hi,#f8dc86),var(--gold-lo,#c99a2e));color:#151005;font:inherit;font-weight:900;cursor:pointer;padding:8px}
+.profile-edit-toggle{margin-top:12px;min-height:44px;width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.profile-edit[hidden]{display:none}
+.members-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.member-card{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:14px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:inherit;cursor:pointer;min-width:0}
+.member-card:active{transform:scale(.98)}
+.member-card .room-avatar{width:54px;height:54px;font-size:18px}
+.member-card b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-card small{opacity:.75}
+.member-emoney{color:#ffe9a8;font-weight:900}
+.room-avatar.clickable,.room-name-btn{cursor:pointer}
+.room-name-btn{background:none;border:0;color:inherit;font:inherit;font-weight:800;padding:0;text-align:left}
+.public-profile{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}
+.public-profile[hidden]{display:none}
+.public-profile-card{width:min(420px,100%);max-height:90svh;overflow:auto;border-radius:22px;border:1px solid rgba(248,220,134,.5);background:linear-gradient(180deg,#241a08,#0d0d12);padding:22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.public-profile-card .room-avatar{width:92px;height:92px;font-size:30px;margin:0 auto 10px}
+.public-profile-card h3{margin:4px 0;font-size:24px}
+.public-profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.public-profile-stats div{border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:10px}
+.public-profile-stats small{display:block;opacity:.75}
+.public-profile-close{margin-top:16px;width:100%;min-height:48px;border-radius:13px;border:0;background:linear-gradient(180deg,var(--gold-hi,#f8dc86),var(--gold-lo,#c99a2e));color:#151005;font:inherit;font-weight:900;cursor:pointer}
+.ticket-access{display:inline-flex;margin:8px 0 2px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900}
+.ticket-access.free{background:rgba(60,180,90,.18);color:#8fe6a8;border:1px solid rgba(60,180,90,.5)}
+.ticket-access.reserved{background:rgba(248,220,134,.14);color:#ffe9a8;border:1px solid rgba(248,220,134,.55)}
+.premium-zone{border-color:rgba(248,220,134,.75)!important;background:linear-gradient(160deg,rgba(110,78,8,.5),rgba(14,10,2,.96) 55%)!important}
+.emoney-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.emoney-tiers div{text-align:center;border:1px solid rgba(248,220,134,.35);border-radius:13px;padding:10px 4px}
+.emoney-tiers b{display:block;color:#ffe9a8}
+.emoney-tiers small{opacity:.8;font-size:11px}
+.emoney-panel{margin-bottom:14px}
+.emoney-bet-form{display:grid;grid-template-columns:1fr 110px;gap:9px;margin-top:10px}
+.emoney-bet-form select,.emoney-bet-form input{min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#101016;color:#fff;font:inherit;padding:0 10px;min-width:0}
+.emoney-bet-btn{grid-column:1/-1;min-height:50px;border:0;border-radius:13px;background:linear-gradient(180deg,var(--gold-hi,#f8dc86),var(--gold-lo,#c99a2e));color:#151005;font:inherit;font-weight:900;cursor:pointer}
+.emoney-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.emoney-row .pos{color:#8fe6a8;font-weight:900}.emoney-row .neg{color:#ff9a9a;font-weight:900}
+@media(max-width:430px){.emoney-tiers{grid-template-columns:1fr 1fr}.profile-admin-actions{grid-template-columns:1fr}.emoney-chip{padding:0 8px;font-size:12px}.brand-sub{display:none}}
+
+/* v27 silhouette ticket réservé */
+.slip.teaser{position:relative;overflow:hidden;border-color:rgba(248,220,134,.6)}
+.teaser-silhouette{position:relative;margin-top:10px;border-radius:14px;padding:16px;background:linear-gradient(160deg,rgba(90,65,10,.55),rgba(10,10,14,.9));text-align:center}
+.teaser-blur{display:grid;gap:9px;filter:blur(7px);opacity:.75;user-select:none;pointer-events:none}
+.teaser-blur span{display:block;height:16px;border-radius:999px;background:linear-gradient(90deg,rgba(255,233,168,.85),rgba(255,255,255,.35))}
+.teaser-blur span:nth-child(2){width:78%;margin:0 auto}.teaser-blur span:nth-child(3){width:58%;margin:0 auto}
+.teaser-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:34px;text-shadow:0 4px 18px #000}
+.teaser-lock b{font-size:15px;color:#ffe9a8}
+.teaser-cta{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:13px;background:linear-gradient(180deg,var(--gold-hi,#f8dc86),var(--gold-lo,#c99a2e));color:#151005;font:inherit;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -795,6 +850,7 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
     </a>
     <div class="app-actions">
       <button id="headerProfileBtn" class="header-profile-btn" type="button" hidden aria-label="Mon profil Premium"><span id="headerProfileAvatar" class="header-avatar" hidden aria-hidden="true">EZ</span></button>
+      <button id="headerEMoney" class="emoney-chip" type="button" hidden aria-label="Mon solde eMoney">Ə 0</button>
       <button id="notifBtn" class="notif-btn" type="button" aria-label="Notifications">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
       <button id="tkbar" type="button" aria-label="Ouvrir mon ticket">🎟️ 0</button>
       <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mainMenu">☰ Menu</button>
@@ -912,6 +968,7 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
     <h2>Bankroll</h2>
     <p>Règle ton capital, simule la montante avant de la subir et suis tes propres résultats sur cet appareil.</p>
   </div>
+  <div id="emoneyBankroll" class="xgpanel emoney-panel"></div>
   <div id="tkbank" class="xgpanel"></div>
 </section>
 
@@ -978,7 +1035,13 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
       <div id="profileTierSilver" class="profile-tier locked"><span class="verified-seal silver">✓</span><br>Argent<small>2 mois cumulés</small></div>
       <div id="profileTierGold" class="profile-tier locked"><span class="verified-seal gold">✓</span><br>Or<small>3 mois cumulés</small></div>
     </div>
-    <form id="profileEditForm" class="profile-edit">
+    <div class="emoney-balance"><div><small>Solde eMoney (crédits fictifs)</small><b id="profileEMoney">Ə —</b></div><span aria-hidden="true" style="font-size:30px">🪙</span></div>
+    <div id="profileAdminActions" class="profile-admin-actions" hidden>
+      <button id="profileCreateTicket" type="button">🚀 Création de tickets</button>
+      <button id="profileOpenAdmin" type="button">🛠️ Panneau admin</button>
+    </div>
+    <button id="profileEditToggle" class="profile-edit-toggle" type="button" aria-expanded="false">✏️ Modifier mon profil</button>
+    <form id="profileEditForm" class="profile-edit" hidden>
       <h4>✏️ Modifier mon profil</h4>
       <label>Nom affiché<input id="profileDisplayName" type="text" maxlength="40" autocomplete="nickname" placeholder="ezWinner"></label>
       <div class="profile-photo-row">
@@ -1003,6 +1066,12 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
   </div>
 
 
+  <div id="membersCard" class="premium-card">
+    <h3>👥 Profils des membres</h3>
+    <p>Touche un profil pour le voir : nom, photo, badge et eMoney. Jamais d’email, jamais de vrai nom.</p>
+    <input id="membersSearch" type="search" placeholder="🔎 Rechercher un membre…" style="width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#101016;color:#fff;font:inherit;padding:0 12px">
+    <div id="membersGrid" class="members-grid" aria-live="polite"><div class="msg">Chargement des profils…</div></div>
+  </div>
   <div id="premiumRoomCard" class="premium-card room-card">
     <div class="room-head">
       <span style="font-size:28px" aria-hidden="true">💬</span>
@@ -1100,6 +1169,10 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
           <label>Betcode<input id="adminTicketBetcode" autocomplete="off" placeholder="Optionnel"></label>
           <label>Mise (G)<input id="adminTicketStake" type="number" min="0" step="1" placeholder="Optionnel"></label>
         </div>
+        <div class="admin-grid">
+          <label>Accès du ticket<select id="adminTicketVisibility"><option value="free">🌍 Disponible pour tous</option><option value="premium">👑 Réservé aux abonnés</option></select></label>
+          <label>Libération pour tous (optionnel)<input id="adminTicketRelease" type="datetime-local"></label>
+        </div>
         <label>Note courte<textarea id="adminTicketNotes" placeholder="Optionnel"></textarea></label>
         <button id="adminTicketSubmit" class="admin-btn" type="submit">🚀 Publier le ticket</button>
         <button id="adminTicketCancelEdit" class="admin-btn secondary" type="button" hidden>Annuler la modification</button>
@@ -1155,7 +1228,18 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
     <button class="premium-plan" type="button" data-premium-plan="1 mois — 750 G" aria-pressed="false"><small>Mois</small><b>750 G</b><span>30 jours</span></button>
     <button class="premium-plan" type="button" data-premium-plan="3 mois — 1 800 G" aria-pressed="false"><small>3 mois</small><b>1 800 G</b><span>90 jours</span></button>
   </div>
-  <div class="premium-card">
+  <div class="premium-card premium-zone">
+    <h3>👑 Zone Premium</h3>
+    <p>Ici, ce n’est pas la partie gratuite : tickets en avance, analyses, alertes et eMoney bonus. Un ticket marqué <b>« Disponible pour tous »</b> est libre ; <b>« Réservé aux abonnés »</b> reste Premium jusqu’à sa libération.</p>
+    <div class="emoney-tiers">
+      <div><b>Ə 1 000</b><small>Compte gratuit créé</small></div>
+      <div><b>Ə 5 000</b><small>Badge Bronze</small></div>
+      <div><b>Ə 10 000</b><small>Badge Argent</small></div>
+      <div><b>Ə 50 000</b><small>Badge Or</small></div>
+    </div>
+    <p style="margin-top:10px">eMoney = crédits fictifs, gardés même après la fin de l’abonnement. Aucune valeur réelle, aucun retrait.</p>
+  </div>
+  <div class="premium-card premium-zone">
     <h3>⭐ Services Premium</h3>
     <p id="premiumServicesText">Contenu réservé aux comptes Premium actifs. Le serveur vérifie ton abonnement avant d’envoyer les tickets et analyses.</p>
     <div class="premium-services">
@@ -1222,6 +1306,20 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
   <p class="support-note">Le soutien est entièrement volontaire et ne change rien à l’accès : les fonctionnalités gratuites restent accessibles à tout le monde. Il ne garantit aucun gain et n’influence pas les tickets.</p>
 </section>
 
+<div id="publicProfile" class="public-profile" hidden role="dialog" aria-modal="true" aria-label="Profil du membre">
+  <div class="public-profile-card">
+    <div id="publicProfileAvatar" class="room-avatar" aria-hidden="true">EZ</div>
+    <h3><span id="publicProfileName">Membre</span> <span id="publicProfileSeal" class="verified-seal member">✓</span></h3>
+    <div id="publicProfileBadge" class="profile-badge">Membre ezWinner</div>
+    <div class="public-profile-stats">
+      <div><small>Solde eMoney</small><b id="publicProfileEMoney">Ə 0</b></div>
+      <div><small>Membre depuis</small><b id="publicProfileSince">—</b></div>
+      <div><small>Statut</small><b id="publicProfileStatus">Membre</b></div>
+      <div><small>Badge</small><b id="publicProfileTier">—</b></div>
+    </div>
+    <button id="publicProfileClose" class="public-profile-close" type="button">Fermer</button>
+  </div>
+</div>
 <div id="premiumPromo" class="premium-promo" role="dialog" aria-modal="true" aria-labelledby="premiumPromoTitle" hidden>
   <div class="premium-promo-card">
     <button id="premiumPromoClose" class="premium-promo-close" type="button" aria-label="Fermer">✕</button>
@@ -1461,6 +1559,24 @@ function ticketCard(t, delay){
     for(let n = 1; n <= 20; n++) if(t["match" + n]) ms.push([t["match" + n], t["prono" + n] || "–", t["score" + n] || ""]);
     const s = el("article", "slip " + t.etat); s.style.animationDelay = Math.min(delay || 0, 10) * 60 + "ms";
     const top = el("div", "top");
+    if(t.accessLabel){ const acc=el("span","ticket-access "+(t.accessFree?"free":"reserved"),t.accessLabel); s.appendChild(acc); }
+    if(t.teaser){
+      s.classList.add("teaser");
+      const head=el("div","top");
+      head.append(el("span","","👑 "+(t.titre||"Ticket Premium")+(t.date?" · "+fmtDate(t.date):"")),
+                  el("span","badge "+t.etat,LABELS[t.etat]));
+      s.appendChild(head);
+      const sil=el("div","teaser-silhouette"); sil.setAttribute("aria-label","Matchs et sélections masqués, réservés aux abonnés");
+      const blur=el("div","teaser-blur"); blur.setAttribute("aria-hidden","true");
+      blur.append(el("span"),el("span"),el("span"));
+      const lock=el("div","teaser-lock"); lock.append(el("span","","🔐"),el("b","","Réservé aux abonnés"));
+      sil.append(blur,lock); s.appendChild(sil);
+      const f=el("div","foot"); const c=el("div","cote");
+      c.append(el("span","","Cote totale"),el("b","",t.cote||"–")); f.appendChild(c); s.appendChild(f);
+      const cta=el("button","teaser-cta","👑 Débloquer avec Premium"); cta.type="button";
+      cta.onclick=()=>showView("premium"); s.appendChild(cta);
+      return s;
+    }
     top.append(el("span", "", t._source === "big" ? "Funtiket" + (t.titre ? " · " + t.titre : "") + " · " + ms.length + " matchs" : t._source === "nba" ? "Basket-ball · " + ms.length + " match" + (ms.length > 1 ? "s" : "") : kind(t) === "montantes" ? "Montante · " + (t.palier || "Cote " + (t.cote || "?")) : (ms.length > 1 ? "Combiné · " + ms.length + " matchs" : "Simple")), el("span", "badge " + t.etat, LABELS[t.etat]));
     s.appendChild(top);
     ms.forEach((m, i) => {
@@ -1554,13 +1670,18 @@ function renderSheetList(key){
 
 // Tickets publiés directement dans l’app (Supabase), prioritaires sur Sheets.
 const APP_TICKET_SECTIONS={montante:"montante",big:"funtikets",nba:"basketball"};
+function ezwTicketAccess(row){
+  const released=row.release_at && new Date(row.release_at).getTime()<=Date.now();
+  const free=row.visibility==="free"||released;
+  return {free,label:free?"🌍 Disponible pour tous":"👑 Réservé aux abonnés"};
+}
 function appTicketToCard(row,source){
   const legs=Array.isArray(row.legs)?row.legs:[];
   const t={date:row.ticket_date||String(row.kickoff_at||row.published_at||"").slice(0,10),
     titre:row.title||"",palier:row.palier||"",type:row.section==="montante"?"montante":"",
     betcode:row.betcode||"",cote:row.odds==null?"":String(row.odds),
     mise:row.stake_g??row.suggested_stake_g??"",retour:row.return_g??"",
-    statut:row.status||"en_cours",resultat:row.result||"",site:row.site||"",_source:source||""};
+    statut:row.status||"en_cours",resultat:row.result||"",site:row.site||"",_source:source||"",accessLabel:ezwTicketAccess(row).label,accessFree:ezwTicketAccess(row).free,teaser:!!row.teaser,appId:row.id};
   t.etat=t.statut==="gagne"?"win":t.statut==="perdu"?"lose":"wait";
   legs.slice(0,20).forEach((leg,i)=>{
     const n=i+1, o=leg&&typeof leg==="object"?leg:{};
@@ -1573,13 +1694,26 @@ function appTicketToCard(row,source){
 }
 async function loadAppTickets(section){
   try{
-    const url=EZW_SUPABASE_URL+"/rest/v1/premium_tickets?select=*&visibility=eq.free&section=eq."+
-      encodeURIComponent(section)+"&order=ticket_date.desc,published_at.desc&limit=100";
-    const r=await fetch(url,{headers:{apikey:EZW_SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+EZW_SUPABASE_PUBLISHABLE_KEY}});
-    if(!r.ok) return [];
+    const url=EZW_SUPABASE_URL+"/rest/v1/premium_tickets?select=*&section=eq."+
+      encodeURIComponent(section)+"&order=ticket_date.desc,published_at.desc&limit=50";
+    const r=await fetch(url,{headers:{apikey:EZW_SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+((ezwSession&&ezwSession.access_token)||EZW_SUPABASE_PUBLISHABLE_KEY)}});
+    if(!r.ok) return null;
     const rows=await r.json();
-    return Array.isArray(rows)?rows:[];
-  }catch(e){ return []; }
+    if(!Array.isArray(rows)) return null;
+    // Teasers des tickets réservés (métadonnées seulement, aucun détail)
+    try{
+      const fr=await fetch(EZW_SUPABASE_URL+"/rest/v1/rpc/ticket_visibility_feed",{method:"POST",
+        headers:{apikey:EZW_SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+((ezwSession&&ezwSession.access_token)||EZW_SUPABASE_PUBLISHABLE_KEY),"Content-Type":"application/json"},
+        body:JSON.stringify({p_limit:50})});
+      if(fr.ok){ const feed=await fr.json();
+        (feed||[]).filter(f=>f.section===section && !f.available_for_all && !rows.some(x=>x.id===f.id))
+          .forEach(f=>rows.unshift({id:f.id,section:f.section,title:f.title,visibility:"premium",
+            release_at:f.release_at,status:f.status,ticket_date:f.ticket_date,kickoff_at:f.kickoff_at,
+            published_at:f.published_at,odds:f.odds,legs:[],teaser:true}));
+      }
+    }catch(e){}
+    return rows;
+  }catch(e){ return null; }
 }
 async function loadSheetSection(key){
   const cfg = SHEET_SECTIONS[key], st = sheetState[key], url = cfg.url();
@@ -2116,7 +2250,7 @@ if(profileEditForm) profileEditForm.onsubmit=async e=>{
     else ezwProfile=Object.assign({},ezwProfile||{},payload);
     ezwCropImage=null; if(profilePhotoInput) profilePhotoInput.value="";
     if($("profileCropControls")) $("profileCropControls").hidden=true;
-    ezwRenderProfile(); ezwProfileSay("Profil enregistré ✓ Ton nouveau nom et ta photo apparaîtront dans le room.");
+    ezwRenderProfile(); if(window.ezwCollapseProfileEdit) window.ezwCollapseProfileEdit(); ezwProfileSay("Profil enregistré ✓ Ton nouveau nom et ta photo apparaîtront dans le room.");
     await ezwLoadRoom();
   }catch(err){
     const m=String(err.message||"");
@@ -2195,10 +2329,14 @@ async function ezwLoadRoom(){
       const wrap=el("article","room-msg"+(row.pinned?" pinned":""));
       const avatar=el("div","room-avatar"+(row.author_badge==="admin"?" admin":""));
       ezwSetAvatar(avatar,row.author_name,row.author_avatar_url);
-      avatar.setAttribute("aria-hidden","true");
+      if(row.author_id){ avatar.classList.add("clickable"); avatar.title="Voir le profil";
+        avatar.onclick=()=>window.ezwOpenPublicProfile&&window.ezwOpenPublicProfile(row.author_id,row); }
+      else avatar.setAttribute("aria-hidden","true");
       const bubble=el("div","room-bubble");
       const meta=el("div","room-meta");
-      meta.appendChild(el("span","",row.author_name||(row.author_badge==="admin"?"ezWinner":"Membre")));
+      { const nm=el(row.author_id?"button":"span",row.author_id?"room-name-btn":"",row.author_name||(row.author_badge==="admin"?"ezWinner":"Membre"));
+        if(row.author_id){ nm.type="button"; nm.onclick=()=>window.ezwOpenPublicProfile&&window.ezwOpenPublicProfile(row.author_id,row); }
+        meta.appendChild(nm); }
       if(row.author_badge!=="guest"){
         const seal=el("span","verified-seal "+badge.cls,"✓"); seal.title=badge.label; seal.setAttribute("aria-label","Badge "+badge.label);
         seal.style.width="18px"; seal.style.height="18px"; seal.style.fontSize="10px";
@@ -2524,6 +2662,8 @@ if(adminAddMatch) adminAddMatch.onclick=()=>{
 const adminTicketKickoffInput=$("adminTicketKickoff");
 if(adminTicketKickoffInput) adminTicketKickoffInput.addEventListener("input",()=>{ adminTicketKickoffInput.dataset.auto=""; });
 function ezwAdminSyncTicketVisibility(){
+  const vis=$("adminTicketVisibility"), sec=$("adminTicketSection");
+  if(vis&&sec&&!window.__ezwAdminEditingTicket) vis.value=sec.value==="premium"?"premium":"free";
   const d=$("adminTicketDate");
   if(d&&!d.value) d.value=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Port-au-Prince",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   if(typeof ezwAdminRefreshMatches==="function") ezwAdminRefreshMatches();
@@ -2553,7 +2693,8 @@ if(adminTicketForm) adminTicketForm.onsubmit=e=>{
     suggested_stake_g:stake,stake_g:stake,return_g:totals.return,
     kickoff_at:date&&firstTime?new Date(date+"T"+firstTime+":00").toISOString():null,
     notes:ezwAdminVal("adminTicketNotes")||null,
-    visibility:section==="premium"?"premium":"free"
+    visibility:($("adminTicketVisibility")&&$("adminTicketVisibility").value)||(section==="premium"?"premium":"free"),
+    release_at:($("adminTicketRelease")&&$("adminTicketRelease").value)?new Date($("adminTicketRelease").value).toISOString():null
   };
   if(window.__ezwAdminEditingTicket){
     ezwAdminUpdateTicket(window.__ezwAdminEditingTicket,payload);
@@ -2758,6 +2899,8 @@ function ezwAdminEditTicket(row){
   $("adminTicketBetcode").value=row.betcode||"";
   $("adminTicketStake").value=row.stake_g==null?"":row.stake_g;
   $("adminTicketNotes").value=row.notes||"";
+  if($("adminTicketVisibility")) $("adminTicketVisibility").value=row.visibility||"free";
+  if($("adminTicketRelease")) $("adminTicketRelease").value=row.release_at?new Date(row.release_at).toISOString().slice(0,16):"";
   const box=$("adminTicketMatches"); box.innerHTML="";
   (Array.isArray(row.legs)&&row.legs.length?row.legs:[{}]).forEach(m=>ezwAdminAddMatch(m));
   $("adminTicketSubmit").textContent="💾 Enregistrer les modifications";
@@ -3703,6 +3846,220 @@ function ezwNotifInit(){
   setInterval(ezwNotifPoll, 60000);
 }
 ezwNotifInit();
+
+
+// ===== v27 eMoney Ə + profils publics + admin depuis profil =====
+let ezwEMoney={balance:null,ledger:[],bets:[],ready:false,msg:""};
+let ezwMembers=[];
+const ezwFmtEMoney=n=>"Ə "+Math.round(Number(n)||0).toLocaleString("fr-FR");
+function ezwEMoneyLocalEstimate(){
+  if(!ezwUser) return null;
+  const days=ezwPremiumCumulDays(ezwSubscriptions);
+  return 1000+(days>=30?5000:0)+(days>=60?10000:0)+(days>=90?50000:0);
+}
+function ezwRenderEMoney(){
+  const bal=ezwEMoney.balance!=null?ezwEMoney.balance:ezwEMoneyLocalEstimate();
+  const chip=$("headerEMoney");
+  if(chip){ chip.hidden=!ezwUser; chip.textContent=bal==null?"Ə —":ezwFmtEMoney(bal); }
+  if($("profileEMoney")) $("profileEMoney").textContent=bal==null?"Ə —":ezwFmtEMoney(bal);
+  const acts=$("profileAdminActions"); if(acts) acts.hidden=!ezwIsAdmin;
+  ezwRenderEMoneyBankroll(bal);
+}
+async function ezwSyncEMoney(){
+  if(!ezwUser){ ezwEMoney={balance:null,ledger:[],bets:[],ready:false,msg:""}; ezwRenderEMoney(); return; }
+  try{
+    const data=await ezwFetch("/rest/v1/rpc/emoney_sync",{method:"POST",body:"{}"});
+    ezwEMoney={balance:data.balance,ledger:data.ledger||[],bets:data.bets||[],ready:true,msg:""};
+  }catch(e){
+    ezwEMoney.ready=false;
+    ezwEMoney.msg=/emoney_sync|schema cache|Could not find/i.test(String(e.message||""))
+      ?"eMoney en attente d’activation serveur : ton solde estimé s’affiche, les paliers seront crédités une seule fois."
+      :(e.message||"");
+  }
+  ezwRenderEMoney();
+}
+async function ezwLoadMembers(){
+  const grid=$("membersGrid"); if(!grid) return;
+  try{
+    const rows=await ezwFetch("/rest/v1/rpc/public_member_profiles",{method:"POST",body:JSON.stringify({p_limit:100})});
+    ezwMembers=Array.isArray(rows)?rows:[];
+  }catch(e){
+    // Secours honnête avant SQL : profils vus dans le room, sans email
+    try{
+      const rows=await ezwFetch("/rest/v1/premium_room_messages?select=author_id,author_name,author_badge,author_avatar_url,created_at&order=created_at.desc&limit=100");
+      const seen=new Map();
+      (rows||[]).forEach(r=>{ if(r.author_id&&!seen.has(r.author_id)) seen.set(r.author_id,{
+        id:r.author_id,display_name:r.author_name,avatar_url:r.author_avatar_url,
+        role:r.author_badge==="admin"?"admin":"user",badge:r.author_badge,
+        member_since:null,premium_active:r.author_badge!=="member",emoney_balance:null}); });
+      ezwMembers=[...seen.values()];
+    }catch(e2){ ezwMembers=[]; }
+  }
+  ezwRenderMembers();
+}
+function ezwBadgeMeta(key){
+  return {admin:{label:"Admin",icon:"🛠️",cls:"gold"},gold:{label:"Or",icon:"🥇",cls:"gold"},
+    silver:{label:"Argent",icon:"🥈",cls:"silver"},bronze:{label:"Bronze",icon:"🥉",cls:"bronze"},
+    premium:{label:"Premium",icon:"👑",cls:"premium"},member:{label:"Membre",icon:"👤",cls:"member"}}[key]
+    ||{label:"Membre",icon:"👤",cls:"member"};
+}
+function ezwRenderMembers(){
+  const grid=$("membersGrid"); if(!grid) return;
+  const q=(($("membersSearch")||{}).value||"").trim().toLowerCase();
+  const rows=ezwMembers.filter(m=>!q||String(m.display_name||"").toLowerCase().includes(q));
+  grid.innerHTML="";
+  if(!rows.length){ grid.appendChild(el("div","msg","Aucun profil à afficher pour le moment.")); return; }
+  rows.forEach(m=>{
+    const badge=ezwBadgeMeta(m.badge);
+    const card=el("button","member-card"); card.type="button";
+    const av=el("div","room-avatar"+(m.role==="admin"?" admin":"")); ezwSetAvatar(av,m.display_name,m.avatar_url);
+    card.append(av,el("b","",m.display_name||"Membre"),
+      el("span","profile-badge "+badge.cls,badge.icon+" "+badge.label),
+      el("span","member-emoney",m.emoney_balance==null?"Ə —":ezwFmtEMoney(m.emoney_balance)),
+      el("small","",m.premium_active?"👑 Premium actif":"Compte gratuit"));
+    card.onclick=()=>ezwOpenPublicProfile(m.id,m);
+    grid.appendChild(card);
+  });
+}
+window.ezwOpenPublicProfile=function(id,fallback){
+  const m=ezwMembers.find(x=>x.id===id)||(fallback?{
+    id,display_name:fallback.author_name,avatar_url:fallback.author_avatar_url,
+    role:fallback.author_badge==="admin"?"admin":"user",badge:fallback.author_badge,
+    member_since:null,premium_active:fallback.author_badge!=="member",emoney_balance:null}:null);
+  if(!m) return;
+  const badge=ezwBadgeMeta(m.badge);
+  ezwSetAvatar($("publicProfileAvatar"),m.display_name,m.avatar_url);
+  $("publicProfileName").textContent=m.display_name||"Membre";
+  const seal=$("publicProfileSeal"); seal.className="verified-seal "+badge.cls;
+  const b=$("publicProfileBadge"); b.className="profile-badge "+badge.cls; b.textContent=badge.icon+" "+badge.label;
+  $("publicProfileEMoney").textContent=m.emoney_balance==null?"Ə —":ezwFmtEMoney(m.emoney_balance);
+  $("publicProfileSince").textContent=m.member_since?ezwFmtDate(m.member_since):"—";
+  $("publicProfileStatus").textContent=m.role==="admin"?"Admin ezWinner":(m.premium_active?"Premium actif":"Compte gratuit");
+  $("publicProfileTier").textContent=badge.label;
+  $("publicProfile").hidden=false;
+};
+function ezwRenderEMoneyBankroll(bal){
+  const box=$("emoneyBankroll"); if(!box) return;
+  box.innerHTML="";
+  box.appendChild(el("h3","","🪙 Bankroll eMoney Ə"));
+  box.appendChild(el("div","sub2","Crédits fictifs seulement : mise sur les tickets de l’app, suis tes gains et pertes en eMoney. Aucune valeur réelle, aucun retrait, aucune promesse."));
+  if(!ezwUser){
+    box.appendChild(el("div","","Crée un compte gratuit pour recevoir Ə 1 000. Bronze Ə 5 000 · Argent Ə 10 000 · Or Ə 50 000, gardés après expiration."));
+    const go=el("button","emoney-bet-btn","Créer mon compte gratuit"); go.type="button";
+    go.onclick=()=>showView("premium"); box.appendChild(go); return;
+  }
+  const head=el("div","emoney-balance");
+  const left=el("div"); left.append(el("small","","Solde eMoney"),el("b","",bal==null?"Ə —":ezwFmtEMoney(bal)));
+  head.append(left,el("span","","🪙")); box.appendChild(head);
+  if(ezwEMoney.msg) box.appendChild(el("div","sub2",ezwEMoney.msg));
+  const bets=ezwEMoney.bets||[];
+  const settled=bets.filter(b=>b.status!=="en_cours");
+  const staked=bets.reduce((a,b)=>a+Number(b.stake||0),0);
+  const returned=bets.reduce((a,b)=>a+Number(b.payout||0),0);
+  const profit=returned-settled.reduce((a,b)=>a+Number(b.stake||0),0);
+  const stats=el("div","emoney-tiers");
+  [[ezwFmtEMoney(staked),"Misées"],[""+bets.length,"Paris eMoney"],
+   [(profit>=0?"+":"")+ezwFmtEMoney(profit),"Profit fictif réglé"],
+   [settled.length?Math.round(settled.filter(b=>b.status==="gagne").length/settled.length*100)+" %":"—","Réussite"]]
+   .forEach(([v,l])=>{ const d=el("div"); d.append(el("b","",v),el("small","",l)); stats.appendChild(d); });
+  box.appendChild(stats);
+  // Courbe solde depuis le ledger
+  const led=[...(ezwEMoney.ledger||[])].reverse();
+  if(led.length>1){
+    let cum=0; const pts=led.map(x=>cum+=Number(x.amount||0));
+    const min=Math.min(0,...pts),max=Math.max(0,...pts),rg=(max-min)||1;
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 300 64"); svg.setAttribute("style","width:100%;height:64px;margin-top:10px");
+    const line=document.createElementNS("http://www.w3.org/2000/svg","polyline");
+    line.setAttribute("points",pts.map((v,i)=>(i/(pts.length-1)*300).toFixed(1)+","+(58-(v-min)/rg*52).toFixed(1)).join(" "));
+    line.setAttribute("fill","none"); line.setAttribute("stroke","#f8dc86"); line.setAttribute("stroke-width","2.5");
+    svg.appendChild(line); box.appendChild(svg);
+    box.appendChild(el("div","sub2","Courbe de ton solde eMoney."));
+  }
+  const form=el("form","emoney-bet-form");
+  const sel=document.createElement("select"); sel.id="emoneyTicketSelect"; sel.setAttribute("aria-label","Ticket eMoney");
+  sel.appendChild(new Option("Chargement des tickets…",""));
+  const stake=document.createElement("input"); stake.type="number"; stake.min="10"; stake.step="10"; stake.value="100";
+  stake.setAttribute("aria-label","Mise eMoney");
+  const btn=el("button","emoney-bet-btn","Miser en eMoney fictif"); btn.type="submit";
+  form.append(sel,stake,btn); box.appendChild(form);
+  const msg=el("div","premium-msg"); msg.setAttribute("aria-live","polite"); box.appendChild(msg);
+  ezwFetch("/rest/v1/premium_tickets?select=id,title,section,odds,visibility,release_at,status&status=eq.en_cours&order=published_at.desc&limit=30")
+    .then(rows=>{ sel.innerHTML="";
+      const open=(rows||[]).filter(t=>t.odds>1&&!bets.some(b=>b.ticket_id===t.id));
+      if(!open.length) sel.appendChild(new Option("Aucun ticket ouvert à miser",""));
+      open.forEach(t=>sel.appendChild(new Option((t.title||t.section)+" · cote "+t.odds+" · "+ezwTicketAccess(t).label,t.id)));
+    }).catch(()=>{ sel.innerHTML=""; sel.appendChild(new Option("Tickets indisponibles","")); });
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(!sel.value){ msg.textContent="Choisis un ticket ouvert."; return; }
+    btn.disabled=true; msg.textContent="Mise eMoney…";
+    try{
+      const data=await ezwFetch("/rest/v1/rpc/emoney_place_bet",{method:"POST",
+        body:JSON.stringify({p_ticket_id:sel.value,p_stake:Math.round(Number(stake.value)||0)})});
+      ezwEMoney={balance:data.balance,ledger:data.ledger||[],bets:data.bets||[],ready:true,msg:""};
+      ezwRenderEMoney();
+    }catch(err){ msg.textContent=err.message||"Mise impossible."; btn.disabled=false; }
+  };
+  if(bets.length){
+    box.appendChild(el("h3","","Mes paris eMoney"));
+    bets.slice(0,10).forEach(b=>{
+      const row=el("div","emoney-row");
+      row.append(el("span","",(b.title||"Ticket")+" · "+ezwFmtEMoney(b.stake)+" @ "+b.odds),
+        el("span",b.status==="gagne"?"pos":b.status==="perdu"?"neg":"",
+          b.status==="gagne"?"✅ +"+ezwFmtEMoney(b.payout):b.status==="perdu"?"❌ Perdu":b.status==="annule"?"↩️ Remboursé":"⏳ En cours"));
+      box.appendChild(row);
+    });
+  }
+  if(led.length){
+    box.appendChild(el("h3","","Historique eMoney"));
+    [...led].reverse().slice(0,10).forEach(x=>{
+      const row=el("div","emoney-row");
+      row.append(el("span","",x.label||x.kind),
+        el("span",Number(x.amount)>=0?"pos":"neg",(Number(x.amount)>=0?"+":"")+ezwFmtEMoney(x.amount)));
+      box.appendChild(row);
+    });
+  }
+}
+window.ezwCollapseProfileEdit=function(){
+  const form=$("profileEditForm"),toggle=$("profileEditToggle");
+  if(form) form.hidden=true;
+  if(toggle){ toggle.setAttribute("aria-expanded","false"); toggle.textContent="✏️ Modifier mon profil"; }
+};
+function ezwInitV27(){
+  const toggle=$("profileEditToggle"),form=$("profileEditForm");
+  if(toggle&&form) toggle.onclick=()=>{
+    form.hidden=!form.hidden;
+    toggle.setAttribute("aria-expanded",String(!form.hidden));
+    toggle.textContent=form.hidden?"✏️ Modifier mon profil":"Masquer la modification";
+  };
+  const chip=$("headerEMoney"); if(chip) chip.onclick=()=>showView("bankroll");
+  const close=$("publicProfileClose"); if(close) close.onclick=()=>{ $("publicProfile").hidden=true; };
+  const modal=$("publicProfile"); if(modal) modal.addEventListener("click",e=>{ if(e.target===modal) modal.hidden=true; });
+  const search=$("membersSearch"); if(search) search.addEventListener("input",ezwRenderMembers);
+  const create=$("profileCreateTicket"),openAdmin=$("profileOpenAdmin");
+  const goAdmin=tab=>{
+    showView("premium");
+    const panel=$("premiumAdminPanel"); if(panel) panel.hidden=!ezwIsAdmin;
+    const btn=document.querySelector('[data-admin-main-tab="'+tab+'"]'); if(btn) btn.click();
+    setTimeout(()=>{ const t=tab==="tickets"?$("adminTicketForm"):panel;
+      if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); },80);
+  };
+  if(create) create.onclick=()=>goAdmin("tickets");
+  if(openAdmin) openAdmin.onclick=()=>goAdmin("dashboard");
+  const origRender=ezwRenderAccount;
+  ezwRenderAccount=function(){ origRender(); ezwRenderEMoney(); };
+  const origLoad=ezwLoadAccount;
+  ezwLoadAccount=async function(){ await origLoad(); await ezwSyncEMoney(); await ezwLoadMembers(); };
+  ezwRenderEMoney(); ezwLoadMembers();
+  if(ezwUser) ezwSyncEMoney();
+}
+ezwInitV27();
+let ezwV27SeenUser="__init__";
+setInterval(()=>{
+  const id=ezwUser?ezwUser.id:null;
+  if(id!==ezwV27SeenUser){ ezwV27SeenUser=id; ezwRenderEMoney(); ezwLoadMembers(); if(id) ezwSyncEMoney(); }
+},1200);
 
 </script>
 </body>
