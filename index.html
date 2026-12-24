@@ -574,6 +574,32 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(max-width:430px){.profile-avatar{width:62px;height:62px;font-size:22px}.profile-name{font-size:19px}.profile-meta{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.profile-avatar,.verified-seal{animation:none!important}.profile-fill{transition:none!important}}
 
+/* Room Premium */
+.room-card{border-color:rgba(248,220,134,.5);background:radial-gradient(circle at 92% 0,rgba(248,220,134,.18),transparent 36%),linear-gradient(165deg,rgba(227,184,79,.1),rgba(12,12,16,.98) 60%)}
+.room-head{display:flex;align-items:center;gap:11px}.room-head h3{margin:0}.room-head p{margin:2px 0 0}
+.room-live{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid rgba(99,199,125,.45);color:#9fe8b2;font-size:11.5px;font-weight:950;text-transform:uppercase;letter-spacing:.04em}
+.room-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#63c77d;box-shadow:0 0 10px #63c77d;animation:roomPulse 1.8s ease-in-out infinite}
+@keyframes roomPulse{50%{opacity:.35}}
+.room-messages{display:grid;gap:10px;max-height:460px;overflow-y:auto;padding:4px 2px;margin-top:14px;scrollbar-width:thin}
+.room-msg{display:flex;gap:10px;align-items:flex-start;animation:premiumIn .35s cubic-bezier(.2,.9,.3,1) both}
+.room-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#171006;font-size:14px;font-weight:950;background:radial-gradient(circle at 30% 22%,#fff3bd,#e3b84f 55%,#8a6414);border:2px solid rgba(255,243,189,.75)}
+.room-avatar.admin{background:radial-gradient(circle at 30% 22%,#ffe98f,#c9961e 55%,#6d4c05);box-shadow:0 0 0 3px rgba(227,184,79,.22)}
+.room-bubble{flex:1;min-width:0;border:1px solid rgba(227,184,79,.22);border-radius:4px 17px 17px 17px;padding:10px 12px;background:rgba(255,255,255,.035)}
+.room-msg.pinned .room-bubble{border-color:rgba(248,220,134,.75);background:linear-gradient(160deg,rgba(227,184,79,.18),rgba(255,255,255,.03))}
+.room-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#fff;font-size:13.5px;font-weight:900}
+.room-meta time{margin-left:auto;color:var(--mute);font-size:11.5px;font-weight:700;white-space:nowrap}
+.room-text{color:#f2ecd9;font-size:14.5px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+.room-pin-tag{color:var(--gold-hi);font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.04em}
+.room-actions{display:flex;gap:7px;margin-top:8px}
+.room-actions button{min-height:36px;padding:6px 11px;border-radius:10px;border:1px solid rgba(248,220,134,.35);background:transparent;color:#fff;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.room-actions button.danger{border-color:rgba(255,120,120,.5);color:#ffd7d7}
+.room-composer{display:flex;gap:9px;margin-top:13px}
+.room-composer textarea{flex:1;min-width:0;min-height:52px;max-height:120px;resize:vertical;border:1px solid #403821;border-radius:15px;background:#0d0d11;color:#fff;padding:13px;font:inherit}
+.room-composer button{flex:none;border:0;border-radius:15px;padding:0 17px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font:inherit;font-weight:950;cursor:pointer}
+.room-composer button:disabled,.room-composer textarea:disabled{opacity:.5;cursor:not-allowed}
+.room-refresh{width:100%;min-height:44px;margin-top:10px;border:1px solid rgba(248,220,134,.32);border-radius:13px;background:transparent;color:#fff;font:inherit;font-weight:850;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.room-live::before,.room-msg{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -747,6 +773,22 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
       <div id="profileTierSilver" class="profile-tier locked"><span class="verified-seal silver">✓</span><br>Argent<small>2 mois cumulés</small></div>
       <div id="profileTierGold" class="profile-tier locked"><span class="verified-seal gold">✓</span><br>Or<small>3 mois cumulés</small></div>
     </div>
+  </div>
+
+
+  <div id="premiumRoomCard" class="premium-card room-card">
+    <div class="room-head">
+      <span style="font-size:28px" aria-hidden="true">💬</span>
+      <div><h3>Room Premium</h3><p id="roomSubtitle">Le salon privé des membres ezWinner.</p></div>
+      <span class="room-live">Privé</span>
+    </div>
+    <div id="roomMessages" class="room-messages" aria-live="polite"></div>
+    <form id="roomComposer" class="room-composer" hidden>
+      <textarea id="roomInput" maxlength="500" rows="1" placeholder="Écris dans le room… (500 caractères max)" aria-label="Message dans le room Premium"></textarea>
+      <button id="roomSend" type="submit">Envoyer</button>
+    </form>
+    <button id="roomRefresh" class="room-refresh" type="button" hidden>↻ Actualiser les messages</button>
+    <div id="roomMsg" class="premium-msg" aria-live="polite"></div>
   </div>
 
   <div id="premiumAdminPanel" class="premium-card admin-panel" hidden>
@@ -1636,6 +1678,7 @@ async function ezwLoadAccount(){
     ezwMsg("Session expirée ou serveur indisponible. Reconnecte-toi.");
   }
   ezwRenderAccount();
+  await ezwLoadRoom();
   await ezwLoadPremiumContent();
   if(ezwIsAdmin) await ezwAdminLoadCodes();
 }
@@ -1676,7 +1719,7 @@ const premiumLogout=$("premiumLogout");
 if(premiumLogout) premiumLogout.onclick=async()=>{
   try{ await ezwFetch("/auth/v1/logout",{method:"POST",body:"{}"}); }catch(e){}
   ezwSaveSession(null); ezwUser=null; ezwSubscription=null; ezwPremiumActive=false; ezwIsAdmin=false; ezwProfile=null; ezwSubscriptions=[];
-  ezwMsg("Déconnecté."); ezwRenderAccount(); await ezwLoadPremiumContent();
+  ezwMsg("Déconnecté."); ezwRenderAccount(); await ezwLoadRoom(); await ezwLoadPremiumContent();
 };
 const premiumNatcashCopy=$("premiumNatcashCopy");
 if(premiumNatcashCopy) premiumNatcashCopy.onclick=async()=>{
@@ -1708,6 +1751,127 @@ if(premiumCodeForm) premiumCodeForm.onsubmit=async e=>{
     else say(m||"Activation impossible. Vérifie ton code.");
   }finally{ if(btn) btn.disabled=false; }
 };
+
+
+// ===== Room Premium (membres actifs + admin; badge calculé serveur) =====
+let ezwRoomReady=false, ezwRoomLoading=false;
+const EZW_ROOM_BADGES={
+  admin:{label:"Admin",icon:"🛠️",cls:"gold"},
+  gold:{label:"Or",icon:"🥇",cls:"gold"},
+  silver:{label:"Argent",icon:"🥈",cls:"silver"},
+  bronze:{label:"Bronze",icon:"🥉",cls:"bronze"},
+  premium:{label:"Premium",icon:"👑",cls:"premium"},
+  member:{label:"Membre",icon:"👤",cls:"member"}
+};
+function ezwRoomSay(t){ const m=$("roomMsg"); if(m) m.textContent=t||""; }
+function ezwRoomDate(v){
+  try{ return new Date(v).toLocaleString("fr-FR",{timeZone:"America/Port-au-Prince",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
+  catch(e){ return ezwFmtDate(v); }
+}
+function ezwRoomMissingTable(err){
+  return /premium_room_messages|PGRST205|42P01|schema cache|Could not find the table/i.test(String((err&&err.message)||err||""));
+}
+function ezwRenderRoomLocked(){
+  const box=$("roomMessages"); if(!box) return;
+  box.innerHTML="";
+  box.appendChild(ezwItem("🔒 Room réservé aux membres Premium",[
+    ezwUser ? "Active Premium avec ton code pour lire et écrire dans le room."
+            : "Connecte-toi et active Premium pour entrer dans le room."]));
+  if($("roomComposer")) $("roomComposer").hidden=true;
+  if($("roomRefresh")) $("roomRefresh").hidden=true;
+}
+async function ezwLoadRoom(){
+  const box=$("roomMessages"); if(!box || ezwRoomLoading) return;
+  if(!ezwPremiumActive && !ezwIsAdmin){ ezwRoomReady=false; ezwRenderRoomLocked(); return; }
+  ezwRoomLoading=true;
+  try{
+    const rows=await ezwFetch("/rest/v1/premium_room_messages?select=id,author_id,author_name,author_badge,message,pinned,created_at&order=pinned.desc,created_at.desc&limit=100");
+    ezwRoomReady=true;
+    if($("roomComposer")) $("roomComposer").hidden=false;
+    if($("roomRefresh")) $("roomRefresh").hidden=false;
+    if($("roomInput")) $("roomInput").disabled=false;
+    if($("roomSend")) $("roomSend").disabled=false;
+    ezwRoomSay("");
+    const pinned=(rows||[]).filter(r=>r.pinned).reverse();
+    const normal=(rows||[]).filter(r=>!r.pinned).reverse();
+    box.innerHTML="";
+    if(!pinned.length && !normal.length){
+      box.appendChild(ezwItem("Bienvenue dans le Room Premium 👑",["Aucun message pour le moment. Lance la discussion !"]));
+    }
+    [...pinned,...normal].forEach(row=>{
+      const badge=EZW_ROOM_BADGES[row.author_badge]||EZW_ROOM_BADGES.member;
+      const wrap=el("article","room-msg"+(row.pinned?" pinned":""));
+      const avatar=el("div","room-avatar"+(row.author_badge==="admin"?" admin":""),ezwInitials(row.author_name));
+      avatar.setAttribute("aria-hidden","true");
+      const bubble=el("div","room-bubble");
+      const meta=el("div","room-meta");
+      meta.appendChild(el("span","",row.author_name||"Membre ezWinner"));
+      const seal=el("span","verified-seal "+badge.cls,"✓"); seal.title=badge.label; seal.setAttribute("aria-label","Badge "+badge.label);
+      seal.style.width="18px"; seal.style.height="18px"; seal.style.fontSize="10px";
+      meta.appendChild(seal);
+      meta.appendChild(el("span","profile-badge "+badge.cls,badge.icon+" "+badge.label));
+      if(row.pinned) meta.appendChild(el("span","room-pin-tag","📌 Épinglé"));
+      const time=document.createElement("time"); time.textContent=ezwRoomDate(row.created_at); meta.appendChild(time);
+      bubble.appendChild(meta);
+      bubble.appendChild(el("div","room-text",row.message||""));
+      const mine=ezwUser && row.author_id===ezwUser.id;
+      if(ezwIsAdmin || mine){
+        const actions=el("div","room-actions");
+        if(ezwIsAdmin){
+          const pin=el("button","",row.pinned?"Désépingler":"📌 Épingler"); pin.type="button";
+          pin.onclick=async()=>{ pin.disabled=true;
+            try{ await ezwFetch("/rest/v1/premium_room_messages?id=eq."+encodeURIComponent(row.id),
+              {method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({pinned:!row.pinned})});
+              await ezwLoadRoom();
+            }catch(err){ ezwRoomSay(err.message||"Épinglage impossible."); pin.disabled=false; } };
+          actions.appendChild(pin);
+        }
+        const del=el("button","danger","Supprimer"); del.type="button";
+        del.onclick=async()=>{ if(!confirm("Supprimer ce message du room ?")) return; del.disabled=true;
+          try{ await ezwFetch("/rest/v1/premium_room_messages?id=eq."+encodeURIComponent(row.id),
+            {method:"DELETE",headers:{Prefer:"return=minimal"}});
+            await ezwLoadRoom();
+          }catch(err){ ezwRoomSay(err.message||"Suppression impossible."); del.disabled=false; } };
+        actions.appendChild(del);
+        bubble.appendChild(actions);
+      }
+      wrap.appendChild(avatar); wrap.appendChild(bubble); box.appendChild(wrap);
+    });
+    box.scrollTop=box.scrollHeight;
+  }catch(err){
+    ezwRoomReady=false;
+    box.innerHTML="";
+    if(ezwRoomMissingTable(err)){
+      box.appendChild(ezwItem("💬 Room en attente d’activation",[
+        "Le salon est prêt dans l’app, il reste à l’ouvrir côté serveur. Reviens très vite !",
+        ezwIsAdmin ? "Admin : exécute supabase/room-premium.sql dans le SQL Editor Supabase ezWinner." : ""]));
+      if($("roomComposer")) $("roomComposer").hidden=true;
+      if($("roomRefresh")) $("roomRefresh").hidden=false;
+    }else{
+      box.appendChild(ezwItem("Room indisponible",[err.message||"Réessaie dans un instant."]));
+      if($("roomRefresh")) $("roomRefresh").hidden=false;
+    }
+  }finally{ ezwRoomLoading=false; }
+}
+const roomComposer=$("roomComposer");
+if(roomComposer) roomComposer.onsubmit=async e=>{
+  e.preventDefault();
+  const input=$("roomInput"), btn=$("roomSend");
+  const message=input.value.trim();
+  if(!message) return;
+  if(!ezwPremiumActive && !ezwIsAdmin){ ezwRoomSay("Premium actif requis pour écrire dans le room."); return; }
+  btn.disabled=true; ezwRoomSay("Envoi…");
+  try{
+    await ezwFetch("/rest/v1/premium_room_messages",{method:"POST",headers:{Prefer:"return=minimal"},
+      body:JSON.stringify({message})});
+    input.value=""; ezwRoomSay("");
+    await ezwLoadRoom();
+  }catch(err){
+    ezwRoomSay(ezwRoomMissingTable(err) ? "Room en attente d’activation côté serveur." : (err.message||"Envoi impossible."));
+  }finally{ btn.disabled=false; }
+};
+const roomRefresh=$("roomRefresh");
+if(roomRefresh) roomRefresh.onclick=ezwLoadRoom;
 
 // ===== Panneau admin Premium (visible seulement si role=admin; serveur revérifie) =====
 function ezwAdminSay(text){ const m=$("adminMsg"); if(m) m.textContent=text||""; }
