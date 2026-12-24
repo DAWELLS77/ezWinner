@@ -536,6 +536,21 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(max-width:430px){.admin-match-teams{grid-template-columns:1fr}.admin-match-vs{display:none}.admin-match-head{align-items:flex-start;flex-direction:column;gap:2px}.admin-match-head small{text-align:left}}
 @media(prefers-reduced-motion:reduce){.admin-match-card{animation:none!important}}
 
+
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.admin-head h3{margin:0!important}
+.admin-main-tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.admin-main-tabs::-webkit-scrollbar{display:none}
+.admin-main-tab{flex:1 0 auto;min-height:46px;border:1px solid rgba(248,220,134,.32);border-radius:999px;background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:13px;font-weight:900;padding:8px 13px;cursor:pointer}
+.admin-main-tab.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}
+.admin-main-pane[hidden]{display:none}.admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.admin-stat{border:1px solid rgba(248,220,134,.35);border-radius:18px;padding:14px;background:linear-gradient(160deg,rgba(227,184,79,.16),rgba(255,255,255,.02))}
+.admin-stat b{display:block;color:#fff;font-size:30px;line-height:1}.admin-stat span{display:block;color:var(--mute);font-size:13px;font-weight:800;margin-top:6px}
+.admin-tools{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.admin-tools input,.admin-tools select{min-height:50px;border:1px solid #403821;border-radius:14px;background:#0d0d11;color:#fff;padding:11px 13px;font:inherit;box-sizing:border-box}
+.admin-tools .wide{grid-column:1/-1}.admin-chip{display:inline-flex;padding:3px 8px;border-radius:999px;background:rgba(227,184,79,.16);color:var(--gold-hi);font-size:11.5px;font-weight:900}
+.admin-row-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:9px}.admin-row-actions .admin-btn{margin-top:0!important}
+.admin-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}.admin-quick .admin-btn{min-height:42px;margin-top:0!important;padding:7px 4px;font-size:12.5px}
+.admin-quick .admin-btn.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}
+@media(max-width:430px){.admin-stats{grid-template-columns:1fr 1fr}.admin-quick{grid-template-columns:1fr 1fr}}
+
 /* Profil Premium type réseau social + badges fidélité */
 .profile-card{position:relative;overflow:hidden;border-color:rgba(248,220,134,.5);background:radial-gradient(circle at 92% 0,rgba(248,220,134,.22),transparent 38%),linear-gradient(160deg,rgba(227,184,79,.13),rgba(12,12,16,.98) 62%)}
 .profile-card[hidden]{display:none}
@@ -884,11 +899,29 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   </div>
 
   <div id="premiumAdminPanel" class="premium-card admin-panel" hidden>
-    <span class="admin-badge">🛠️ Admin seulement</span>
-    <h3 style="margin-top:10px">Panneau admin Premium</h3>
-    <p>Après vérification Natcash : génère le code, copie-le ou envoie-le au client sur WhatsApp. Le code complet n’est affiché qu’une fois.</p>
-    <form id="adminCodeForm" class="admin-form">
-      <div class="admin-grid">
+    <div class="admin-head"><h3>🛠️ Admin ezWinner</h3><span class="admin-badge">Admin</span></div>
+    <div class="admin-main-tabs" role="tablist" aria-label="Panneau admin">
+      <button class="admin-main-tab on" type="button" data-admin-main-tab="dashboard">📊 Aperçu</button>
+      <button class="admin-main-tab" type="button" data-admin-main-tab="codes">🎟️ Codes</button>
+      <button class="admin-main-tab" type="button" data-admin-main-tab="members">👑 Membres</button>
+      <button class="admin-main-tab" type="button" data-admin-main-tab="tickets">🚀 Tickets</button>
+      <button class="admin-main-tab" type="button" data-admin-main-tab="content">🧠 Contenu</button>
+      <button class="admin-main-tab" type="button" data-admin-main-tab="room">💬 Room</button>
+    </div>
+
+    <section class="admin-main-pane" data-admin-main-pane="dashboard">
+      <div class="admin-stats">
+        <div class="admin-stat"><b id="adminStatMembers">—</b><span>👑 Premium actifs</span></div>
+        <div class="admin-stat"><b id="adminStatCodes">—</b><span>🎟️ Codes disponibles</span></div>
+        <div class="admin-stat"><b id="adminStatTickets">—</b><span>⏳ Tickets en cours</span></div>
+        <div class="admin-stat"><b id="adminStatRoom">—</b><span>💬 Messages room</span></div>
+      </div>
+      <button id="adminRefreshDashboard" class="admin-btn secondary" type="button" style="width:100%;margin-top:12px">↻ Actualiser</button>
+      <div id="adminDashboardMsg" class="premium-msg" aria-live="polite"></div>
+    </section>
+
+    <section class="admin-main-pane" data-admin-main-pane="codes" hidden>
+      <form id="adminCodeForm" class="admin-form">
         <label>Formule
           <select id="adminPlan" required>
             <option value="semaine" data-amount="250" data-label="1 semaine">1 semaine — 250 G</option>
@@ -896,102 +929,101 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
             <option value="trimestre" data-amount="1800" data-label="3 mois">3 mois — 1 800 G</option>
           </select>
         </label>
-        <label>Montant reçu (G)<input id="adminAmount" type="number" min="0" step="1" value="250" readonly></label>
+        <label>Nom du client<input id="adminClientName" type="text" autocomplete="off" required placeholder="Nom du client"></label>
+        <label>Référence Natcash<input id="adminReference" type="text" autocomplete="off" required placeholder="Référence du message Natcash"></label>
+        <label>WhatsApp du client (optionnel)<input id="adminClientPhone" type="tel" autocomplete="off" placeholder="+509 ..."></label>
+        <button id="adminGenerateBtn" class="admin-btn" type="submit">🎟️ Générer le code unique</button>
+      </form>
+      <div id="adminCodeResult" class="admin-result" hidden aria-live="polite">
+        <small>Code à envoyer — affiché une seule fois :</small>
+        <span id="adminGeneratedCode" class="admin-code"></span>
+        <div class="admin-actions">
+          <button id="adminCopyCode" class="admin-btn secondary" type="button">Copier le code</button>
+          <a id="adminWhatsappCode" href="#" target="_blank" rel="noopener" hidden>Envoyer sur WhatsApp</a>
+        </div>
       </div>
-      <label>Nom du client<input id="adminClientName" type="text" autocomplete="off" required placeholder="Nom du client"></label>
-      <label>Référence Natcash<input id="adminReference" type="text" autocomplete="off" required placeholder="Référence du message Natcash"></label>
-      <label>WhatsApp du client (optionnel)<input id="adminClientPhone" type="tel" autocomplete="off" placeholder="+509 ..."></label>
-      <button id="adminGenerateBtn" class="admin-btn" type="submit">🎟️ Générer le code unique</button>
-    </form>
-    <div id="adminCodeResult" class="admin-result" hidden aria-live="polite">
-      <small>Code à envoyer au client — affiché une seule fois :</small>
-      <span id="adminGeneratedCode" class="admin-code"></span>
-      <div class="admin-actions">
-        <button id="adminCopyCode" class="admin-btn secondary" type="button">Copier le code</button>
-        <a id="adminWhatsappCode" href="#" target="_blank" rel="noopener" hidden>Envoyer sur WhatsApp</a>
+      <div id="adminMsg" class="premium-msg" aria-live="polite"></div>
+      <div class="admin-tools">
+        <input id="adminCodeSearch" type="search" placeholder="🔎 Rechercher client, référence, fin du code…">
+        <select id="adminCodeFilter" aria-label="Filtrer les codes"><option value="">Tous</option><option value="available">Disponibles</option><option value="redeemed">Utilisés</option><option value="revoked">Révoqués</option></select>
       </div>
-    </div>
-    <div id="adminMsg" class="premium-msg" aria-live="polite"></div>
+      <div id="adminCodesList" class="admin-list" aria-live="polite"></div>
+    </section>
 
-    <h3 style="margin-top:22px">Derniers codes</h3>
-    <button id="adminRefreshCodes" class="admin-btn secondary" type="button" style="width:100%">↻ Actualiser la liste</button>
-    <div id="adminCodesList" class="admin-list" aria-live="polite"></div>
-
-    <h3 style="margin-top:24px">Publier dans l’app</h3>
-    <p>Tickets Montante, Funtikets, Basket-ball ou Premium, directement depuis ici. Gratuit = visible par tous ; Premium = membres actifs seulement.</p>
-    <div class="admin-tabs" role="tablist" aria-label="Type de contenu Premium">
-      <button class="admin-tab on" type="button" data-admin-tab="ticket">🎟️ Ticket</button>
-      <button class="admin-tab" type="button" data-admin-tab="analysis">🧠 Analyse</button>
-      <button class="admin-tab" type="button" data-admin-tab="alert">🚨 Alerte</button>
-      <button class="admin-tab" type="button" data-admin-tab="history">🧾 Historique</button>
-    </div>
-
-    <form id="adminTicketForm" class="admin-form admin-pane" data-admin-pane="ticket">
-      <div class="admin-grid">
-        <label>Section<select id="adminTicketSection"><option value="montante">🏆 Montante</option><option value="funtikets">🔥 Funtikets</option><option value="basketball">🏀 Basket-ball</option><option value="premium">👑 Premium</option></select></label>
-        <label>Visibilité<select id="adminTicketVisibility"><option value="free">Gratuit — tous</option><option value="premium">Premium seulement</option></select></label>
-        <label>Date du ticket<input id="adminTicketDate" type="date" required></label>
-        <label>Statut<select id="adminTicketStatus"><option value="en_cours">En cours</option><option value="gagne">Gagné</option><option value="perdu">Perdu</option><option value="annule">Annulé</option></select></label>
+    <section class="admin-main-pane" data-admin-main-pane="members" hidden>
+      <div class="admin-tools">
+        <input id="adminMemberSearch" type="search" placeholder="🔎 Rechercher un membre…">
+        <select id="adminMemberFilter" aria-label="Filtrer les membres"><option value="">Tous</option><option value="active">Premium actifs</option><option value="expired">Expirés / sans Premium</option><option value="admin">Admins</option></select>
       </div>
-      <label>Titre / palier<input id="adminTicketTitle" required placeholder="Ex. Palier 5, Funtiket du samedi…"></label>
-      <div class="admin-match-builder">
-        <div class="admin-match-head"><span>⚽ Matchs du ticket</span><small>Heure d’Haïti · choix pré-enregistrés</small></div>
-        <div id="adminTicketMatches" class="admin-match-list"></div>
-        <button id="adminAddMatch" class="admin-btn secondary admin-add-match" type="button">+ Ajouter un match</button>
-        <div id="adminTicketAutoSummary" class="admin-ticket-summary" aria-live="polite">Ajoute un match pour calculer la cote totale.</div>
-      </div>
-      <div class="admin-grid">
-        <label>Betcode<input id="adminTicketBetcode" autocomplete="off" placeholder="Optionnel"></label>
-        <label>Cote totale (auto)<input id="adminTicketOdds" type="number" min="1.01" step="0.01" placeholder="Calculée depuis les matchs" readonly></label>
-        <label>Mise (G)<input id="adminTicketStake" type="number" min="0" step="1" placeholder="Optionnel"></label>
-        <label>Retour (G, auto)<input id="adminTicketReturn" type="number" min="0" step="1" placeholder="Mise × cote totale" readonly></label>
-        <label>Premier coup d’envoi (Haïti)<input id="adminTicketKickoff" type="datetime-local"></label>
-        <label>Résultat<input id="adminTicketResult" placeholder="Ex. 2-1, gagné, perdu…"></label>
-      </div>
-      <label>Notes<textarea id="adminTicketNotes" placeholder="Avertissements, analyse courte…"></textarea></label>
-      <button class="admin-btn" type="submit">🚀 Publier le ticket dans l’app</button>
-    </form>
-    <h3 style="margin-top:22px">Tickets publiés dans l’app</h3>
-    <button id="adminRefreshTickets" class="admin-btn secondary" type="button" style="width:100%">↻ Actualiser les tickets</button>
-    <div id="adminTicketsList" class="admin-list" aria-live="polite"></div>
+      <button id="adminRefreshMembers" class="admin-btn secondary" type="button" style="width:100%;margin-top:10px">↻ Actualiser les membres</button>
+      <div id="adminMembersList" class="admin-list" aria-live="polite"></div>
+    </section>
 
-    <form id="adminAnalysisForm" class="admin-form admin-pane" data-admin-pane="analysis" hidden>
-      <label>Match<input id="adminAnalysisMatch" required placeholder="Équipe A – Équipe B"></label>
-      <label>Sélection<input id="adminAnalysisSelection" required placeholder="Ex. V1, X2, plus de 2,5 buts"></label>
-      <div class="admin-grid">
-        <label>Cote<input id="adminAnalysisOdds" type="number" min="1.01" step="0.01"></label>
-        <label>Confiance /5<input id="adminAnalysisConfidence" type="number" min="1" max="5" step="1"></label>
+    <section class="admin-main-pane" data-admin-main-pane="tickets" hidden>
+      <form id="adminTicketForm" class="admin-form">
+        <div class="admin-grid">
+          <label>Section<select id="adminTicketSection"><option value="montante">🏆 Montante</option><option value="funtikets">🔥 Funtikets</option><option value="basketball">🏀 Basket-ball</option><option value="premium">👑 Premium</option></select></label>
+          <label>Date<input id="adminTicketDate" type="date" required></label>
+        </div>
+        <label>Titre / palier<input id="adminTicketTitle" required placeholder="Ex. Palier 5, Funtiket du samedi…"></label>
+        <div class="admin-match-builder">
+          <div class="admin-match-head"><span>⚽ Matchs</span><small>Heure d’Haïti</small></div>
+          <div id="adminTicketMatches" class="admin-match-list"></div>
+          <button id="adminAddMatch" class="admin-btn secondary admin-add-match" type="button">+ Ajouter un match</button>
+          <div id="adminTicketAutoSummary" class="admin-ticket-summary" aria-live="polite">Ajoute un match pour calculer la cote totale.</div>
+        </div>
+        <div class="admin-grid">
+          <label>Betcode<input id="adminTicketBetcode" autocomplete="off" placeholder="Optionnel"></label>
+          <label>Mise (G)<input id="adminTicketStake" type="number" min="0" step="1" placeholder="Optionnel"></label>
+        </div>
+        <label>Note courte<textarea id="adminTicketNotes" placeholder="Optionnel"></textarea></label>
+        <button id="adminTicketSubmit" class="admin-btn" type="submit">🚀 Publier le ticket</button>
+        <button id="adminTicketCancelEdit" class="admin-btn secondary" type="button" hidden>Annuler la modification</button>
+      </form>
+      <div class="admin-tools">
+        <input id="adminTicketSearch" type="search" class="wide" placeholder="🔎 Rechercher titre, betcode, match…">
+        <select id="adminTicketFilterSection" aria-label="Filtrer par section"><option value="">Toutes sections</option><option value="montante">Montante</option><option value="funtikets">Funtikets</option><option value="basketball">Basket-ball</option><option value="premium">Premium</option></select>
+        <select id="adminTicketFilterStatus" aria-label="Filtrer par statut"><option value="">Tous statuts</option><option value="en_cours">En cours</option><option value="gagne">Gagné</option><option value="perdu">Perdu</option><option value="annule">Annulé</option></select>
       </div>
-      <label>Forme<input id="adminAnalysisFormText" placeholder="Forme récente"></label>
-      <label>Absences<input id="adminAnalysisAbsences" placeholder="Absents / incertains"></label>
-      <label>Risque<input id="adminAnalysisRisk" placeholder="Risque principal"></label>
-      <label>Analyse courte<textarea id="adminAnalysisText" placeholder="Pourquoi cette sélection ?"></textarea></label>
-      <button class="admin-btn" type="submit">Publier l’analyse</button>
-    </form>
+      <div id="adminTicketsList" class="admin-list" aria-live="polite"></div>
+    </section>
 
-    <form id="adminAlertForm" class="admin-form admin-pane" data-admin-pane="alert" hidden>
-      <div class="admin-grid">
+    <section class="admin-main-pane" data-admin-main-pane="content" hidden>
+      <div class="admin-tabs" role="tablist" aria-label="Contenu Premium">
+        <button class="admin-tab on" type="button" data-admin-publish-tab="analysis">🧠 Analyse</button>
+        <button class="admin-tab" type="button" data-admin-publish-tab="alert">🚨 Alerte</button>
+        <button class="admin-tab" type="button" data-admin-publish-tab="history">🧾 Historique</button>
+      </div>
+      <form id="adminAnalysisForm" class="admin-form admin-pane" data-admin-pane="analysis">
+        <label>Match<input id="adminAnalysisMatch" required placeholder="Équipe A – Équipe B"></label>
+        <label>Sélection<input id="adminAnalysisSelection" required placeholder="Ex. V1, X2, plus de 2,5 buts"></label>
+        <div class="admin-grid">
+          <label>Cote<input id="adminAnalysisOdds" type="number" min="1.01" step="0.01"></label>
+          <label>Confiance /5<input id="adminAnalysisConfidence" type="number" min="1" max="5" step="1"></label>
+        </div>
+        <label>Analyse courte<textarea id="adminAnalysisText" placeholder="Forme, absences, risque… en une fois"></textarea></label>
+        <button class="admin-btn" type="submit">Publier l’analyse</button>
+      </form>
+      <form id="adminAlertForm" class="admin-form admin-pane" data-admin-pane="alert" hidden>
         <label>Type<select id="adminAlertType"><option>Composition</option><option>Ticket modifié</option><option>Ticket annulé</option><option>Coup d’envoi</option><option>Résultat</option><option>Info Premium</option></select></label>
-        <label>Heure prévue<input id="adminAlertScheduled" type="datetime-local"></label>
-      </div>
-      <label>Match<input id="adminAlertMatch" placeholder="Optionnel"></label>
-      <label>Message<textarea id="adminAlertMessage" required placeholder="Message visible par les membres Premium"></textarea></label>
-      <button class="admin-btn" type="submit">Publier l’alerte</button>
-    </form>
+        <label>Message<textarea id="adminAlertMessage" required placeholder="Message visible par les membres Premium"></textarea></label>
+        <button class="admin-btn" type="submit">Publier l’alerte</button>
+      </form>
+      <form id="adminHistoryForm" class="admin-form admin-pane" data-admin-pane="history" hidden>
+        <label>Section<select id="adminHistorySection"><option value="Premium">👑 Premium</option><option value="Montante">🏆 Montante</option><option value="Funtikets">🔥 Funtikets</option><option value="Basket-ball">🏀 Basket-ball</option></select></label>
+        <div id="adminHistoryPreview" class="admin-ticket-summary">Calculé depuis les tickets publiés dans l’app.</div>
+        <button class="admin-btn" type="submit">Mettre à jour l’historique</button>
+      </form>
+      <div id="adminContentList" class="admin-list" aria-live="polite"></div>
+    </section>
 
-    <form id="adminHistoryForm" class="admin-form admin-pane" data-admin-pane="history" hidden>
-      <label>Section<input id="adminHistorySection" required placeholder="Ex. Premium, Funtikets, Basket-ball"></label>
-      <div class="admin-grid">
-        <label>Tickets<input id="adminHistoryTickets" type="number" min="0" step="1" value="0" required></label>
-        <label>Gagnés<input id="adminHistoryWon" type="number" min="0" step="1" value="0" required></label>
-        <label>Perdus<input id="adminHistoryLost" type="number" min="0" step="1" value="0" required></label>
-        <label>Série<input id="adminHistoryStreak" placeholder="Ex. W3 ou L1"></label>
-        <label>Mises totales (G)<input id="adminHistoryStakes" type="number" step="1" value="0" required></label>
-        <label>Retours totaux (G)<input id="adminHistoryReturns" type="number" step="1" value="0" required></label>
+    <section class="admin-main-pane" data-admin-main-pane="room" hidden>
+      <div class="admin-tools">
+        <input id="adminRoomSearch" type="search" placeholder="🔎 Rechercher dans le room…">
+        <button id="adminRefreshRoom" class="admin-btn secondary" type="button">↻ Actualiser</button>
       </div>
-      <p>Le profit est calculé automatiquement : retours − mises. Même section = mise à jour.</p>
-      <button class="admin-btn" type="submit">Publier / mettre à jour l’historique</button>
-    </form>
+      <div id="adminRoomList" class="admin-list" aria-live="polite"></div>
+    </section>
     <div id="adminPublishMsg" class="premium-msg" aria-live="polite"></div>
   </div>
   <div class="premium-grid" role="group" aria-label="Formules Premium">
@@ -1819,7 +1851,7 @@ async function ezwLoadAccount(){
   ezwRenderAccount();
   await ezwLoadRoom();
   await ezwLoadPremiumContent();
-  if(ezwIsAdmin){ await ezwAdminLoadCodes(); await ezwAdminLoadTickets(); }
+  if(ezwIsAdmin){ await ezwAdminRefreshAll(); }
 }
 document.querySelectorAll("[data-premium-plan]").forEach(btn=>{
   btn.onclick=()=>{
@@ -2143,8 +2175,8 @@ async function ezwAdminLoadCodes(){
   box.innerHTML=""; box.appendChild(el("div","msg","Chargement des codes…"));
   try{
     const rows=await ezwFetch("/rest/v1/rpc/admin_list_premium_codes",{
-      method:"POST",body:JSON.stringify({p_limit:30})
-    });
+      method:"POST",body:JSON.stringify({p_limit:100})
+    }); window.__ezwAdminCodes=rows||[];
     box.innerHTML="";
     if(!rows || !rows.length){ box.appendChild(el("div","msg","Aucun code généré pour le moment.")); return; }
     rows.forEach(row=>{
@@ -2218,9 +2250,9 @@ if(adminCopyCode) adminCopyCode.onclick=async()=>{
   setTimeout(()=>adminCopyCode.textContent="Copier le code",2200);
 };
 
-document.querySelectorAll("[data-admin-tab]").forEach(btn=>{
+document.querySelectorAll("[data-admin-publish-tab]").forEach(btn=>{
   btn.onclick=()=>{
-    document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("on",b===btn));
+    document.querySelectorAll("[data-admin-publish-tab]").forEach(b=>b.classList.toggle("on",b===btn));
     document.querySelectorAll("[data-admin-pane]").forEach(p=>p.hidden=p.dataset.adminPane!==btn.dataset.adminTab);
   };
 });
@@ -2366,8 +2398,6 @@ if(adminAddMatch) adminAddMatch.onclick=()=>{
 const adminTicketKickoffInput=$("adminTicketKickoff");
 if(adminTicketKickoffInput) adminTicketKickoffInput.addEventListener("input",()=>{ adminTicketKickoffInput.dataset.auto=""; });
 function ezwAdminSyncTicketVisibility(){
-  const sec=$("adminTicketSection"), vis=$("adminTicketVisibility");
-  if(sec&&vis) vis.value=sec.value==="premium"?"premium":"free";
   const d=$("adminTicketDate");
   if(d&&!d.value) d.value=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Port-au-Prince",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   if(typeof ezwAdminRefreshMatches==="function") ezwAdminRefreshMatches();
@@ -2389,22 +2419,29 @@ if(adminTicketForm) adminTicketForm.onsubmit=e=>{
     return;
   }
   const section=ezwAdminVal("adminTicketSection");
-  const id=section+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
-  ezwAdminPublish("/rest/v1/premium_tickets",{
-    id,section,title:ezwAdminVal("adminTicketTitle"),palier:ezwAdminVal("adminTicketTitle"),
-    ticket_date:ezwAdminVal("adminTicketDate")||null,legs:matches,
+  const date=ezwAdminVal("adminTicketDate"), firstTime=matches.map(m=>m.time).filter(Boolean).sort()[0];
+  const payload={
+    section,title:ezwAdminVal("adminTicketTitle"),palier:ezwAdminVal("adminTicketTitle"),
+    ticket_date:date||null,legs:matches,
     betcode:ezwAdminVal("adminTicketBetcode")||null,odds:totals.odds,
     suggested_stake_g:stake,stake_g:stake,return_g:totals.return,
-    kickoff_at:ezwAdminDate("adminTicketKickoff"),status:ezwAdminVal("adminTicketStatus"),
-    result:ezwAdminVal("adminTicketResult")||null,notes:ezwAdminVal("adminTicketNotes")||null,
-    visibility:ezwAdminVal("adminTicketVisibility"),published_at:new Date().toISOString()
-  },"Ticket",adminTicketForm).then(ok=>{ if(ok) ezwAdminResetMatches(); ezwAdminSyncTicketVisibility(); });
+    kickoff_at:date&&firstTime?new Date(date+"T"+firstTime+":00").toISOString():null,
+    notes:ezwAdminVal("adminTicketNotes")||null,
+    visibility:section==="premium"?"premium":"free"
+  };
+  if(window.__ezwAdminEditingTicket){
+    ezwAdminUpdateTicket(window.__ezwAdminEditingTicket,payload);
+  }else{
+    payload.id=section+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+    payload.status="en_cours"; payload.published_at=new Date().toISOString();
+    ezwAdminPublish("/rest/v1/premium_tickets",payload,"Ticket",adminTicketForm).then(ok=>{ if(ok) ezwAdminResetMatches(); ezwAdminSyncTicketVisibility(); });
+  }
 };
 async function ezwAdminLoadTickets(){
   const box=$("adminTicketsList"); if(!box||!ezwIsAdmin) return;
   box.innerHTML=""; box.appendChild(el("div","msg","Chargement des tickets…"));
   try{
-    const rows=await ezwFetch("/rest/v1/premium_tickets?select=*&order=ticket_date.desc,published_at.desc&limit=30");
+    const rows=await ezwFetch("/rest/v1/premium_tickets?select=*&order=ticket_date.desc,published_at.desc&limit=100"); window.__ezwAdminTickets=rows||[];
     box.innerHTML="";
     if(!rows||!rows.length){ box.appendChild(el("div","msg","Aucun ticket publié dans l’app pour le moment.")); return; }
     rows.forEach(row=>{
@@ -2439,8 +2476,7 @@ if(adminAnalysisForm) adminAnalysisForm.onsubmit=e=>{
   ezwAdminPublish("/rest/v1/premium_analyses",{
     match_label:ezwAdminVal("adminAnalysisMatch"),selection:ezwAdminVal("adminAnalysisSelection"),
     odds:ezwAdminNum("adminAnalysisOdds"),confidence:ezwAdminNum("adminAnalysisConfidence"),
-    form:ezwAdminVal("adminAnalysisFormText")||null,absences:ezwAdminVal("adminAnalysisAbsences")||null,
-    risk:ezwAdminVal("adminAnalysisRisk")||null,analysis:ezwAdminVal("adminAnalysisText")||null,
+    form:null,absences:null,risk:null,analysis:ezwAdminVal("adminAnalysisText")||null,
     status:"publie"
   },"Analyse Premium",adminAnalysisForm);
 };
@@ -2448,22 +2484,276 @@ const adminAlertForm=$("adminAlertForm");
 if(adminAlertForm) adminAlertForm.onsubmit=e=>{
   e.preventDefault();
   ezwAdminPublish("/rest/v1/premium_alerts",{
-    type:ezwAdminVal("adminAlertType"),match_label:ezwAdminVal("adminAlertMatch")||null,
-    message:ezwAdminVal("adminAlertMessage"),scheduled_at:ezwAdminDate("adminAlertScheduled"),
+    type:ezwAdminVal("adminAlertType"),match_label:null,
+    message:ezwAdminVal("adminAlertMessage"),scheduled_at:null,
     channel:"app",status:"publie"
   },"Alerte Premium",adminAlertForm);
 };
 const adminHistoryForm=$("adminHistoryForm");
+function ezwAdminHistoryStats(section){
+  const key=String(section||"").toLowerCase().replace("basket-ball","basketball");
+  const rows=(window.__ezwAdminTickets||[]).filter(t=>String(t.section||"").toLowerCase()===key);
+  const won=rows.filter(t=>t.status==="gagne"), lost=rows.filter(t=>t.status==="perdu");
+  const stakes=rows.reduce((a,t)=>a+(Number(t.stake_g)||0),0);
+  const returns=won.reduce((a,t)=>a+(Number(t.return_g)||0),0);
+  let streak="",last=null,count=0;
+  rows.filter(t=>["gagne","perdu"].includes(t.status)).forEach(t=>{ if(t.status===last)count++; else{last=t.status;count=1;} });
+  if(last) streak=(last==="gagne"?"W":"L")+count;
+  return {section,tickets:rows.length,won:won.length,lost:lost.length,streak:streak||null,stakes_g:stakes,returns_g:returns,profit_g:returns-stakes,updated_at:new Date().toISOString()};
+}
+function ezwAdminHistoryPreview(){
+  const box=$("adminHistoryPreview"); if(!box) return;
+  const h=ezwAdminHistoryStats(ezwAdminVal("adminHistorySection")||"Premium");
+  box.textContent=h.tickets+" ticket(s) · "+h.won+" gagné(s) · "+h.lost+" perdu(s) · profit "+h.profit_g+" G";
+}
+const adminHistorySection=$("adminHistorySection");
+if(adminHistorySection) adminHistorySection.addEventListener("change",ezwAdminHistoryPreview);
 if(adminHistoryForm) adminHistoryForm.onsubmit=e=>{
   e.preventDefault();
-  const stakes=Number(ezwAdminVal("adminHistoryStakes")||0), returns=Number(ezwAdminVal("adminHistoryReturns")||0);
-  ezwAdminPublish("/rest/v1/premium_history?on_conflict=section",{
-    section:ezwAdminVal("adminHistorySection"),tickets:Number(ezwAdminVal("adminHistoryTickets")||0),
-    won:Number(ezwAdminVal("adminHistoryWon")||0),lost:Number(ezwAdminVal("adminHistoryLost")||0),
-    streak:ezwAdminVal("adminHistoryStreak")||null,stakes_g:stakes,returns_g:returns,
-    profit_g:returns-stakes,updated_at:new Date().toISOString()
-  },"Historique Premium",adminHistoryForm);
+  ezwAdminPublish("/rest/v1/premium_history?on_conflict=section",ezwAdminHistoryStats(ezwAdminVal("adminHistorySection")),"Historique Premium",null);
 };
+
+
+// ===== Admin v23 : aperçu, membres, filtres, édition, contenu, room =====
+window.__ezwAdminCodes=window.__ezwAdminCodes||[];
+window.__ezwAdminTickets=window.__ezwAdminTickets||[];
+window.__ezwAdminMembers=[];
+window.__ezwAdminRoom=[];
+function ezwAdminNorm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function ezwAdminMatchesSearch(row,q){return !q||ezwAdminNorm(JSON.stringify(row)).includes(ezwAdminNorm(q));}
+document.querySelectorAll("[data-admin-main-tab]").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll("[data-admin-main-tab]").forEach(b=>b.classList.toggle("on",b===btn));
+    document.querySelectorAll("[data-admin-main-pane]").forEach(p=>p.hidden=p.dataset.adminMainPane!==btn.dataset.adminMainTab);
+    if(btn.dataset.adminMainTab==="dashboard") ezwAdminLoadDashboard();
+    if(btn.dataset.adminMainTab==="members") ezwAdminLoadMembers();
+    if(btn.dataset.adminMainTab==="content") ezwAdminLoadContent();
+    if(btn.dataset.adminMainTab==="room") ezwAdminLoadRoomAdmin();
+  };
+});
+async function ezwAdminLoadMembers(){
+  const box=$("adminMembersList"); if(!box||!ezwIsAdmin) return;
+  box.innerHTML=""; box.appendChild(el("div","msg","Chargement des membres…"));
+  try{
+    let rows;
+    try{
+      rows=await ezwFetch("/rest/v1/rpc/admin_list_members",{method:"POST",body:JSON.stringify({p_limit:200})});
+    }catch(rpcErr){
+      const [profiles,subs]=await Promise.all([
+        ezwFetch("/rest/v1/profiles?select=id,display_name,whatsapp,role,avatar_url,created_at&order=created_at.desc&limit=200"),
+        ezwFetch("/rest/v1/premium_subscriptions?select=user_id,plan_code,starts_at,ends_at,status,amount_g&order=ends_at.desc&limit=500")
+      ]);
+      rows=(profiles||[]).map(p=>{
+        const mine=(subs||[]).filter(x=>x.user_id===p.id);
+        const now=Date.now();
+        const active=mine.find(x=>x.status==="active"&&new Date(x.starts_at).getTime()<=now&&new Date(x.ends_at).getTime()>now);
+        const latest=active||mine[0]||null;
+        return {id:p.id,display_name:p.display_name,whatsapp:p.whatsapp,role:p.role,created_at:p.created_at,
+          plan_code:latest?latest.plan_code:null,ends_at:latest?latest.ends_at:null,
+          premium_active:!!active,amount_g:latest?latest.amount_g:null};
+      });
+    }
+    window.__ezwAdminMembers=rows||[];
+    ezwAdminRenderMembers();
+    ezwAdminUpdateStats();
+  }catch(err){ box.innerHTML=""; box.appendChild(el("div","msg","Membres indisponibles : applique le SQL admin v23.")); }
+}
+function ezwAdminRenderMembers(){
+  const box=$("adminMembersList"); if(!box) return;
+  const q=ezwAdminVal("adminMemberSearch"), f=ezwAdminVal("adminMemberFilter");
+  const rows=(window.__ezwAdminMembers||[]).filter(r=>{
+    if(f==="active"&&!r.premium_active) return false;
+    if(f==="expired"&&r.premium_active) return false;
+    if(f==="admin"&&r.role!=="admin") return false;
+    return ezwAdminMatchesSearch(r,q);
+  });
+  box.innerHTML="";
+  if(!rows.length){box.appendChild(el("div","msg","Aucun membre dans ce filtre."));return;}
+  rows.slice(0,100).forEach(r=>{
+    const card=el("article","admin-row");
+    const name=r.display_name||r.email||"Membre";
+    card.appendChild(el("b","",(r.role==="admin"?"🛠️ ":r.premium_active?"👑 ":"👤 ")+name));
+    let exp="Sans Premium actif";
+    if(r.ends_at){
+      const days=Math.ceil((new Date(r.ends_at).getTime()-Date.now())/86400000);
+      exp=(r.premium_active?"Premium jusqu’au ":"Expiré le ")+ezwFmtDate(r.ends_at)+(r.premium_active?" · "+days+" jour(s) restant(s)":"");
+    }
+    card.appendChild(el("small","",[r.email||"",r.whatsapp||"",r.plan_code||"",exp].filter(Boolean).join(" · ")));
+    if(r.whatsapp){
+      const a=el("a","admin-btn secondary","💬 WhatsApp"); a.href="https://wa.me/"+ezwAdminPhone(r.whatsapp);
+      a.target="_blank"; a.rel="noopener"; a.style.display="grid"; a.style.placeItems="center"; a.style.textDecoration="none";
+      card.appendChild(a);
+    }
+    box.appendChild(card);
+  });
+}
+["adminMemberSearch","adminMemberFilter"].forEach(id=>{const n=$(id);if(n)n.addEventListener("input",ezwAdminRenderMembers);});
+const adminRefreshMembers=$("adminRefreshMembers"); if(adminRefreshMembers) adminRefreshMembers.onclick=ezwAdminLoadMembers;
+
+function ezwAdminRenderCodesFiltered(){
+  // Le rendu principal reste ezwAdminLoadCodes; filtre appliqué en masquant les cartes.
+  const q=ezwAdminVal("adminCodeSearch"), f=ezwAdminVal("adminCodeFilter");
+  const labels={available:"Disponible",redeemed:"Utilisé",revoked:"Révoqué"};
+  document.querySelectorAll("#adminCodesList .admin-row").forEach((card,i)=>{
+    const row=(window.__ezwAdminCodes||[])[i]||{};
+    card.hidden=!((!f||row.status===f)&&ezwAdminMatchesSearch({...row,status_label:labels[row.status]||""},q));
+  });
+}
+["adminCodeSearch","adminCodeFilter"].forEach(id=>{const n=$(id);if(n)n.addEventListener("input",ezwAdminRenderCodesFiltered);});
+
+function ezwAdminRenderTicketsFiltered(){
+  const q=ezwAdminVal("adminTicketSearch"), sec=ezwAdminVal("adminTicketFilterSection"), st=ezwAdminVal("adminTicketFilterStatus");
+  document.querySelectorAll("#adminTicketsList .admin-row").forEach((card,i)=>{
+    const row=(window.__ezwAdminTickets||[])[i]||{};
+    card.hidden=!((!sec||row.section===sec)&&(!st||row.status===st)&&ezwAdminMatchesSearch(row,q));
+  });
+}
+["adminTicketSearch","adminTicketFilterSection","adminTicketFilterStatus"].forEach(id=>{const n=$(id);if(n)n.addEventListener("input",ezwAdminRenderTicketsFiltered);});
+
+async function ezwAdminUpdateTicket(id,payload){
+  try{
+    await ezwFetch("/rest/v1/premium_tickets?id=eq."+encodeURIComponent(id),{
+      method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(payload)});
+    window.__ezwAdminEditingTicket=null;
+    const form=$("adminTicketForm"); if(form) form.reset();
+    $("adminTicketSubmit").textContent="🚀 Publier le ticket";
+    $("adminTicketCancelEdit").hidden=true;
+    ezwAdminResetMatches(); ezwAdminSyncTicketVisibility();
+    ezwAdminPublishSay("Ticket modifié ✓");
+    await ezwAdminLoadTickets(); await ezwLoadPremiumContent(); if(typeof load==="function") await load();
+    Object.keys(SHEET_SECTIONS).forEach(k=>{sheetState[k].loaded=false;});
+  }catch(err){ ezwAdminPublishSay(err.message||"Modification impossible."); }
+}
+function ezwAdminEditTicket(row){
+  window.__ezwAdminEditingTicket=row.id;
+  $("adminTicketSection").value=row.section||"montante";
+  $("adminTicketDate").value=row.ticket_date||"";
+  $("adminTicketTitle").value=row.title||"";
+  $("adminTicketBetcode").value=row.betcode||"";
+  $("adminTicketStake").value=row.stake_g==null?"":row.stake_g;
+  $("adminTicketNotes").value=row.notes||"";
+  const box=$("adminTicketMatches"); box.innerHTML="";
+  (Array.isArray(row.legs)&&row.legs.length?row.legs:[{}]).forEach(m=>ezwAdminAddMatch(m));
+  $("adminTicketSubmit").textContent="💾 Enregistrer les modifications";
+  $("adminTicketCancelEdit").hidden=false;
+  document.querySelector('[data-admin-main-tab="tickets"]').click();
+  $("adminTicketForm").scrollIntoView({behavior:"smooth",block:"start"});
+  ezwAdminPublishSay("Modification : "+(row.title||"ticket"));
+}
+const adminTicketCancelEdit=$("adminTicketCancelEdit");
+if(adminTicketCancelEdit) adminTicketCancelEdit.onclick=()=>{
+  window.__ezwAdminEditingTicket=null;
+  $("adminTicketForm").reset(); ezwAdminResetMatches(); ezwAdminSyncTicketVisibility();
+  $("adminTicketSubmit").textContent="🚀 Publier le ticket"; adminTicketCancelEdit.hidden=true;
+};
+// Boutons Modifier + statut rapide injectés après chaque rendu de la liste tickets.
+const __ezwAdminLoadTicketsBase=ezwAdminLoadTickets;
+ezwAdminLoadTickets=async function(){
+  await __ezwAdminLoadTicketsBase();
+  document.querySelectorAll("#adminTicketsList .admin-row").forEach((card,i)=>{
+    const row=(window.__ezwAdminTickets||[])[i]; if(!row) return;
+    const actions=card.querySelector(".admin-actions");
+    if(actions&&!actions.querySelector("[data-admin-edit]")){
+      const edit=el("button","admin-btn secondary","✏️ Modifier"); edit.type="button"; edit.dataset.adminEdit="1";
+      edit.onclick=()=>ezwAdminEditTicket(row);
+      actions.prepend(edit);
+    }
+  });
+  ezwAdminRenderTicketsFiltered();
+  ezwAdminHistoryPreview();
+  ezwAdminUpdateStats();
+};
+const __ezwAdminLoadCodesBase=ezwAdminLoadCodes;
+ezwAdminLoadCodes=async function(){
+  await __ezwAdminLoadCodesBase();
+  ezwAdminRenderCodesFiltered();
+  ezwAdminUpdateStats();
+};
+
+async function ezwAdminLoadContent(){
+  const box=$("adminContentList"); if(!box||!ezwIsAdmin) return;
+  box.innerHTML=""; box.appendChild(el("div","msg","Chargement du contenu…"));
+  try{
+    const [analyses,alerts,history]=await Promise.all([
+      ezwFetch("/rest/v1/premium_analyses?select=*&order=created_at.desc&limit=20"),
+      ezwFetch("/rest/v1/premium_alerts?select=*&order=created_at.desc&limit=20"),
+      ezwFetch("/rest/v1/premium_history?select=*&order=section.asc")
+    ]);
+    box.innerHTML="";
+    const add=(title,sub,table,id)=>{
+      const card=el("article","admin-row");
+      card.appendChild(el("b","",title)); card.appendChild(el("small","",sub));
+      if(table&&id){
+        const del=el("button","admin-btn danger","Supprimer"); del.type="button";
+        del.onclick=async()=>{ if(!confirm("Supprimer ce contenu ?"))return; del.disabled=true;
+          try{ await ezwFetch("/rest/v1/"+table+"?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+            ezwAdminPublishSay("Contenu supprimé ✓"); await ezwAdminLoadContent(); await ezwLoadPremiumContent();
+          }catch(err){ ezwAdminPublishSay(err.message||"Suppression impossible."); del.disabled=false; } };
+        card.appendChild(del);
+      }
+      box.appendChild(card);
+    };
+    (analyses||[]).forEach(a=>add("🧠 "+a.match_label+" — "+a.selection,[a.odds?"Cote "+a.odds:"",a.confidence?"Confiance "+a.confidence+"/5":"",a.analysis||""].filter(Boolean).join(" · "),"premium_analyses",a.id));
+    (alerts||[]).forEach(a=>add("🚨 "+(a.type||"Alerte"),a.message||"","premium_alerts",a.id));
+    (history||[]).forEach(h=>add("🧾 Historique "+h.section,h.tickets+" ticket(s) · "+h.won+" gagné(s) · "+h.lost+" perdu(s) · profit "+h.profit_g+" G",null,null));
+    if(!box.children.length) box.appendChild(el("div","msg","Aucun contenu publié."));
+  }catch(err){ box.innerHTML=""; box.appendChild(el("div","msg",err.message||"Contenu indisponible.")); }
+}
+
+async function ezwAdminLoadRoomAdmin(){
+  const box=$("adminRoomList"); if(!box||!ezwIsAdmin) return;
+  box.innerHTML=""; box.appendChild(el("div","msg","Chargement du room…"));
+  try{
+    const rows=await ezwFetch("/rest/v1/premium_room_messages?select=id,author_name,author_badge,message,pinned,created_at&order=pinned.desc,created_at.desc&limit=100");
+    window.__ezwAdminRoom=rows||[];
+    ezwAdminRenderRoomAdmin();
+    ezwAdminUpdateStats();
+  }catch(err){ box.innerHTML=""; box.appendChild(el("div","msg",err.message||"Room indisponible.")); }
+}
+function ezwAdminRenderRoomAdmin(){
+  const box=$("adminRoomList"); if(!box) return;
+  const q=ezwAdminVal("adminRoomSearch");
+  const rows=(window.__ezwAdminRoom||[]).filter(r=>ezwAdminMatchesSearch(r,q));
+  box.innerHTML="";
+  if(!rows.length){box.appendChild(el("div","msg","Aucun message."));return;}
+  rows.slice(0,50).forEach(r=>{
+    const card=el("article","admin-row");
+    card.appendChild(el("b","",(r.pinned?"📌 ":"")+(r.author_name||"Membre")+(r.author_badge&&r.author_badge!=="guest"?" · "+r.author_badge:"")));
+    card.appendChild(el("small","",r.message||""));
+    card.appendChild(el("small","",new Date(r.created_at).toLocaleString("fr-FR",{timeZone:"America/Port-au-Prince"})+" (Haïti)"));
+    const actions=el("div","admin-row-actions");
+    const pin=el("button","admin-btn secondary",r.pinned?"Désépingler":"📌 Épingler"); pin.type="button";
+    pin.onclick=async()=>{pin.disabled=true;
+      try{ await ezwFetch("/rest/v1/premium_room_messages?id=eq."+encodeURIComponent(r.id),{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({pinned:!r.pinned})});
+        await ezwAdminLoadRoomAdmin(); await ezwLoadRoom();
+      }catch(err){ezwAdminPublishSay(err.message||"Épinglage impossible.");pin.disabled=false;} };
+    const del=el("button","admin-btn danger","Supprimer"); del.type="button";
+    del.onclick=async()=>{ if(!confirm("Supprimer ce message du room ?"))return; del.disabled=true;
+      try{ await ezwFetch("/rest/v1/premium_room_messages?id=eq."+encodeURIComponent(r.id),{method:"DELETE"});
+        await ezwAdminLoadRoomAdmin(); await ezwLoadRoom();
+      }catch(err){ezwAdminPublishSay(err.message||"Suppression impossible.");del.disabled=false;} };
+    actions.append(pin,del); card.appendChild(actions); box.appendChild(card);
+  });
+}
+const adminRoomSearch=$("adminRoomSearch"); if(adminRoomSearch) adminRoomSearch.addEventListener("input",ezwAdminRenderRoomAdmin);
+const adminRefreshRoom=$("adminRefreshRoom"); if(adminRefreshRoom) adminRefreshRoom.onclick=ezwAdminLoadRoomAdmin;
+
+function ezwAdminUpdateStats(){
+  const set=(id,v)=>{const n=$(id);if(n)n.textContent=v;};
+  set("adminStatMembers",(window.__ezwAdminMembers||[]).filter(m=>m.premium_active).length);
+  set("adminStatCodes",(window.__ezwAdminCodes||[]).filter(c=>c.status==="available").length);
+  set("adminStatTickets",(window.__ezwAdminTickets||[]).filter(t=>t.status==="en_cours").length);
+  set("adminStatRoom",(window.__ezwAdminRoom||[]).length);
+}
+async function ezwAdminLoadDashboard(){
+  if(!ezwIsAdmin) return;
+  const msg=$("adminDashboardMsg"); if(msg) msg.textContent="Actualisation…";
+  await Promise.allSettled([ezwAdminLoadMembers(),ezwAdminLoadCodes(),ezwAdminLoadTickets(),ezwAdminLoadRoomAdmin()]);
+  ezwAdminUpdateStats();
+  if(msg) msg.textContent="À jour ✓";
+}
+const adminRefreshDashboard=$("adminRefreshDashboard"); if(adminRefreshDashboard) adminRefreshDashboard.onclick=ezwAdminLoadDashboard;
+async function ezwAdminRefreshAll(){ await ezwAdminLoadDashboard(); }
 
 ezwRenderAccount();
 ezwLoadAccount();
