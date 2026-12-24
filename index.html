@@ -452,6 +452,32 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(max-width:430px){html.ezwinner-exact body{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}html.ezwinner-exact .appbar{margin-left:calc(-1 * max(12px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(12px,env(safe-area-inset-right,0px)));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
 @media(orientation:landscape) and (max-height:500px){html.ezwinner-exact .mainmenu{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 76px)}html.ezwinner-exact .menu-item{min-height:82px}}
 
+
+/* ===== ezWinner Premium (préparation, aucun paiement intégré) ===== */
+.premium-hero{position:relative;overflow:hidden;border:1px solid rgba(248,220,134,.55);border-radius:22px;padding:20px;margin-bottom:14px;background:radial-gradient(circle at 88% 0,rgba(248,220,134,.30),transparent 42%),linear-gradient(145deg,rgba(227,184,79,.20),rgba(23,23,29,.96) 58%,rgba(12,12,16,.98));box-shadow:0 18px 42px rgba(0,0,0,.48);animation:premiumIn .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes premiumIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.premium-hero h3{margin:0 0 7px;color:#fff;font-size:23px}.premium-hero p{margin:0;color:#ddd5bd;font-size:14.5px;line-height:1.55}
+.premium-status{display:inline-flex;margin-top:13px;padding:7px 11px;border-radius:999px;background:rgba(227,184,79,.16);border:1px solid rgba(248,220,134,.42);color:var(--gold-hi);font-size:12.5px;font-weight:900}
+.premium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.premium-plan{position:relative;border:1px solid rgba(227,184,79,.24);border-radius:18px;padding:15px 10px;text-align:center;background:linear-gradient(165deg,rgba(227,184,79,.10),rgba(255,255,255,.018));color:var(--ink);font:inherit;cursor:pointer;animation:menuCard .42s cubic-bezier(.2,.9,.3,1) both;transition:transform .16s,border-color .16s,background .16s}
+.premium-plan:nth-child(2){animation-delay:.06s}.premium-plan:nth-child(3){animation-delay:.12s}
+.premium-plan:active{transform:scale(.965)}
+.premium-plan.on{border-color:rgba(248,220,134,.85);background:linear-gradient(160deg,rgba(227,184,79,.30),rgba(227,184,79,.06));box-shadow:0 12px 28px rgba(0,0,0,.38),inset 0 0 0 1px rgba(248,220,134,.18)}
+.premium-plan small{display:block;color:var(--mute);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.premium-plan b{display:block;color:#fff;font-size:23px;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.premium-plan span{color:var(--gold-hi);font-size:12.5px;font-weight:800}
+.premium-card{border:1px solid rgba(227,184,79,.24);border-radius:20px;padding:17px;margin-bottom:14px;background:linear-gradient(180deg,rgba(23,23,29,.96),rgba(12,12,16,.96));box-shadow:0 16px 36px rgba(0,0,0,.42);animation:premiumIn .45s cubic-bezier(.2,.9,.3,1) both}
+.premium-card h3{color:#fff;font-size:18px;margin:0 0 10px}.premium-card p{color:var(--mute);font-size:14px;line-height:1.55;margin:0 0 10px}
+.premium-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}.premium-list li{display:flex;gap:9px;color:#e9e1ca;font-size:14.5px;line-height:1.4}.premium-list li::before{content:"✓";flex:none;color:var(--gold-hi);font-weight:900}
+.premium-free li::before{content:"•"}
+.premium-steps{counter-reset:premium-step;list-style:none;padding:0;margin:0;display:grid;gap:11px}.premium-steps li{counter-increment:premium-step;display:flex;gap:11px;color:#e9e1ca;font-size:14.5px;line-height:1.45}.premium-steps li::before{content:counter(premium-step);flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font-weight:900}
+.premium-code{display:flex;gap:9px;margin-top:12px}.premium-code input{flex:1;min-width:0;min-height:52px;border:1px solid #403821;border-radius:14px;background:#0d0d11;color:#fff;padding:0 13px;font:inherit;font-weight:800;text-transform:uppercase}
+.premium-code button{flex:none;border:0;border-radius:14px;padding:0 16px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font:inherit;font-weight:900;cursor:pointer}.premium-code button:active{transform:scale(.97)}
+.premium-msg{min-height:21px;margin-top:9px;color:var(--gold-hi);font-size:13.5px;line-height:1.45}
+.premium-terms{color:var(--mute);font-size:13px;line-height:1.6;margin:2px 2px 0}
+@media(max-width:430px){.premium-grid{grid-template-columns:1fr}.premium-plan{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:14px 15px}.premium-plan b{margin:0}.premium-plan span{grid-column:2}.premium-code{flex-direction:column}.premium-code button{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.premium-hero,.premium-plan,.premium-card{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -474,6 +500,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique du modèle</b><small>Résultats mesurés, réussites et ratés</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium</b><small>Funtikets en avance, analyses et alertes</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir ezWinner</b><small>Garder l’application gratuite et la faire grandir</small></span><span class="chev">›</span></button>
     <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>Verrouille l’agrandissement, l’app épouse ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
@@ -573,6 +600,60 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   </details>
 </section>
 
+<section id="screen-premium" class="screen" data-screen="premium" hidden>
+  <div class="screen-head">
+    <div class="eyebrow">Aller plus loin</div>
+    <h2>ezWinner Premium</h2>
+    <p>Les tickets et analyses prioritaires, sans promesse de gain.</p>
+  </div>
+  <div class="premium-hero">
+    <h3>👑 Premium arrive bientôt</h3>
+    <p>La section est préparée. Aucun paiement n’est encore intégré dans l’application et aucun accès Premium n’est actif pour le moment.</p>
+    <span class="premium-status">Préparation · activation manuelle à venir</span>
+  </div>
+  <div class="premium-grid" role="group" aria-label="Formules Premium">
+    <button class="premium-plan on" type="button" data-premium-plan="1 semaine — 250 G" aria-pressed="true"><small>Semaine</small><b>250 G</b><span>7 jours</span></button>
+    <button class="premium-plan" type="button" data-premium-plan="1 mois — 750 G" aria-pressed="false"><small>Mois</small><b>750 G</b><span>30 jours</span></button>
+    <button class="premium-plan" type="button" data-premium-plan="3 mois — 1 800 G" aria-pressed="false"><small>3 mois</small><b>1 800 G</b><span>90 jours</span></button>
+  </div>
+  <div class="premium-card">
+    <h3>⭐ Inclus dans Premium</h3>
+    <ul class="premium-list">
+      <li>Funtikets publiés en avance</li>
+      <li>Analyses avancées : forme, absences, xG et risques du ticket</li>
+      <li>Alertes avant les coups d’envoi</li>
+      <li>Historique détaillé : réussite, gains/pertes et performance par section</li>
+      <li>Montante et Basket-ball prioritaires</li>
+    </ul>
+  </div>
+  <div class="premium-card">
+    <h3>🆓 Toujours gratuit</h3>
+    <ul class="premium-list premium-free">
+      <li>Montante du jour</li>
+      <li>Résultats et scores</li>
+      <li>Historique général</li>
+      <li>Soutenir ezWinner</li>
+    </ul>
+  </div>
+  <div class="premium-card">
+    <h3>📱 Comment l’activation fonctionnera</h3>
+    <ol class="premium-steps">
+      <li>Choisis ta formule ci-dessus.</li>
+      <li>Paie par Natcash ou Moncash selon les instructions reçues sur WhatsApp.</li>
+      <li>Envoie la preuve de paiement sur WhatsApp.</li>
+      <li>Tu recevras un code personnel à durée limitée, valable sur un seul appareil.</li>
+    </ol>
+    <a id="premiumWhatsapp" class="support-btn wa-btn" href="https://wa.me/50937908878?text=Bonjour%2C%20je%20veux%20ezWinner%20Premium%20%3A%201%20semaine%20%E2%80%94%20250%20G" target="_blank" rel="noopener" style="margin-top:15px">Demander Premium sur WhatsApp</a>
+    <p style="margin-top:12px">L’activation par code sera vérifiée côté serveur avant l’ouverture officielle. Aucun code secret n’est stocké dans l’application publique.</p>
+    <form id="premiumCodeForm" class="premium-code">
+      <input id="premiumCode" type="text" inputmode="text" autocomplete="off" placeholder="Code Premium" aria-label="Code Premium">
+      <button type="submit">Vérifier</button>
+    </form>
+    <div id="premiumMsg" class="premium-msg" aria-live="polite"></div>
+  </div>
+  <p class="premium-terms"><b>Conditions :</b> un code personnel par appareil, non partageable, durée limitée à la formule choisie. Premium donne accès à des informations et alertes, jamais à un gain garanti. Aucun remboursement après activation, sauf erreur de notre part. Paris réservés aux 18 ans et plus, avec modération.</p>
+</section>
+
 <section id="screen-soutenir" class="screen" data-screen="soutenir" hidden>
   <div class="screen-head">
     <div class="eyebrow">ezWinner reste gratuit</div>
@@ -592,7 +673,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <span class="support-num">+509 41 58 33 97</span>
     <button id="natcashCopy" class="support-btn copy-btn" type="button">Copier le numéro</button>
   </div>
-  <p class="support-note">Le soutien est entièrement volontaire et ne change rien à l’accès : toutes les fonctionnalités restent gratuites pour tout le monde, sans accès premium. Il ne garantit aucun gain et n’influence pas les tickets.</p>
+  <p class="support-note">Le soutien est entièrement volontaire et ne change rien à l’accès : les fonctionnalités gratuites restent accessibles à tout le monde. Il ne garantit aucun gain et n’influence pas les tickets.</p>
 </section>
 
 <p class="warn">Les tickets ne garantissent aucun gain. Les paris comportent des risques : joue avec modération, 18 ans et plus.</p>
@@ -985,7 +1066,7 @@ async function load(){
 
 // ===== Analyser xG (données via Apps Script, clé PitchAPI côté serveur) =====
 let xgLoaded = false, xgHistoryLoaded = false, currentView = "montante";
-const VIEWS = ["montante", "funtikets", "basketball", "analyser", "ticket", "bankroll", "historique", "soutenir"];
+const VIEWS = ["montante", "funtikets", "basketball", "analyser", "ticket", "bankroll", "historique", "premium", "soutenir"];
 const VIEW_ALIASES = {pronostics:"montante", bigtikets:"funtikets", nba:"basketball", "correct-score":"montante"};
 function setMenu(open){
   $("mainMenu").hidden = !open;
@@ -1018,6 +1099,25 @@ $("natcashCopy").onclick = async () => {
   try { await navigator.clipboard.writeText("41583397"); b.textContent = "Copié ✓"; }
   catch(e){ b.textContent = "41583397"; }
   setTimeout(() => b.textContent = "Copier le numéro", 2000);
+};
+
+// ===== Premium : choix de formule + activation future honnête =====
+document.querySelectorAll("[data-premium-plan]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-premium-plan]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    const wa = $("premiumWhatsapp");
+    if(wa) wa.href = "https://wa.me/50937908878?text=" + encodeURIComponent("Bonjour, je veux ezWinner Premium : " + btn.dataset.premiumPlan);
+  };
+});
+const premiumCodeForm = $("premiumCodeForm");
+if(premiumCodeForm) premiumCodeForm.onsubmit = e => {
+  e.preventDefault();
+  const msg = $("premiumMsg");
+  if(msg) msg.textContent = "L’activation Premium n’est pas encore ouverte. Aucun code n’a été vérifié et aucun accès n’a été activé.";
 };
 window.addEventListener("popstate", () => showView(location.hash.slice(1), false));
 const xgFmt = n => n == null ? "–" : Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
