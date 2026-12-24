@@ -681,6 +681,28 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
  #tkbar,.menu-btn{padding:6px 7px;font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){.appbar{animation:none!important}.header-profile-btn{transition:none!important}}
+
+.notif-btn{position:relative;border:1px solid rgba(227,184,79,.55);border-radius:999px;min-height:38px;padding:7px 11px;background:#17171d;color:#fff;font:inherit;font-size:15px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.notif-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#d64545;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.notif-panel{position:fixed;inset:auto 10px 10px 10px;max-height:82svh;overflow:auto;z-index:80;background:#14141b;border:1px solid rgba(227,184,79,.5);border-radius:18px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notif-head h3{margin:0;font-size:18px}
+.notif-close{border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;padding:6px}
+.notif-actions{display:flex;gap:8px;margin:10px 0}
+.notif-actions button{flex:1;border:1px solid rgba(227,184,79,.45);border-radius:12px;padding:9px;background:#1d1d26;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.notif-item{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:11px 12px;margin:8px 0;background:#1b1b24;color:#fff;font:inherit;cursor:pointer}
+.notif-item.unread{border-color:rgba(227,184,79,.75);background:#22202a}
+.notif-item b{display:block;font-size:15px}
+.notif-item span{display:block;opacity:.88;margin-top:2px}
+.notif-item small{display:block;opacity:.6;margin-top:4px}
+.notif-empty{opacity:.75;padding:12px 2px}
+.notif-settings{border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:12px}
+.notif-settings label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-weight:600}
+.notif-settings input{width:22px;height:22px;accent-color:#e3b84f}
+.notif-enable{width:100%;border:0;border-radius:14px;padding:13px;background:linear-gradient(180deg,#f3d27a,#d9a93f);color:#171205;font:inherit;font-weight:900;cursor:pointer}
+.notif-enable:disabled{opacity:.65;cursor:default}
+.notif-note{opacity:.7;font-size:13px;line-height:1.45}
+@media(max-width:380px){.notif-btn{padding:7px 9px}}
 </style>
 </head>
 <body>
@@ -692,6 +714,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     </a>
     <div class="app-actions">
       <button id="headerProfileBtn" class="header-profile-btn" type="button" hidden aria-label="Mon profil Premium"><span id="headerProfileAvatar" class="header-avatar" hidden aria-hidden="true">EZ</span></button>
+      <button id="notifBtn" class="notif-btn" type="button" aria-label="Notifications">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
       <button id="tkbar" type="button" aria-label="Ouvrir mon ticket">🎟️ 0</button>
       <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mainMenu">☰ Menu</button>
     </div>
@@ -709,6 +732,26 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>Verrouille l’agrandissement, l’app épouse ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
 </header>
+<div id="notifPanel" class="notif-panel" hidden role="dialog" aria-label="Centre de notifications">
+  <div class="notif-head"><h3>🔔 Notifications</h3><button id="notifClose" class="notif-close" type="button" aria-label="Fermer">✕</button></div>
+  <div class="notif-actions">
+    <button id="notifReadAll" type="button">Tout marquer lu</button>
+    <button id="notifClear" type="button">Effacer</button>
+  </div>
+  <div id="notifList"></div>
+  <div class="notif-settings">
+    <button id="notifEnableBtn" class="notif-enable" type="button">🔔 Activer les notifications du navigateur</button>
+    <label><b>Toutes les notifications</b> <input type="checkbox" data-notif-pref="enabled" checked></label>
+    <label>Nouveau ticket gratuit <input type="checkbox" data-notif-pref="newTicket" checked></label>
+    <label>Nouveau ticket Premium 👑 <input type="checkbox" data-notif-pref="premiumTicket" checked></label>
+    <label>Match bientôt / coup d’envoi <input type="checkbox" data-notif-pref="kickoff" checked></label>
+    <label>Ticket gagné / perdu <input type="checkbox" data-notif-pref="result" checked></label>
+    <label>Premium bientôt expiré <input type="checkbox" data-notif-pref="expiry" checked></label>
+    <label>Notifications du navigateur <input type="checkbox" data-notif-pref="browser" checked></label>
+    <p id="notifPushNote" class="notif-note"></p>
+  </div>
+</div>
+
 
 <section id="screen-montante" class="screen" data-screen="montante">
   <div class="screen-head">
@@ -3292,6 +3335,292 @@ document.addEventListener("click", e => {
     document.body.appendChild(c); setTimeout(() => c.remove(), 1200);
   }
 });
+
+// ===== Notifications tickets v24 =====
+// Cloche + centre, polling Supabase, déduplication locale, heure d’Haïti.
+// Notifications navigateur quand l’app est ouverte/installée. Web Push
+// app fermée : prêt côté client, actif seulement quand la clé publique
+// VAPID ci-dessous est remplie et l’Edge Function déployée (guide fourni).
+const EZW_VAPID_PUBLIC_KEY = ""; // clé publique VAPID à coller après génération
+const EZW_NOTIF_KEY = "ezwinner-notifications-v1";
+const EZW_NOTIF_SECTIONS = {montante:"montante", funtikets:"funtikets", basketball:"basketball", premium:"premium"};
+const EZW_NOTIF_SECTION_LABELS = {montante:"Montante", funtikets:"Funtikets", basketball:"Basket-ball", premium:"Premium"};
+
+/*__NOTIF_PURE_START__*/
+function ezwNotifHaitiParts(now){
+  const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Port-au-Prince",
+    year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})
+    .formatToParts(now || new Date());
+  const get = t => (parts.find(p=>p.type===t)||{}).value || "00";
+  let hour = Number(get("hour")); if(hour === 24) hour = 0;
+  return {date:get("year")+"-"+get("month")+"-"+get("day"),
+          minutes:hour*60 + Number(get("minute"))};
+}
+function ezwNotifTimeToMinutes(t){
+  const m = String(t||"").match(/(\d{1,2})[:h](\d{2})/);
+  if(!m) return null;
+  const h = Number(m[1]), min = Number(m[2]);
+  if(h>23 || min>59) return null;
+  return h*60+min;
+}
+function ezwNotifStatusLabel(status){
+  return status==="gagne" ? "Gagné" : status==="perdu" ? "Perdu" : "En cours";
+}
+// Événements à notifier pour une liste de tickets, sans effet de bord.
+// seen: {ticketId: status}, fired: {clé:true}, prefs, haiti:{date,minutes}
+function ezwNotifEvents(rows, seen, fired, prefs, haiti, baseline){
+  const events = [];
+  if(prefs.enabled===false) return events;
+  (rows||[]).forEach(row=>{
+    if(!row || !row.id) return;
+    const section = EZW_NOTIF_SECTIONS[row.section] || "montante";
+    const label = EZW_NOTIF_SECTION_LABELS[row.section] || "Ticket";
+    const title = row.title || label;
+    const isNew = !(row.id in seen);
+    if(isNew && !baseline && (row.visibility==="premium" ? prefs.premiumTicket!==false : prefs.newTicket)){
+      events.push({key:"new:"+row.id, type:"new", section,
+        title:(row.visibility==="premium" ? "👑 Ticket Premium disponible" : "🎟️ Nouveau ticket "+label),
+        body:title + (row.odds ? " · cote "+String(row.odds).replace(".",",") : "")});
+    }
+    if(!isNew && seen[row.id] !== row.status && prefs.result){
+      const won = row.status==="gagne", lost = row.status==="perdu";
+      events.push({key:"status:"+row.id+":"+row.status, type:"result", section,
+        title: won ? "✅ Ticket gagné !" : lost ? "❌ Ticket perdu" : "🔄 Ticket "+label+" : "+ezwNotifStatusLabel(row.status),
+        body:title});
+    }
+    if(prefs.kickoff && row.status!=="gagne" && row.status!=="perdu" &&
+       String(row.ticket_date||"").slice(0,10) === haiti.date){
+      (Array.isArray(row.legs)?row.legs:[]).slice(0,20).forEach((leg,i)=>{
+        const mins = ezwNotifTimeToMinutes(leg && leg.time);
+        if(mins===null) return;
+        const diff = mins - haiti.minutes;
+        const match = (leg && leg.match) || title;
+        const soonKey = "kick30:"+row.id+":"+i, nowKey = "kick0:"+row.id+":"+i;
+        if(diff>0 && diff<=30 && !fired[soonKey]){
+          events.push({key:soonKey, type:"kickoff", section,
+            title:"⏰ Match bientôt · "+leg.time+" (Haïti)", body:match+" · "+label});
+        }
+        if(diff<=0 && diff>=-10 && !fired[nowKey]){
+          events.push({key:nowKey, type:"kickoff", section,
+            title:"⚽ Coup d’envoi · "+leg.time+" (Haïti)", body:match+" · "+label});
+        }
+      });
+    }
+  });
+  return events;
+}
+function ezwNotifExpiryEvent(endsAt, active, haitiDate, fired){
+  if(!endsAt || !active) return null;
+  const days = Math.ceil((new Date(endsAt).getTime() - Date.now())/86400000);
+  if(!(days>=0 && days<=3)) return null;
+  const key = "expiry:"+String(endsAt).slice(0,10)+":"+haitiDate;
+  if(fired[key]) return null;
+  return {key, type:"expiry", section:"premium",
+    title:"👑 Premium bientôt expiré",
+    body: days<=0 ? "Ton Premium expire aujourd’hui." :
+      "Plus que "+days+" jour"+(days>1?"s":"")+" de Premium."};
+}
+/*__NOTIF_PURE_END__*/
+
+let ezwNotifState = null;
+function ezwNotifLoad(){
+  if(ezwNotifState) return ezwNotifState;
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(EZW_NOTIF_KEY)||"{}") || {}; }catch(e){}
+  ezwNotifState = {
+    items: Array.isArray(saved.items) ? saved.items.slice(0,60) : [],
+    seen: saved.seen && typeof saved.seen==="object" ? saved.seen : {},
+    fired: saved.fired && typeof saved.fired==="object" ? saved.fired : {},
+    baselineDone: !!saved.baselineDone,
+    prefs: Object.assign({enabled:true,browser:true,newTicket:true,premiumTicket:true,kickoff:true,result:true,expiry:true}, saved.prefs||{})
+  };
+  return ezwNotifState;
+}
+function ezwNotifSave(){
+  const st = ezwNotifLoad();
+  // Bornes anti-gonflement du stockage local.
+  st.items = st.items.slice(0,60);
+  const seenKeys = Object.keys(st.seen); if(seenKeys.length>300) seenKeys.slice(0,seenKeys.length-300).forEach(k=>delete st.seen[k]);
+  const firedKeys = Object.keys(st.fired); if(firedKeys.length>400) firedKeys.slice(0,firedKeys.length-400).forEach(k=>delete st.fired[k]);
+  try{ localStorage.setItem(EZW_NOTIF_KEY, JSON.stringify(st)); }catch(e){}
+}
+function ezwNotifUnread(){ return ezwNotifLoad().items.filter(i=>!i.read).length; }
+function ezwNotifRenderBadge(){
+  const badge = document.getElementById("notifBadge");
+  if(!badge) return;
+  const n = ezwNotifUnread();
+  badge.hidden = n===0;
+  badge.textContent = n>9 ? "9+" : String(n);
+}
+function ezwNotifTimeLabel(ts){
+  try{
+    return new Date(ts).toLocaleString("fr-FR",{timeZone:"America/Port-au-Prince",
+      day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  }catch(e){ return ""; }
+}
+function ezwNotifRender(){
+  const st = ezwNotifLoad(), box = document.getElementById("notifList");
+  if(!box) return;
+  box.innerHTML = "";
+  if(!st.items.length){
+    const d = document.createElement("div"); d.className="notif-empty";
+    d.textContent = "Aucune notification pour l’instant. Nouveaux tickets, coups d’envoi et résultats arriveront ici.";
+    box.appendChild(d);
+  }
+  st.items.forEach(item=>{
+    const b = document.createElement("button");
+    b.type="button"; b.className="notif-item"+(item.read?"":" unread");
+    const t=document.createElement("b"); t.textContent=item.title;
+    const body=document.createElement("span"); body.textContent=item.body||"";
+    const when=document.createElement("small"); when.textContent=ezwNotifTimeLabel(item.at)+" · Haïti";
+    b.append(t,body,when);
+    b.onclick=()=>{
+      item.read=true; ezwNotifSave(); ezwNotifRenderBadge(); ezwNotifRender();
+      ezwNotifToggle(false);
+      if(typeof showView==="function") showView(item.section||"montante");
+    };
+    box.appendChild(b);
+  });
+  ezwNotifRenderBadge();
+  ezwNotifRenderSettings();
+}
+function ezwNotifSystem(title, body, section){
+  const st = ezwNotifLoad();
+  if(!st.prefs.browser || !("Notification" in window) || Notification.permission!=="granted") return;
+  if(!document.hidden && document.hasFocus()) return; // app au premier plan : la cloche suffit
+  const opts = {body, icon:"icon-192.png", badge:"icon-192.png",
+    tag:"ezwinner-"+section, data:{section}};
+  if(navigator.serviceWorker && navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,opts)).catch(()=>{});
+  }else{
+    try{ new Notification(title,opts); }catch(e){}
+  }
+}
+function ezwNotifPush(events){
+  const st = ezwNotifLoad();
+  let added = 0;
+  events.forEach(ev=>{
+    if(st.fired[ev.key]) return;
+    st.fired[ev.key] = true;
+    st.items.unshift({id:ev.key, type:ev.type, section:ev.section,
+      title:ev.title, body:ev.body, at:Date.now(), read:false});
+    ezwNotifSystem(ev.title, ev.body, ev.section);
+    added++;
+  });
+  if(added){ ezwNotifSave(); ezwNotifRender(); }
+  return added;
+}
+let ezwNotifPolling = false;
+async function ezwNotifPoll(){
+  if(ezwNotifPolling) return;
+  ezwNotifPolling = true;
+  try{
+    const st = ezwNotifLoad();
+    const rows = await ezwFetch("/rest/v1/premium_tickets?select=id,section,visibility,title,status,ticket_date,kickoff_at,published_at,legs,odds,betcode&order=published_at.desc&limit=50");
+    const haiti = ezwNotifHaitiParts();
+    const events = ezwNotifEvents(rows, st.seen, st.fired, st.prefs, haiti, !st.baselineDone);
+    (rows||[]).forEach(r=>{ if(r && r.id) st.seen[r.id]=r.status; });
+    st.baselineDone = true;
+    ezwNotifPush(events);
+    if(st.prefs.enabled!==false && st.prefs.expiry && typeof ezwSubscription!=="undefined" && ezwSubscription){
+      const ev = ezwNotifExpiryEvent(ezwSubscription.ends_at,
+        typeof ezwPremiumActive!=="undefined" && ezwPremiumActive, haiti.date, st.fired);
+      if(ev) ezwNotifPush([ev]);
+    }
+    ezwNotifSave();
+  }catch(e){ /* hors ligne ou serveur pas prêt : on réessaiera au prochain poll */ }
+  ezwNotifPolling = false;
+}
+function ezwNotifToggle(open){
+  const panel = document.getElementById("notifPanel");
+  if(!panel) return;
+  panel.hidden = open===undefined ? !panel.hidden : !open;
+  if(!panel.hidden){ ezwNotifRender(); ezwNotifPoll(); }
+}
+function ezwNotifRenderSettings(){
+  const st = ezwNotifLoad();
+  const btn = document.getElementById("notifEnableBtn");
+  const note = document.getElementById("notifPushNote");
+  if(btn){
+    if(!("Notification" in window)){ btn.textContent="Notifications non supportées sur ce navigateur"; btn.disabled=true; }
+    else if(Notification.permission==="granted"){ btn.textContent="✅ Notifications du navigateur activées"; btn.disabled=true; }
+    else if(Notification.permission==="denied"){ btn.textContent="Notifications bloquées dans le navigateur"; btn.disabled=true; }
+    else { btn.textContent="🔔 Activer les notifications du navigateur"; btn.disabled=false; }
+  }
+  if(note){
+    note.textContent = EZW_VAPID_PUBLIC_KEY
+      ? "Alertes quand l’app est ouverte ou installée. Push app fermée : activation serveur en cours."
+      : "Alertes quand l’app est ouverte ou installée. Le push app fermée arrive après l’activation serveur (clé VAPID + fonction d’envoi).";
+  }
+  document.querySelectorAll("[data-notif-pref]").forEach(input=>{
+    input.checked = !!st.prefs[input.dataset.notifPref];
+  });
+}
+function ezwNotifUrlBase64ToUint8(base64){
+  const padding = "=".repeat((4 - base64.length % 4) % 4);
+  const raw = atob((base64 + padding).replace(/-/g,"+").replace(/_/g,"/"));
+  return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+async function ezwNotifSubscribePush(){
+  // Actif seulement quand EZW_VAPID_PUBLIC_KEY est remplie (voir guide).
+  if(!EZW_VAPID_PUBLIC_KEY || !navigator.serviceWorker) return false;
+  try{
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub){
+      sub = await reg.pushManager.subscribe({userVisibleOnly:true,
+        applicationServerKey:ezwNotifUrlBase64ToUint8(EZW_VAPID_PUBLIC_KEY)});
+    }
+    const json = sub.toJSON();
+    await ezwFetch("/rest/v1/push_subscriptions?on_conflict=endpoint",{method:"POST",
+      headers:{Prefer:"resolution=merge-duplicates"},
+      body:JSON.stringify({endpoint:json.endpoint,
+        p256dh:json.keys && json.keys.p256dh, auth:json.keys && json.keys.auth,
+        device_id:typeof ezwDeviceId==="function" ? ezwDeviceId() : null})});
+    return true;
+  }catch(e){ return false; }
+}
+function ezwNotifInit(){
+  const bell = document.getElementById("notifBtn");
+  if(!bell || bell.dataset.ready) return;
+  bell.dataset.ready = "1";
+  bell.onclick = ()=>ezwNotifToggle();
+  const close = document.getElementById("notifClose");
+  if(close) close.onclick = ()=>ezwNotifToggle(false);
+  const readAll = document.getElementById("notifReadAll");
+  if(readAll) readAll.onclick = ()=>{
+    ezwNotifLoad().items.forEach(i=>i.read=true);
+    ezwNotifSave(); ezwNotifRender();
+  };
+  const clear = document.getElementById("notifClear");
+  if(clear) clear.onclick = ()=>{
+    ezwNotifLoad().items = []; ezwNotifSave(); ezwNotifRender();
+  };
+  const enable = document.getElementById("notifEnableBtn");
+  if(enable) enable.onclick = async ()=>{
+    if(!("Notification" in window)) return;
+    try{
+      const perm = await Notification.requestPermission();
+      if(perm==="granted"){
+        ezwNotifLoad().prefs.browser = true; ezwNotifSave();
+        ezwNotifSubscribePush();
+      }
+    }catch(e){}
+    ezwNotifRenderSettings();
+  };
+  document.querySelectorAll("[data-notif-pref]").forEach(input=>{
+    input.onchange = ()=>{
+      ezwNotifLoad().prefs[input.dataset.notifPref] = input.checked;
+      ezwNotifSave();
+    };
+  });
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) ezwNotifPoll(); });
+  ezwNotifRender();
+  ezwNotifPoll();
+  setInterval(ezwNotifPoll, 60000);
+}
+ezwNotifInit();
+
 </script>
 </body>
 </html>

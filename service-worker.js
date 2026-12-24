@@ -16,7 +16,7 @@
  * - index.html en network-first (repli cache hors ligne) ; images
  *   statiques en cache-first.
  */
-const CACHE_VERSION = "ezwinner-v23";
+const CACHE_VERSION = "ezwinner-v24";
 const APP_SHELL_CRITICAL = [
   "./",
   "index.html",
@@ -110,5 +110,37 @@ self.addEventListener("fetch", (event) => {
       cache.put(request, fresh.clone());
     }
     return fresh;
+  })());
+});
+
+// ===== Web Push v24 (actif quand VAPID + Edge Function sont configurés) =====
+self.addEventListener("push", (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) {
+    data = { title: "ezWinner", body: event.data ? event.data.text() : "" };
+  }
+  const title = data.title || "ezWinner";
+  event.waitUntil(self.registration.showNotification(title, {
+    body: data.body || "",
+    icon: "icon-192.png",
+    badge: "icon-192.png",
+    tag: data.tag || "ezwinner-ticket",
+    data: { section: data.section || "montante", url: data.url || "./#montante" }
+  }));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const section = (event.notification.data && event.notification.data.section) || "montante";
+  const target = new URL("./#" + section, self.registration.scope).href;
+  event.waitUntil((async () => {
+    const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of clients) {
+      if ("focus" in client) {
+        try { await client.navigate(target); } catch (e) {}
+        return client.focus();
+      }
+    }
+    return self.clients.openWindow(target);
   })());
 });
