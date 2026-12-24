@@ -479,6 +479,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(prefers-reduced-motion:reduce){.premium-hero,.premium-plan,.premium-card{animation:none!important;transition:none!important}}
 
 
+.premium-auth{display:grid;gap:10px}.premium-auth label{display:grid;gap:6px;color:#e9e1ca;font-size:13.5px;font-weight:800}.premium-auth input{min-height:52px;border:1px solid #403821;border-radius:14px;background:#0d0d11;color:#fff;padding:0 13px;font:inherit}.premium-auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.premium-auth-actions button,.premium-logout{min-height:52px;border-radius:14px;font:inherit;font-weight:900;cursor:pointer}.premium-auth-actions .primary{border:0;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}.premium-auth-actions .secondary,.premium-logout{border:1px solid rgba(248,220,134,.38);background:transparent;color:#fff}.premium-auth-actions button:disabled,.premium-logout:disabled{opacity:.55;cursor:not-allowed}.premium-content{display:grid;gap:10px;margin-top:12px}.premium-item{border:1px solid rgba(227,184,79,.24);border-radius:16px;padding:14px;background:rgba(255,255,255,.025)}.premium-item b{color:#fff}.premium-item small{display:block;color:var(--mute);margin-top:4px;line-height:1.45}.premium-service.unlocked{border-color:rgba(99,199,125,.55)}.premium-service.unlocked .lock{background:rgba(99,199,125,.18)}@media(max-width:430px){.premium-auth-actions{grid-template-columns:1fr}}
 /* Promo Premium à l’ouverture : visuelle, courte, fermable, non bloquante */
 .premium-promo{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;padding:max(14px,env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:promoFade .25s ease both}
 .premium-promo[hidden]{display:none}
@@ -639,9 +640,25 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <p>Les tickets et analyses prioritaires, sans promesse de gain.</p>
   </div>
   <div class="premium-hero">
-    <h3>👑 Premium arrive bientôt</h3>
-    <p>Soutiens ezWinner et débloque Premium après confirmation manuelle. Aucun paiement n’est encaissé dans l’application.</p>
-    <span class="premium-status">Soutien Premium · activation manuelle</span>
+    <h3>👑 Premium par compte</h3>
+    <p>Crée ton compte, paie par Natcash, envoie ton nom et la capture sur WhatsApp. Tu reçois un code à usage unique : entre-le connecté à ton compte et Premium s’active.</p>
+    <span id="premiumHeroStatus" class="premium-status">Compte requis · activation manuelle</span>
+  </div>
+  <div class="premium-card">
+    <h3>👤 Mon compte ezWinner</h3>
+    <p id="premiumAccountText">Connecte-toi pour voir ton statut Premium. L’app gratuite reste accessible sans compte.</p>
+    <form id="premiumAuthForm" class="premium-auth">
+      <label>Nom<input id="premiumName" type="text" autocomplete="name" placeholder="Ton nom"></label>
+      <label>Email<input id="premiumEmail" type="email" autocomplete="email" required placeholder="ton@email.com"></label>
+      <label>Mot de passe<input id="premiumPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="6 caractères minimum"></label>
+      <label>WhatsApp (optionnel)<input id="premiumPhone" type="tel" autocomplete="tel" placeholder="+509 ..."></label>
+      <div class="premium-auth-actions">
+        <button id="premiumLogin" class="primary" type="submit">Se connecter</button>
+        <button id="premiumSignup" class="secondary" type="button">Créer mon compte</button>
+      </div>
+    </form>
+    <button id="premiumLogout" class="premium-logout" type="button" hidden>Se déconnecter</button>
+    <div id="premiumAuthMsg" class="premium-msg" aria-live="polite"></div>
   </div>
   <div class="premium-grid" role="group" aria-label="Formules Premium">
     <button class="premium-plan on" type="button" data-premium-plan="1 semaine — 250 G" aria-pressed="true"><small>Semaine</small><b>250 G</b><span>7 jours</span></button>
@@ -650,7 +667,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   </div>
   <div class="premium-card">
     <h3>⭐ Services Premium</h3>
-    <p>Contenu réservé aux membres après activation. Rien n’est affiché ici avant l’ouverture officielle.</p>
+    <p id="premiumServicesText">Contenu réservé aux comptes Premium actifs. Le serveur vérifie ton abonnement avant d’envoyer les tickets et analyses.</p>
     <div class="premium-services">
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🔥</span><h4>Funtikets en avance</h4><p>Reçois les Funtikets avant leur publication gratuite, avec l’heure de sortie annoncée.</p><span class="tag">Premium requis</span></article>
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">👑</span><h4>Ticket Premium du jour</h4><p>Un combiné exclusif réservé aux membres, séparé des tickets gratuits.</p><span class="tag">Premium requis</span></article>
@@ -662,6 +679,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">💬</span><h4>Groupe WhatsApp Premium</h4><p>Tickets, alertes et réponses rapides dans le groupe réservé aux membres.</p><span class="tag">Premium requis</span></article>
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🛡️</span><h4>Gestion de mise</h4><p>Mise conseillée selon ta bankroll pour limiter le risque, sans promesse de gain.</p><span class="tag">Premium requis</span></article>
     </div>
+    <div id="premiumContent" class="premium-content" aria-live="polite"></div>
   </div>
   <div class="premium-card">
     <h3>🆓 Toujours gratuit</h3>
@@ -673,23 +691,23 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     </ul>
   </div>
   <div class="premium-card">
-    <h3>📱 Comment l’activation fonctionnera</h3>
+    <h3>📱 Activer Premium</h3>
     <ol class="premium-steps">
-      <li>Choisis ta formule ci-dessus.</li>
+      <li>Crée ton compte ou connecte-toi, puis choisis ta formule.</li>
       <li>Paie uniquement par Natcash au <b>+509 41 58 33 97</b>.</li>
-      <li>Envoie ton nom et la capture du message de paiement sur WhatsApp.</li>
-      <li>Après vérification, tu recevras ton code personnel d’activation, valable sur un seul appareil.</li>
+      <li>Envoie ton nom, l’email de ton compte et la capture du message de paiement sur WhatsApp.</li>
+      <li>Après vérification, tu reçois un <b>code à usage unique</b>. Entre-le ci-dessous, connecté à ton compte : Premium s’active sur ton compte et le code est consommé définitivement.</li>
     </ol>
     <button id="premiumNatcashCopy" class="support-btn copy-btn" type="button" style="margin-top:15px">Copier le numéro Natcash</button>
     <a id="premiumWhatsapp" class="support-btn wa-btn" href="https://wa.me/50937908878?text=Bonjour%2C%20je%20soutiens%20ezWinner%20avec%20Premium%20%3A%201%20semaine%20%E2%80%94%20250%20G.%0ANom%20%3A%20%0AJe%20joins%20la%20capture%20du%20message%20de%20paiement%20Natcash." target="_blank" rel="noopener" style="margin-top:15px">Envoyer mon nom + la capture sur WhatsApp</a>
-    <p style="margin-top:12px">L’activation par code sera vérifiée côté serveur avant l’ouverture officielle. Aucun code secret n’est stocké dans l’application publique.</p>
+    <p style="margin-top:12px">Aucun paiement n’est encaissé dans l’application. Le code est donné après vérification de la capture Natcash, puis consommé une seule fois sur ton compte.</p>
     <form id="premiumCodeForm" class="premium-code">
-      <input id="premiumCode" type="text" inputmode="text" autocomplete="off" placeholder="Code Premium" aria-label="Code Premium">
-      <button type="submit">Vérifier</button>
+      <input id="premiumCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ton code, ex. EZW-XXXX-XXXX-XXXX" aria-label="Code Premium à usage unique">
+      <button id="premiumCodeBtn" type="submit">Activer</button>
     </form>
     <div id="premiumMsg" class="premium-msg" aria-live="polite"></div>
   </div>
-  <p class="premium-terms"><b>Conditions :</b> un code personnel par appareil, non partageable, durée limitée à la formule choisie. Premium donne accès à des informations et alertes, jamais à un gain garanti. Aucun remboursement après activation, sauf erreur de notre part. Paris réservés aux 18 ans et plus, avec modération.</p>
+  <p class="premium-terms"><b>Conditions :</b> code à usage unique lié à ton compte, non partageable et consommé définitivement après activation, limite raisonnable de 2 appareils récents, durée limitée à la formule du code. Premium donne accès à des informations et alertes, jamais à un gain garanti. Aucun remboursement après activation, sauf erreur de notre part. Paris réservés aux 18 ans et plus, avec modération.</p>
 </section>
 
 <section id="screen-soutenir" class="screen" data-screen="soutenir" hidden>
@@ -1162,31 +1180,257 @@ $("natcashCopy").onclick = async () => {
   setTimeout(() => b.textContent = "Copier le numéro", 2000);
 };
 
-// ===== Premium : choix de formule + activation future honnête =====
-document.querySelectorAll("[data-premium-plan]").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("[data-premium-plan]").forEach(b => {
-      const on = b === btn;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", String(on));
+// ===== Premium par compte (Supabase Auth + RLS) =====
+// Remplir après création du projet Supabase ezWinner. Publishable key uniquement,
+// jamais de clé secrète dans ce fichier public.
+const EZW_SUPABASE_URL = "https://hlkfztinnmhnyxwzrcww.supabase.co";
+const EZW_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GA4-LBN0lcvuDwrh4-kVbA_93SgV9Ph";
+const EZW_SESSION_KEY = "ezwinner-supabase-session-v1";
+const EZW_DEVICE_KEY = "ezwinner-device-id-v1";
+let ezwSession = null, ezwUser = null, ezwSubscription = null, ezwPremiumActive = false;
+let ezwSelectedPlan = "1 semaine — 250 G";
+function ezwConfigured(){
+  return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(EZW_SUPABASE_URL.trim()) &&
+    !!EZW_SUPABASE_PUBLISHABLE_KEY.trim() &&
+    !EZW_SUPABASE_PUBLISHABLE_KEY.trim().startsWith("sb_secret_");
+}
+function ezwMsg(text){ const m=$("premiumAuthMsg"); if(m) m.textContent=text||""; }
+function ezwSaveSession(session){
+  ezwSession = session || null;
+  try{
+    if(session) localStorage.setItem(EZW_SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(EZW_SESSION_KEY);
+  }catch(e){}
+}
+function ezwLoadSession(){
+  try{ ezwSession = JSON.parse(localStorage.getItem(EZW_SESSION_KEY)||"null"); }catch(e){ ezwSession=null; }
+}
+async function ezwFetch(path, options={}){
+  if(!ezwConfigured()) throw new Error("Premium par compte pas encore configuré côté serveur.");
+  const headers = Object.assign({
+    "apikey": EZW_SUPABASE_PUBLISHABLE_KEY.trim(),
+    "Content-Type": "application/json"
+  }, options.headers||{});
+  if(ezwSession && ezwSession.access_token) headers.Authorization = "Bearer " + ezwSession.access_token;
+  const res = await fetch(EZW_SUPABASE_URL.trim().replace(/\/$/,"") + path, Object.assign({}, options, {headers}));
+  const text = await res.text();
+  let data = null; try{ data = text ? JSON.parse(text) : null; }catch(e){ data = text; }
+  if(!res.ok){
+    const detail = data && (data.msg || data.message || data.error_description || data.error || data.hint);
+    throw new Error(detail || ("Erreur serveur " + res.status));
+  }
+  return data;
+}
+async function ezwRefreshSession(){
+  if(!ezwSession || !ezwSession.refresh_token) return false;
+  try{
+    const data = await ezwFetch("/auth/v1/token?grant_type=refresh_token", {
+      method:"POST", body:JSON.stringify({refresh_token:ezwSession.refresh_token})
     });
-    const wa = $("premiumWhatsapp");
-    if(wa) wa.href = "https://wa.me/50937908878?text=" + encodeURIComponent("Bonjour, je soutiens ezWinner avec Premium : " + btn.dataset.premiumPlan + ".\nNom : \nJe joins la capture du message de paiement Natcash.");
+    if(data && data.access_token){ ezwSaveSession(data); return true; }
+  }catch(e){ ezwSaveSession(null); }
+  return false;
+}
+async function ezwEnsureSession(){
+  ezwLoadSession();
+  if(!ezwSession) return false;
+  const exp = Number(ezwSession.expires_at || 0) * 1000;
+  if(exp && exp < Date.now() + 60000) return ezwRefreshSession();
+  return true;
+}
+function ezwDeviceId(){
+  let id = "";
+  try{ id = localStorage.getItem(EZW_DEVICE_KEY)||""; }catch(e){}
+  if(!id){
+    id = (crypto.randomUUID ? crypto.randomUUID() : "device-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+    try{ localStorage.setItem(EZW_DEVICE_KEY,id); }catch(e){}
+  }
+  return id;
+}
+function ezwFmtDate(v){
+  if(!v) return "";
+  return new Date(v).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+}
+function ezwUpdateWhatsapp(){
+  const wa=$("premiumWhatsapp"); if(!wa) return;
+  const name=($("premiumName") && $("premiumName").value.trim()) || "";
+  const email=(ezwUser && ezwUser.email) || (($("premiumEmail") && $("premiumEmail").value.trim()) || "");
+  wa.href="https://wa.me/50937908878?text="+encodeURIComponent(
+    "Bonjour, je soutiens ezWinner avec Premium : "+ezwSelectedPlan+".\nNom : "+name+
+    "\nEmail du compte : "+email+"\nJe joins la capture du message de paiement Natcash.");
+}
+function ezwRenderAccount(){
+  const form=$("premiumAuthForm"), logout=$("premiumLogout"), text=$("premiumAccountText"), hero=$("premiumHeroStatus");
+  if(!ezwConfigured()){
+    if(text) text.textContent="Le compte Premium n’est pas encore branché au serveur. L’app gratuite fonctionne normalement.";
+    if(hero) hero.textContent="Configuration serveur en attente";
+    ["premiumLogin","premiumSignup"].forEach(id=>{ const b=$(id); if(b) b.disabled=true; });
+    return;
+  }
+  if(ezwUser){
+    if(form) form.hidden=true;
+    if(logout) logout.hidden=false;
+    if(text) text.textContent="Connecté : "+(ezwUser.email||"compte ezWinner")+
+      (ezwPremiumActive ? " · Premium actif jusqu’au "+ezwFmtDate(ezwSubscription && ezwSubscription.ends_at)+"."
+                        : " · Premium pas encore actif sur ce compte.");
+    if(hero) hero.textContent=ezwPremiumActive ? "👑 Premium actif" : "Compte connecté · Premium à activer";
+  }else{
+    if(form) form.hidden=false;
+    if(logout) logout.hidden=true;
+    if(text) text.textContent="Connecte-toi pour voir ton statut Premium. L’app gratuite reste accessible sans compte.";
+    if(hero) hero.textContent="Compte requis · activation manuelle";
+  }
+  document.querySelectorAll(".premium-service").forEach(card=>{
+    card.classList.toggle("unlocked", ezwPremiumActive);
+    const lock=card.querySelector(".lock"), tag=card.querySelector(".tag");
+    if(lock) lock.textContent=ezwPremiumActive ? "✓" : "🔒";
+    if(tag) tag.textContent=ezwPremiumActive ? "Déverrouillé" : "Premium requis";
+  });
+  const st=$("premiumServicesText");
+  if(st) st.textContent=ezwPremiumActive
+    ? "Ton abonnement est actif : le contenu Premium ci-dessous vient du serveur."
+    : "Contenu réservé aux comptes Premium actifs. Le serveur vérifie ton abonnement avant d’envoyer les tickets et analyses.";
+  ezwUpdateWhatsapp();
+}
+function ezwItem(title, lines){
+  const box=el("article","premium-item");
+  box.appendChild(el("b","",title));
+  lines.filter(Boolean).forEach(line=>box.appendChild(el("small","",line)));
+  return box;
+}
+async function ezwLoadPremiumContent(){
+  const box=$("premiumContent"); if(!box) return;
+  box.innerHTML="";
+  if(!ezwPremiumActive) return;
+  box.appendChild(el("div","msg","Chargement du contenu Premium…"));
+  try{
+    const [tickets,analyses,alerts,history]=await Promise.all([
+      ezwFetch("/rest/v1/premium_tickets?select=*&order=published_at.desc&limit=30"),
+      ezwFetch("/rest/v1/premium_analyses?select=*&order=created_at.desc&limit=50"),
+      ezwFetch("/rest/v1/premium_alerts?select=*&order=created_at.desc&limit=30"),
+      ezwFetch("/rest/v1/premium_history?select=*&order=section.asc")
+    ]);
+    box.innerHTML="";
+    if(!tickets.length && !analyses.length && !alerts.length && !history.length){
+      box.appendChild(ezwItem("Premium actif", ["Aucun contenu Premium publié pour le moment."]));
+      return;
+    }
+    tickets.forEach(t=>box.appendChild(ezwItem("🎟️ "+(t.title||t.section||"Ticket Premium"),[
+      [t.section,t.betcode?"Betcode "+t.betcode:"",t.odds?"Cote "+t.odds:"",t.suggested_stake_g?"Mise conseillée "+t.suggested_stake_g+" G":""].filter(Boolean).join(" · "),
+      t.kickoff_at ? "Coup d’envoi : "+new Date(t.kickoff_at).toLocaleString("fr-FR") : "",
+      [t.status,t.result,t.notes].filter(Boolean).join(" · ")
+    ])));
+    analyses.forEach(a=>box.appendChild(ezwItem("🧠 "+a.match_label+" — "+a.selection,[
+      [a.odds?"Cote "+a.odds:"",a.confidence?"Confiance "+a.confidence+"/5":"",a.risk?"Risque : "+a.risk:""].filter(Boolean).join(" · "),
+      a.form ? "Forme : "+a.form : "", a.absences ? "Absences : "+a.absences : "", a.analysis||""
+    ])));
+    alerts.forEach(a=>box.appendChild(ezwItem("🚨 "+(a.type||"Alerte Premium"),[a.match_label||"",a.message||""])));
+    history.forEach(h=>box.appendChild(ezwItem("🧾 Historique "+h.section,[
+      h.tickets+" ticket(s) · "+h.won+" gagné(s) · "+h.lost+" perdu(s)"+(h.streak?" · série "+h.streak:""),
+      "Mises "+h.stakes_g+" G · retours "+h.returns_g+" G · profit "+h.profit_g+" G"
+    ])));
+  }catch(e){
+    box.innerHTML="";
+    box.appendChild(ezwItem("Contenu Premium indisponible",[e.message||"Réessaie dans un instant."]));
+  }
+}
+async function ezwLoadAccount(){
+  ezwUser=null; ezwSubscription=null; ezwPremiumActive=false;
+  if(!ezwConfigured()){ ezwRenderAccount(); return; }
+  if(!(await ezwEnsureSession())){ ezwRenderAccount(); return; }
+  try{
+    ezwUser=await ezwFetch("/auth/v1/user");
+    const subs=await ezwFetch("/rest/v1/premium_subscriptions?select=*&order=ends_at.desc&limit=5");
+    const now=Date.now();
+    ezwSubscription=(subs||[]).find(s=>s.status==="active" && new Date(s.starts_at).getTime()<=now && new Date(s.ends_at).getTime()>now) || (subs||[])[0] || null;
+    ezwPremiumActive=!!(ezwSubscription && ezwSubscription.status==="active" &&
+      new Date(ezwSubscription.starts_at).getTime()<=now && new Date(ezwSubscription.ends_at).getTime()>now);
+    if(ezwPremiumActive){
+      const ok=await ezwFetch("/rest/v1/rpc/register_premium_device",{
+        method:"POST",body:JSON.stringify({p_device_id:ezwDeviceId(),p_label:navigator.userAgent.slice(0,120)})
+      }).catch(()=>true);
+      if(ok===false) ezwMsg("Limite de 2 appareils récents atteinte. Contacte ezWinner sur WhatsApp pour réinitialiser tes appareils.");
+      const promo=$("premiumPromo"); if(promo) promo.hidden=true;
+    }
+  }catch(e){
+    ezwSaveSession(null); ezwUser=null;
+    ezwMsg("Session expirée ou serveur indisponible. Reconnecte-toi.");
+  }
+  ezwRenderAccount();
+  await ezwLoadPremiumContent();
+}
+document.querySelectorAll("[data-premium-plan]").forEach(btn=>{
+  btn.onclick=()=>{
+    ezwSelectedPlan=btn.dataset.premiumPlan;
+    document.querySelectorAll("[data-premium-plan]").forEach(b=>{
+      const on=b===btn; b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on));
+    });
+    ezwUpdateWhatsapp();
   };
 });
-const premiumCodeForm = $("premiumCodeForm");
-if(premiumCodeForm) premiumCodeForm.onsubmit = e => {
+["premiumName","premiumEmail"].forEach(id=>{ const input=$(id); if(input) input.addEventListener("input",ezwUpdateWhatsapp); });
+const premiumAuthForm=$("premiumAuthForm");
+if(premiumAuthForm) premiumAuthForm.onsubmit=async e=>{
+  e.preventDefault(); ezwMsg("Connexion…");
+  try{
+    const data=await ezwFetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({
+      email:$("premiumEmail").value.trim(),password:$("premiumPassword").value
+    })});
+    ezwSaveSession(data); ezwMsg("Connecté ✓"); await ezwLoadAccount();
+  }catch(err){ ezwMsg(err.message||"Connexion impossible."); }
+};
+const premiumSignup=$("premiumSignup");
+if(premiumSignup) premiumSignup.onclick=async()=>{
+  if(!premiumAuthForm.reportValidity()) return;
+  ezwMsg("Création du compte…");
+  try{
+    const data=await ezwFetch("/auth/v1/signup",{method:"POST",body:JSON.stringify({
+      email:$("premiumEmail").value.trim(),password:$("premiumPassword").value,
+      data:{display_name:$("premiumName").value.trim(),whatsapp:$("premiumPhone").value.trim()}
+    })});
+    if(data && data.access_token){ ezwSaveSession(data); ezwMsg("Compte créé ✓"); await ezwLoadAccount(); }
+    else ezwMsg("Compte créé. Vérifie ton email pour confirmer, puis connecte-toi.");
+  }catch(err){ ezwMsg(err.message||"Création impossible."); }
+};
+const premiumLogout=$("premiumLogout");
+if(premiumLogout) premiumLogout.onclick=async()=>{
+  try{ await ezwFetch("/auth/v1/logout",{method:"POST",body:"{}"}); }catch(e){}
+  ezwSaveSession(null); ezwUser=null; ezwSubscription=null; ezwPremiumActive=false;
+  ezwMsg("Déconnecté."); ezwRenderAccount(); await ezwLoadPremiumContent();
+};
+const premiumNatcashCopy=$("premiumNatcashCopy");
+if(premiumNatcashCopy) premiumNatcashCopy.onclick=async()=>{
+  try{ await navigator.clipboard.writeText("41583397"); premiumNatcashCopy.textContent="Numéro copié ✓"; }
+  catch(e){ premiumNatcashCopy.textContent="+509 41 58 33 97"; }
+  setTimeout(()=>premiumNatcashCopy.textContent="Copier le numéro Natcash",2200);
+};
+const premiumCodeForm=$("premiumCodeForm");
+if(premiumCodeForm) premiumCodeForm.onsubmit=async e=>{
   e.preventDefault();
-  const msg = $("premiumMsg");
-  if(msg) msg.textContent = "L’activation Premium n’est pas encore ouverte. Aucun code n’a été vérifié et aucun accès n’a été activé.";
+  const msg=$("premiumMsg"), btn=$("premiumCodeBtn");
+  const code=$("premiumCode").value.trim();
+  const say=t=>{ if(msg) msg.textContent=t; };
+  if(!code){ say("Entre ton code Premium."); return; }
+  if(!ezwUser){ say("Connecte-toi d’abord à ton compte ezWinner ci-dessus, puis entre ton code."); showView("premium"); return; }
+  if(btn) btn.disabled=true;
+  say("Activation du code…");
+  try{
+    const sub=await ezwFetch("/rest/v1/rpc/redeem_premium_code",{
+      method:"POST",body:JSON.stringify({p_code:code})
+    });
+    $("premiumCode").value="";
+    say("👑 Premium activé sur ton compte jusqu’au "+ezwFmtDate(sub && sub.ends_at)+". Code consommé définitivement.");
+    await ezwLoadAccount();
+  }catch(err){
+    const m=String(err.message||"");
+    if(/redeem_premium_code|schema cache|Could not find the function/i.test(m))
+      say("L’activation par code n’est pas encore ouverte côté serveur. Garde ton code, il reste valable.");
+    else say(m||"Activation impossible. Vérifie ton code.");
+  }finally{ if(btn) btn.disabled=false; }
 };
+ezwRenderAccount();
+ezwLoadAccount();
 
-const premiumNatcashCopy = $("premiumNatcashCopy");
-if(premiumNatcashCopy) premiumNatcashCopy.onclick = async () => {
-  try { await navigator.clipboard.writeText("41583397"); premiumNatcashCopy.textContent = "Numéro copié ✓"; }
-  catch(e){ premiumNatcashCopy.textContent = "+509 41 58 33 97"; }
-  setTimeout(() => premiumNatcashCopy.textContent = "Copier le numéro Natcash", 2200);
-};
 // Promo Premium : une fois, puis silence 3 jours après fermeture.
 const EZW_PREMIUM_PROMO_KEY = "ezwinner-premium-promo-fermee-v1";
 const EZW_PREMIUM_PROMO_DELAY = 3 * 24 * 60 * 60 * 1000;
@@ -1200,7 +1444,7 @@ function maybeShowPremiumPromo(){
   if(!promo || location.hash === "#premium") return;
   let last = 0;
   try { last = Number(localStorage.getItem(EZW_PREMIUM_PROMO_KEY) || 0); } catch(e){}
-  if(Date.now() - last >= EZW_PREMIUM_PROMO_DELAY) promo.hidden = false;
+  if(!ezwPremiumActive && Date.now() - last >= EZW_PREMIUM_PROMO_DELAY) promo.hidden = false;
 }
 const premiumPromoClose = $("premiumPromoClose");
 if(premiumPromoClose) premiumPromoClose.onclick = closePremiumPromo;
