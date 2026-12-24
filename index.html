@@ -703,6 +703,43 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 .notif-enable:disabled{opacity:.65;cursor:default}
 .notif-note{opacity:.7;font-size:13px;line-height:1.45}
 @media(max-width:380px){.notif-btn{padding:7px 9px}}
+
+/* ===== v25 : menu/header sans débordement horizontal (A15 360px) ===== */
+html,body{max-width:100%;overflow-x:clip}
+.appbar{max-width:100%;overflow-x:clip}
+.appbar-row{flex-wrap:nowrap;min-width:0;max-width:100%}
+.brand{flex:1 1 auto;min-width:0;overflow:hidden}
+.app-actions{flex:none;min-width:0}
+.notif-badge[hidden]{display:none!important}
+.mainmenu{grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:none;touch-action:pan-y;max-width:100%;box-sizing:border-box}
+.menu-item,.display-toggle{min-width:0;max-width:100%;box-sizing:border-box}
+.menu-item{width:auto;gap:9px;padding:13px 10px}
+.menu-item .mi,.display-toggle .mi{width:38px;height:38px;font-size:18px;border-radius:12px}
+.menu-item .mc,.display-toggle .mc{flex:1 1 auto;min-width:0}
+.menu-item b,.display-toggle b{font-size:14.5px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.menu-item small,.display-toggle small{font-size:11.5px;line-height:1.3;overflow-wrap:anywhere}
+.menu-item .chev{flex:none;font-size:18px}
+@media(max-width:430px){
+ .appbar-row{gap:5px}.brand{gap:6px}.brand .logo{width:32px;height:32px}
+ .brand-name{font-size:18px}.brand-sub{display:none}
+ .app-actions{gap:4px}
+ .header-profile-btn{width:32px;height:32px;min-height:32px}.header-avatar{width:26px;height:26px}
+ .notif-btn{min-height:36px;padding:6px 8px;font-size:14px}
+ #tkbar,.menu-btn{min-height:36px;padding:6px 8px;font-size:12px}
+ .mainmenu{padding:10px;gap:8px}
+}
+@media(max-width:370px){
+ .brand .logo{width:28px;height:28px}.brand-name{font-size:16px}
+ .header-badge{width:15px;height:15px;margin-left:3px}
+ .header-profile-btn{width:29px;height:29px;min-height:29px}.header-avatar{width:23px;height:23px}
+ .notif-btn{padding:5px 7px}
+ #tkbar,.menu-btn{padding:5px 7px;font-size:11px}
+ .menu-item{gap:7px;padding:11px 8px;min-height:92px}
+ .menu-item .mi,.display-toggle .mi{width:34px;height:34px;font-size:16px}
+ .menu-item b,.display-toggle b{font-size:13.5px}
+ .menu-item small,.display-toggle small{font-size:11px}
+ .menu-item .chev{display:none}
+}
 </style>
 </head>
 <body>
@@ -720,16 +757,16 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     </div>
   </div>
   <nav id="mainMenu" class="mainmenu" aria-label="Navigation principale" hidden>
-    <button class="menu-item" type="button" data-view="montante"><span class="mi">🏆</span><span class="mc"><b>Montante</b><small>Le palier du jour et scores en direct</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="funtikets"><span class="mi">🔥</span><span class="mc"><b>Funtikets</b><small>Combinés risqués : week-end, LDC et Europa League</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="basketball"><span class="mi">🏀</span><span class="mc"><b>Basket-ball</b><small>Tickets basket et scores en direct</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="analyser"><span class="mi">📊</span><span class="mc"><b>Analyser xG</b><small>Meilleurs écarts, probabilités et value des cotes</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique du modèle</b><small>Résultats mesurés, réussites et ratés</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium<span id="menuProfileAvatar" class="menu-avatar" hidden aria-hidden="true">EZ</span><span id="menuPremiumBadge" class="menu-badge" hidden></span></b><small>Ticket exclusif, analyses, alertes et groupe privé</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir ezWinner</b><small>Garder l’application gratuite et la faire grandir</small></span><span class="chev">›</span></button>
-    <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>Verrouille l’agrandissement, l’app épouse ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
+    <button class="menu-item" type="button" data-view="montante"><span class="mi">🏆</span><span class="mc"><b>Montante</b><small>Palier du jour, scores en direct</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="funtikets"><span class="mi">🔥</span><span class="mc"><b>Funtikets</b><small>Combinés risqués</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="basketball"><span class="mi">🏀</span><span class="mc"><b>Basket-ball</b><small>Tickets et scores en direct</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="analyser"><span class="mi">📊</span><span class="mc"><b>Analyser xG</b><small>Écarts, probabilités, value</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité, cote juste, note</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente et journal</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique</b><small>Résultats du modèle</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium<span id="menuProfileAvatar" class="menu-avatar" hidden aria-hidden="true">EZ</span><span id="menuPremiumBadge" class="menu-badge" hidden></span></b><small>Ticket exclusif et alertes</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir</b><small>Garder l’app gratuite</small></span><span class="chev">›</span></button>
+    <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>App ajustée à ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
 </header>
 <div id="notifPanel" class="notif-panel" hidden role="dialog" aria-label="Centre de notifications">
