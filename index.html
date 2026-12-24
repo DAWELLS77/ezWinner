@@ -492,6 +492,16 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(max-width:430px){.premium-promo-prices{grid-template-columns:1fr}.premium-promo-prices span{text-align:left;padding:11px 13px}.premium-promo-prices small{display:inline;margin-left:6px}}
 @media(prefers-reduced-motion:reduce){.premium-promo,.premium-promo-card{animation:none!important}}
 
+
+/* Services Premium verrouillés */
+.premium-services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.premium-service{position:relative;overflow:hidden;border:1px solid rgba(227,184,79,.26);border-radius:18px;padding:15px;background:linear-gradient(160deg,rgba(227,184,79,.11),rgba(255,255,255,.018));animation:premiumIn .45s cubic-bezier(.2,.9,.3,1) both}
+.premium-service:nth-child(2n){animation-delay:.05s}.premium-service:nth-child(3n){animation-delay:.1s}
+.premium-service .lock{position:absolute;top:11px;right:11px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.42);border:1px solid rgba(248,220,134,.4);font-size:16px}
+.premium-service .ico{display:block;font-size:25px;margin-bottom:8px}.premium-service h4{margin:0 38px 6px 0;color:#fff;font-size:16px;line-height:1.25}.premium-service p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.45}.premium-service .tag{display:inline-flex;margin-top:11px;padding:5px 9px;border-radius:999px;background:rgba(227,184,79,.14);border:1px solid rgba(248,220,134,.35);color:var(--gold-hi);font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:430px){.premium-services{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.premium-service{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -514,7 +524,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique du modèle</b><small>Résultats mesurés, réussites et ratés</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium</b><small>Funtikets en avance, analyses et alertes</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium</b><small>Ticket exclusif, analyses, alertes et groupe privé</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir ezWinner</b><small>Garder l’application gratuite et la faire grandir</small></span><span class="chev">›</span></button>
     <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>Verrouille l’agrandissement, l’app épouse ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
@@ -631,14 +641,19 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <button class="premium-plan" type="button" data-premium-plan="3 mois — 1 800 G" aria-pressed="false"><small>3 mois</small><b>1 800 G</b><span>90 jours</span></button>
   </div>
   <div class="premium-card">
-    <h3>⭐ Inclus dans Premium</h3>
-    <ul class="premium-list">
-      <li>Funtikets publiés en avance</li>
-      <li>Analyses avancées : forme, absences, xG et risques du ticket</li>
-      <li>Alertes avant les coups d’envoi</li>
-      <li>Historique détaillé : réussite, gains/pertes et performance par section</li>
-      <li>Montante et Basket-ball prioritaires</li>
-    </ul>
+    <h3>⭐ Services Premium</h3>
+    <p>Contenu réservé aux membres après activation. Rien n’est affiché ici avant l’ouverture officielle.</p>
+    <div class="premium-services">
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🔥</span><h4>Funtikets en avance</h4><p>Reçois les Funtikets avant leur publication gratuite, avec l’heure de sortie annoncée.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">👑</span><h4>Ticket Premium du jour</h4><p>Un combiné exclusif réservé aux membres, séparé des tickets gratuits.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🧠</span><h4>Analyse de chaque jambe</h4><p>Forme, absences, risque et niveau de confiance expliqués simplement pour chaque sélection.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🚨</span><h4>Alertes compositions</h4><p>Si un joueur clé est absent, le ticket peut être modifié ou annulé avant le coup d’envoi.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🏀</span><h4>Basket-ball Premium</h4><p>Handicaps, mi-temps et analyses basket réservés aux membres.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🧾</span><h4>Historique transparent</h4><p>Réussite par section, série en cours, gains et pertes suivis sans cacher les ratés.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">⏰</span><h4>Alertes matchs</h4><p>Rappels avant les coups d’envoi et notifications de résultats.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">💬</span><h4>Groupe WhatsApp Premium</h4><p>Tickets, alertes et réponses rapides dans le groupe réservé aux membres.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🛡️</span><h4>Gestion de mise</h4><p>Mise conseillée selon ta bankroll pour limiter le risque, sans promesse de gain.</p><span class="tag">Premium requis</span></article>
+    </div>
   </div>
   <div class="premium-card">
     <h3>🆓 Toujours gratuit</h3>
@@ -696,7 +711,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <button id="premiumPromoClose" class="premium-promo-close" type="button" aria-label="Fermer">✕</button>
     <div class="eyebrow">Soutenir ezWinner</div>
     <h3 id="premiumPromoTitle">👑 Passe en Premium</h3>
-    <p>Funtikets en avance, analyses avancées, alertes avant les matchs et historique détaillé. Paiement simple par Natcash, activation après envoi de ton nom et de la capture du message de paiement sur WhatsApp.</p>
+    <p>Funtikets en avance, ticket Premium exclusif, analyses de chaque jambe, alertes compositions et groupe WhatsApp Premium. Paiement simple par Natcash, activation après envoi de ton nom et de la capture du message de paiement sur WhatsApp.</p>
     <div class="premium-promo-prices"><span>250 G<small>1 semaine</small></span><span>750 G<small>1 mois</small></span><span>1 800 G<small>3 mois</small></span></div>
     <div class="premium-promo-actions">
       <button id="premiumPromoSee" class="support-btn copy-btn" type="button">Voir Premium</button>
