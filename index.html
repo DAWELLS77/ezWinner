@@ -386,12 +386,24 @@ function ticketTitle(t) {
   return "Basket-ball";
 }
 
-function ticketText(t, matches) {
-  return "ezWinner — " + SECTIONS[current].label + "\n" +
-    matches.map(m => m[0] + " → " + m[1] + (m[2] ? " (" + m[2] + ")" : "")).join("\n") +
-    "\nCote : " + (t.cote || "–") +
-    (t.betcode ? "\nBetcode : " + t.betcode + "\n" + BET_LINK + encodeURIComponent(t.betcode) : "") +
-    "\nhttps://dawells77.github.io/ezWinner/";
+function shareCaption(t) {
+  const betcode = String(t.betcode || "").trim();
+  if (!betcode) return "";
+  return "Betcode : " + betcode + "\n👉 " + BET_LINK + encodeURIComponent(betcode);
+}
+
+function ticketWeekday(t) {
+  const x = new Date(String(t.date || "") + "T00:00:00");
+  if (Number.isNaN(x.getTime())) return "";
+  return x.toLocaleDateString("fr-FR", { weekday: "long" });
+}
+
+function ticketImageTitle(t, matches) {
+  return [
+    SECTIONS[current].label,
+    ticketWeekday(t),
+    matches.length + (matches.length > 1 ? " matchs" : " match")
+  ].filter(Boolean).join(" · ").toUpperCase();
 }
 
 function wrapCanvasText(ctx, text, maxWidth) {
@@ -430,9 +442,7 @@ async function ticketImageBlob(t, matches) {
     const pickLines = wrapCanvasText(probe, m[1], 700).length;
     return Math.max(118, 34 + matchLines * 42 + pickLines * 46);
   });
-  const mise = num(t.mise), coteNum = num(t.cote), retour = num(t.retour);
-  const hasMoney = mise > 0 && coteNum > 0;
-  const H = 300 + rowHeights.reduce((a, b) => a + b, 0) + 230 + (hasMoney ? 130 : 0) + 120;
+  const H = 190 + rowHeights.reduce((a, b) => a + b, 0) + 300;
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -452,36 +462,20 @@ async function ticketImageBlob(t, matches) {
   ctx.lineWidth = 5;
   ctx.stroke();
   ctx.fillStyle = ctx.strokeStyle;
-  roundRectPath(ctx, cardX, 44, 16, H - 88, 8);
+  roundRectPath(ctx, cardX + 2, 76, 12, H - 152, 6);
   ctx.fill();
 
-  try {
-    const logo = new Image();
-    logo.src = "icon-192.png";
-    await logo.decode();
-    ctx.save();
-    roundRectPath(ctx, pad, 82, 92, 92, 24);
-    ctx.clip();
-    ctx.drawImage(logo, pad, 82, 92, 92);
-    ctx.restore();
-  } catch (e) {}
-
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "850 58px system-ui, sans-serif";
-  ctx.fillText("ez", pad + 116, 145);
-  const ezWidth = ctx.measureText("ez").width;
-  ctx.fillStyle = "#f7d97e";
-  ctx.fillText("Winner", pad + 116 + ezWidth, 145);
-  ctx.fillStyle = "#9a937f";
-  ctx.font = "750 25px system-ui, sans-serif";
-  ctx.fillText("MONTANTE · FUNTIKETS · BASKET-BALL", pad + 118, 184);
-
-  let y = 258;
+  let y = 132;
   ctx.fillStyle = "#e0b24a";
-  ctx.font = "850 34px system-ui, sans-serif";
-  ctx.fillText(ticketTitle(t).toUpperCase(), pad, y);
-  const status = LABELS[t.etat];
+  const imageTitle = ticketImageTitle(t, matches);
+  let titleSize = 34;
+  ctx.font = "850 " + titleSize + "px system-ui, sans-serif";
+  while (ctx.measureText(imageTitle).width > 650 && titleSize > 24) {
+    titleSize -= 2;
+    ctx.font = "850 " + titleSize + "px system-ui, sans-serif";
+  }
+  ctx.fillText(imageTitle, pad, y);
+  const status = "● " + LABELS[t.etat].toUpperCase();
   ctx.font = "850 30px system-ui, sans-serif";
   const statusW = ctx.measureText(status).width + 48;
   ctx.fillStyle = t.etat === "win" ? "#22c55e" : t.etat === "lose" ? "#ef4444" : "#e0b24a";
@@ -568,34 +562,15 @@ async function ticketImageBlob(t, matches) {
   }
   y += 150;
 
-  if (hasMoney) {
-    const gain = retour > 0 ? retour : mise * coteNum;
-    ctx.fillStyle = "rgba(255,255,255,.045)";
-    roundRectPath(ctx, pad, y, W - pad * 2, 104, 24);
-    ctx.fill();
-    ctx.fillStyle = "#9a937f";
-    ctx.font = "750 24px system-ui, sans-serif";
-    ctx.fillText("MISE", pad + 28, y + 38);
-    ctx.textAlign = "right";
-    ctx.fillText(t.etat === "win" ? "GAIN ENCAISSÉ" : t.etat === "lose" ? "MISE PERDUE" : "GAIN POTENTIEL", W - pad - 28, y + 38);
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "850 40px system-ui, sans-serif";
-    ctx.fillText(fmt(mise) + " G", pad + 28, y + 84);
-    ctx.fillStyle = "#f7d97e";
-    ctx.textAlign = "right";
-    ctx.fillText(fmt(t.etat === "lose" ? mise : gain) + " G", W - pad - 28, y + 84);
-    ctx.textAlign = "left";
-    y += 130;
-  }
-
+  ctx.strokeStyle = "rgba(255,255,255,.12)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(pad, y + 8);
+  ctx.lineTo(W - pad, y + 8);
+  ctx.stroke();
   ctx.fillStyle = "#9a937f";
-  ctx.font = "600 27px system-ui, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("dawells77.github.io/ezWinner", W / 2, y + 52);
-  ctx.font = "600 24px system-ui, sans-serif";
-  ctx.fillText("18+ · Aucun gain garanti · Joue avec modération", W / 2, y + 94);
-  ctx.textAlign = "left";
+  ctx.font = "600 30px system-ui, sans-serif";
+  ctx.fillText("À jouer sur Paryaj Lakay", pad, y + 62);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("image")), "image/png");
@@ -613,15 +588,13 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-async function shareTicketText(t, matches, button, original) {
-  const text = ticketText(t, matches);
-  if (navigator.share) {
-    await navigator.share({ title: "ezWinner", text });
-    return;
-  }
-  await navigator.clipboard.writeText(text);
-  button.textContent = "Texte copié ✓";
+async function copyShareCaption(t, button, original) {
+  const caption = shareCaption(t);
+  if (!caption) return false;
+  await navigator.clipboard.writeText(caption);
+  button.textContent = "Légende copiée ✓";
   setTimeout(() => { button.textContent = original; }, 2200);
+  return true;
 }
 
 async function shareTicket(t, matches, button) {
@@ -633,17 +606,25 @@ async function shareTicket(t, matches, button) {
     const filename = "ezwinner-" + current + (t.betcode ? "-" + t.betcode : "") + ".png";
     const file = new File([blob], filename, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ title: "ezWinner", text: ticketText(t, matches), files: [file] });
+      await navigator.share({ files: [file], text: shareCaption(t) });
     } else {
       downloadBlob(blob, filename);
       button.textContent = "Image téléchargée ✓";
+      try {
+        if (await copyShareCaption(t, button, original)) return;
+      } catch (e) {}
       setTimeout(() => { button.textContent = original; }, 2200);
-      try { await shareTicketText(t, matches, button, original); } catch (e) {}
     }
   } catch (e) {
     if (e && e.name === "AbortError") return;
-    try { await shareTicketText(t, matches, button, original); }
-    catch (e2) {
+    try {
+      const blob = await ticketImageBlob(t, matches);
+      downloadBlob(blob, "ezwinner-" + current + (t.betcode ? "-" + t.betcode : "") + ".png");
+      if (!(await copyShareCaption(t, button, original))) {
+        button.textContent = "Image téléchargée ✓";
+        setTimeout(() => { button.textContent = original; }, 2200);
+      }
+    } catch (e2) {
       button.textContent = "Partage impossible";
       setTimeout(() => { button.textContent = original; }, 2200);
     }
