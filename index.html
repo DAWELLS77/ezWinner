@@ -529,6 +529,51 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 .admin-tab.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}.admin-pane[hidden]{display:none}
 @media(max-width:430px){.admin-grid,.admin-actions{grid-template-columns:1fr}.admin-tabs{grid-template-columns:1fr 1fr}}
 
+/* Profil Premium type réseau social + badges fidélité */
+.profile-card{position:relative;overflow:hidden;border-color:rgba(248,220,134,.5);background:radial-gradient(circle at 92% 0,rgba(248,220,134,.22),transparent 38%),linear-gradient(160deg,rgba(227,184,79,.13),rgba(12,12,16,.98) 62%)}
+.profile-card[hidden]{display:none}
+.profile-top{display:flex;align-items:center;gap:14px}
+.profile-avatar{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#171006;font-size:25px;font-weight:950;letter-spacing:.02em;background:radial-gradient(circle at 30% 22%,#fff3bd,#e3b84f 48%,#8a6414);border:3px solid rgba(255,243,189,.9);box-shadow:0 0 0 4px rgba(227,184,79,.16),0 14px 30px rgba(0,0,0,.45);animation:profilePop .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes profilePop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.profile-id{min-width:0;flex:1}
+.profile-name{display:flex;align-items:center;gap:7px;color:#fff;font-size:21px;font-weight:950;line-height:1.15;overflow-wrap:anywhere}
+.profile-email{color:var(--mute);font-size:13.5px;margin-top:3px;overflow-wrap:anywhere}
+.verified-seal{flex:none;width:23px;height:23px;display:inline-grid;place-items:center;color:#171006;font-size:13px;font-weight:950;background:linear-gradient(160deg,#fff3bd,#e3b84f);clip-path:polygon(50% 0,61% 9%,74% 4%,79% 17%,92% 17%,91% 31%,100% 39%,93% 50%,100% 61%,91% 69%,92% 83%,79% 83%,74% 96%,61% 91%,50% 100%,39% 91%,26% 96%,21% 83%,8% 83%,9% 69%,0 61%,7% 50%,0 39%,9% 31%,8% 17%,21% 17%,26% 4%,39% 9%);animation:sealIn .5s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes sealIn{from{opacity:0;transform:scale(.4) rotate(-18deg)}to{opacity:1;transform:none}}
+.verified-seal.bronze{background:linear-gradient(160deg,#ffd2a8,#c47a3a 58%,#7c431c);color:#fff7ed}
+.verified-seal.silver{background:linear-gradient(160deg,#ffffff,#c8d0dc 58%,#7d8796);color:#111827}
+.verified-seal.gold{background:linear-gradient(160deg,#fff7c2,#f3c94f 55%,#a97808);color:#171006}
+.verified-seal.member{background:linear-gradient(160deg,#3a3a42,#17171d);color:var(--gold-hi);border:0}
+.profile-badge-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.profile-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid rgba(248,220,134,.42);background:rgba(227,184,79,.13);color:var(--gold-hi);font-size:12.5px;font-weight:950}
+.profile-badge.bronze{border-color:rgba(224,150,90,.65);background:rgba(164,94,42,.2);color:#ffc79b}
+.profile-badge.silver{border-color:rgba(210,220,235,.65);background:rgba(180,195,215,.16);color:#edf3fb}
+.profile-badge.gold{border-color:rgba(255,226,120,.9);background:linear-gradient(180deg,rgba(248,220,134,.32),rgba(227,184,79,.14));color:#ffe98f;box-shadow:0 8px 22px rgba(227,184,79,.16)}
+.profile-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.profile-meta div{border:1px solid rgba(227,184,79,.2);border-radius:15px;padding:11px;background:rgba(255,255,255,.025)}
+.profile-meta small{display:block;color:var(--mute);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.05em}
+.profile-meta b{display:block;color:#fff;font-size:14px;margin-top:4px;line-height:1.35}
+.profile-progress{margin-top:15px}
+.profile-progress-head{display:flex;justify-content:space-between;gap:10px;color:#e9e1ca;font-size:13px;font-weight:850;line-height:1.4}
+.profile-progress-head span:last-child{color:var(--gold-hi);white-space:nowrap}
+.profile-track{height:11px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.09);border:1px solid rgba(248,220,134,.22);margin-top:8px}
+.profile-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8a6414,var(--gold),#fff0a8);transition:width .7s cubic-bezier(.2,.9,.3,1)}
+.profile-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.profile-tier{text-align:center;border:1px solid rgba(255,255,255,.12);border-radius:15px;padding:10px 5px;color:var(--mute);background:rgba(255,255,255,.02);font-size:12px;font-weight:900}
+.profile-tier .verified-seal{width:27px;height:27px;font-size:14px;margin-bottom:5px}
+.profile-tier small{display:block;margin-top:3px;font-size:11px;font-weight:750}
+.profile-tier.unlocked{color:#fff;border-color:rgba(248,220,134,.55);background:rgba(227,184,79,.1)}
+.profile-tier.locked{opacity:.58;filter:saturate(.35)}
+.header-badge{flex:none;display:inline-grid;place-items:center;width:19px;height:19px;margin-left:5px;vertical-align:-3px;color:#171006;font-size:10.5px;font-weight:950;background:linear-gradient(160deg,#fff3bd,#e3b84f);clip-path:polygon(50% 0,61% 9%,74% 4%,79% 17%,92% 17%,91% 31%,100% 39%,93% 50%,100% 61%,91% 69%,92% 83%,79% 83%,74% 96%,61% 91%,50% 100%,39% 91%,26% 96%,21% 83%,8% 83%,9% 69%,0 61%,7% 50%,0 39%,9% 31%,8% 17%,21% 17%,26% 4%,39% 9%)}
+.header-badge[hidden]{display:none}
+.header-badge.bronze{background:linear-gradient(160deg,#ffd2a8,#c47a3a);color:#fff7ed}
+.header-badge.silver{background:linear-gradient(160deg,#fff,#aeb9c8);color:#111827}
+.header-badge.gold{background:linear-gradient(160deg,#fff7c2,#f3c94f);color:#171006}
+.menu-badge{margin-left:6px;padding:3px 8px;border-radius:999px;background:rgba(227,184,79,.16);border:1px solid rgba(248,220,134,.4);color:var(--gold-hi);font-size:11px;font-weight:950;white-space:nowrap}
+.menu-badge[hidden]{display:none}
+@media(max-width:430px){.profile-avatar{width:62px;height:62px;font-size:22px}.profile-name{font-size:19px}.profile-meta{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.profile-avatar,.verified-seal{animation:none!important}.profile-fill{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -536,7 +581,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   <div class="appbar-row">
     <a class="brand" href="#montante" aria-label="ezWinner — accueil">
       <img class="logo" src="logo.png" alt="" onload="this.dataset.ok=1" onerror="this.remove()">
-      <span class="brand-copy"><span class="brand-name">ez<b>Winner</b></span><span class="brand-sub">Montante · Analyse · Bankroll</span></span>
+      <span class="brand-copy"><span class="brand-name">ez<b>Winner</b><span id="headerPremiumBadge" class="header-badge" hidden aria-label="Badge Premium">✓</span></span><span class="brand-sub">Montante · Analyse · Bankroll</span></span>
     </a>
     <div class="app-actions">
       <button id="tkbar" type="button" aria-label="Ouvrir mon ticket">🎟️ 0</button>
@@ -551,7 +596,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique du modèle</b><small>Résultats mesurés, réussites et ratés</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium</b><small>Ticket exclusif, analyses, alertes et groupe privé</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium<span id="menuPremiumBadge" class="menu-badge" hidden></span></b><small>Ticket exclusif, analyses, alertes et groupe privé</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir ezWinner</b><small>Garder l’application gratuite et la faire grandir</small></span><span class="chev">›</span></button>
     <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>Verrouille l’agrandissement, l’app épouse ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
@@ -677,6 +722,31 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     </form>
     <button id="premiumLogout" class="premium-logout" type="button" hidden>Se déconnecter</button>
     <div id="premiumAuthMsg" class="premium-msg" aria-live="polite"></div>
+  </div>
+
+
+  <div id="premiumProfileCard" class="premium-card profile-card" hidden aria-live="polite">
+    <div class="profile-top">
+      <div id="profileAvatar" class="profile-avatar" aria-hidden="true">EZ</div>
+      <div class="profile-id">
+        <div class="profile-name"><span id="profileName">Membre ezWinner</span><span id="profileSeal" class="verified-seal member" aria-label="Badge membre">✓</span></div>
+        <div id="profileEmail" class="profile-email"></div>
+      </div>
+    </div>
+    <div class="profile-badge-line"><span id="profileBadge" class="profile-badge">Membre ezWinner</span><span id="profileCumul" class="profile-badge">0 jour Premium cumulé</span></div>
+    <div class="profile-meta">
+      <div><small>Premium</small><b id="profilePremiumUntil">Pas encore actif</b></div>
+      <div><small>Membre depuis</small><b id="profileMemberSince">—</b></div>
+    </div>
+    <div class="profile-progress">
+      <div class="profile-progress-head"><span id="profileProgressText">Prochain badge : Bronze à 1 mois cumulé</span><span id="profileProgressPct">0 %</span></div>
+      <div class="profile-track" role="progressbar" aria-label="Progression vers le prochain badge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="profileProgressTrack"><div id="profileProgressFill" class="profile-fill"></div></div>
+    </div>
+    <div class="profile-tiers" aria-label="Badges Premium">
+      <div id="profileTierBronze" class="profile-tier locked"><span class="verified-seal bronze">✓</span><br>Bronze<small>1 mois cumulé</small></div>
+      <div id="profileTierSilver" class="profile-tier locked"><span class="verified-seal silver">✓</span><br>Argent<small>2 mois cumulés</small></div>
+      <div id="profileTierGold" class="profile-tier locked"><span class="verified-seal gold">✓</span><br>Or<small>3 mois cumulés</small></div>
+    </div>
   </div>
 
   <div id="premiumAdminPanel" class="premium-card admin-panel" hidden>
@@ -1305,6 +1375,7 @@ const EZW_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GA4-LBN0lcvuDwrh4-kVbA_93Sg
 const EZW_SESSION_KEY = "ezwinner-supabase-session-v1";
 const EZW_DEVICE_KEY = "ezwinner-device-id-v1";
 let ezwSession = null, ezwUser = null, ezwSubscription = null, ezwPremiumActive = false, ezwIsAdmin = false;
+let ezwProfile = null, ezwSubscriptions = [];
 let ezwSelectedPlan = "1 semaine — 250 G";
 function ezwConfigured(){
   return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(EZW_SUPABASE_URL.trim()) &&
@@ -1376,6 +1447,87 @@ function ezwUpdateWhatsapp(){
     "Bonjour, je soutiens ezWinner avec Premium : "+ezwSelectedPlan+".\nNom : "+name+
     "\nEmail du compte : "+email+"\nJe joins la capture du message de paiement Natcash.");
 }
+
+const EZW_BADGE_TIERS=[
+  {key:"bronze",label:"Bronze",days:30,icon:"🥉"},
+  {key:"silver",label:"Argent",days:60,icon:"🥈"},
+  {key:"gold",label:"Or",days:90,icon:"🥇"}
+];
+function ezwPremiumCumulDays(subs){
+  return (subs||[]).reduce((total,s)=>{
+    if(!s || s.status!=="active") return total;
+    const start=new Date(s.starts_at).getTime(), end=new Date(s.ends_at).getTime();
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start) return total;
+    return total+(end-start)/86400000;
+  },0);
+}
+function ezwBadgeForDays(days,active){
+  let current=null;
+  EZW_BADGE_TIERS.forEach(t=>{ if(days>=t.days) current=t; });
+  if(current) return {...current,name:"Badge "+current.label};
+  return active
+    ? {key:"premium",label:"Premium",days:0,icon:"👑",name:"Membre Premium"}
+    : {key:"member",label:"Membre",days:0,icon:"👤",name:"Membre ezWinner"};
+}
+function ezwProfileDisplayName(){
+  const meta=(ezwUser && ezwUser.user_metadata)||{};
+  const raw=(ezwProfile && ezwProfile.display_name)||meta.display_name||meta.name||"";
+  if(String(raw).trim()) return String(raw).trim();
+  const email=(ezwUser && ezwUser.email)||"";
+  return email ? email.split("@")[0] : "Membre ezWinner";
+}
+function ezwInitials(name){
+  const parts=String(name||"EZ").trim().split(/[\s._-]+/).filter(Boolean);
+  return ((parts[0]||"E")[0]+((parts[1]||"")[0]||"")).toUpperCase();
+}
+function ezwRenderProfile(){
+  const card=$("premiumProfileCard"), headerBadge=$("headerPremiumBadge"), menuBadge=$("menuPremiumBadge");
+  if(!ezwUser){
+    if(card) card.hidden=true;
+    if(headerBadge) headerBadge.hidden=true;
+    if(menuBadge) menuBadge.hidden=true;
+    return;
+  }
+  const days=ezwPremiumCumulDays(ezwSubscriptions);
+  const badge=ezwBadgeForDays(days,ezwPremiumActive);
+  const next=EZW_BADGE_TIERS.find(t=>days<t.days)||null;
+  const prevDays=badge.days||0;
+  const pct=next ? Math.max(0,Math.min(100,Math.round(((days-prevDays)/(next.days-prevDays))*100))) : 100;
+  const name=ezwProfileDisplayName();
+  if(card) card.hidden=false;
+  if($("profileAvatar")) $("profileAvatar").textContent=ezwInitials(name);
+  if($("profileName")) $("profileName").textContent=name;
+  if($("profileEmail")) $("profileEmail").textContent=(ezwUser.email||"")+(ezwIsAdmin?" · Admin":"");
+  const seal=$("profileSeal");
+  if(seal){ seal.className="verified-seal "+badge.key; seal.setAttribute("aria-label",badge.name); seal.title=badge.name; }
+  const badgeEl=$("profileBadge");
+  if(badgeEl){ badgeEl.className="profile-badge "+badge.key; badgeEl.textContent=badge.icon+" "+badge.name; }
+  const roundedDays=Math.round(days);
+  if($("profileCumul")) $("profileCumul").textContent=roundedDays+" jour"+(roundedDays>1?"s":"")+" Premium cumulé"+(roundedDays>1?"s":"");
+  if($("profilePremiumUntil")) $("profilePremiumUntil").textContent=ezwPremiumActive
+    ? "Actif jusqu’au "+ezwFmtDate(ezwSubscription && ezwSubscription.ends_at)
+    : (ezwSubscription ? "Expiré le "+ezwFmtDate(ezwSubscription.ends_at) : "Pas encore actif");
+  const since=(ezwProfile && ezwProfile.created_at)||ezwUser.created_at;
+  if($("profileMemberSince")) $("profileMemberSince").textContent=since?ezwFmtDate(since):"—";
+  if($("profileProgressText")) $("profileProgressText").textContent=next
+    ? "Plus que "+Math.max(1,Math.ceil(next.days-days))+" jour(s) cumulé(s) pour le badge "+next.label
+    : "Badge Or débloqué — niveau maximum 👑";
+  if($("profileProgressPct")) $("profileProgressPct").textContent=pct+" %";
+  if($("profileProgressFill")) $("profileProgressFill").style.width=pct+"%";
+  const track=$("profileProgressTrack"); if(track) track.setAttribute("aria-valuenow",String(pct));
+  [["profileTierBronze",30],["profileTierSilver",60],["profileTierGold",90]].forEach(([id,need])=>{
+    const tier=$(id); if(!tier) return;
+    tier.classList.toggle("unlocked",days>=need);
+    tier.classList.toggle("locked",days<need);
+  });
+  if(headerBadge){
+    headerBadge.hidden=false;
+    headerBadge.className="header-badge "+badge.key;
+    headerBadge.title=badge.name;
+    headerBadge.setAttribute("aria-label",badge.name);
+  }
+  if(menuBadge){ menuBadge.hidden=false; menuBadge.textContent=badge.icon+" "+badge.label; }
+}
 function ezwRenderAccount(){
   const form=$("premiumAuthForm"), logout=$("premiumLogout"), text=$("premiumAccountText"), hero=$("premiumHeroStatus");
   if(!ezwConfigured()){
@@ -1410,6 +1562,7 @@ function ezwRenderAccount(){
     ? "Ton abonnement est actif : le contenu Premium ci-dessous vient du serveur."
     : ezwIsAdmin ? "Compte admin : tu peux publier et prévisualiser le contenu Premium ci-dessous."
     : "Contenu réservé aux comptes Premium actifs. Le serveur vérifie ton abonnement avant d’envoyer les tickets et analyses.";
+  ezwRenderProfile();
   ezwUpdateWhatsapp();
 }
 function ezwItem(title, lines){
@@ -1455,16 +1608,18 @@ async function ezwLoadPremiumContent(){
   }
 }
 async function ezwLoadAccount(){
-  ezwUser=null; ezwSubscription=null; ezwPremiumActive=false; ezwIsAdmin=false;
+  ezwUser=null; ezwSubscription=null; ezwPremiumActive=false; ezwIsAdmin=false; ezwProfile=null; ezwSubscriptions=[];
   if(!ezwConfigured()){ ezwRenderAccount(); return; }
   if(!(await ezwEnsureSession())){ ezwRenderAccount(); return; }
   try{
     ezwUser=await ezwFetch("/auth/v1/user");
     try{
-      const profiles=await ezwFetch("/rest/v1/profiles?select=role&id=eq."+encodeURIComponent(ezwUser.id)+"&limit=1");
-      ezwIsAdmin=!!(profiles && profiles[0] && profiles[0].role==="admin");
-    }catch(profileErr){ ezwIsAdmin=false; }
-    const subs=await ezwFetch("/rest/v1/premium_subscriptions?select=*&order=ends_at.desc&limit=5");
+      const profiles=await ezwFetch("/rest/v1/profiles?select=role,display_name,created_at&id=eq."+encodeURIComponent(ezwUser.id)+"&limit=1");
+      ezwProfile=(profiles && profiles[0])||null;
+      ezwIsAdmin=!!(ezwProfile && ezwProfile.role==="admin");
+    }catch(profileErr){ ezwIsAdmin=false; ezwProfile=null; }
+    const subs=await ezwFetch("/rest/v1/premium_subscriptions?select=*&user_id=eq."+encodeURIComponent(ezwUser.id)+"&order=ends_at.desc&limit=200");
+    ezwSubscriptions=subs||[];
     const now=Date.now();
     ezwSubscription=(subs||[]).find(s=>s.status==="active" && new Date(s.starts_at).getTime()<=now && new Date(s.ends_at).getTime()>now) || (subs||[])[0] || null;
     ezwPremiumActive=!!(ezwSubscription && ezwSubscription.status==="active" &&
@@ -1477,7 +1632,7 @@ async function ezwLoadAccount(){
       const promo=$("premiumPromo"); if(promo) promo.hidden=true;
     }
   }catch(e){
-    ezwSaveSession(null); ezwUser=null; ezwIsAdmin=false;
+    ezwSaveSession(null); ezwUser=null; ezwIsAdmin=false; ezwProfile=null; ezwSubscriptions=[];
     ezwMsg("Session expirée ou serveur indisponible. Reconnecte-toi.");
   }
   ezwRenderAccount();
@@ -1520,7 +1675,7 @@ if(premiumSignup) premiumSignup.onclick=async()=>{
 const premiumLogout=$("premiumLogout");
 if(premiumLogout) premiumLogout.onclick=async()=>{
   try{ await ezwFetch("/auth/v1/logout",{method:"POST",body:"{}"}); }catch(e){}
-  ezwSaveSession(null); ezwUser=null; ezwSubscription=null; ezwPremiumActive=false; ezwIsAdmin=false;
+  ezwSaveSession(null); ezwUser=null; ezwSubscription=null; ezwPremiumActive=false; ezwIsAdmin=false; ezwProfile=null; ezwSubscriptions=[];
   ezwMsg("Déconnecté."); ezwRenderAccount(); await ezwLoadPremiumContent();
 };
 const premiumNatcashCopy=$("premiumNatcashCopy");
