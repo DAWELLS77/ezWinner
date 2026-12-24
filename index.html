@@ -526,6 +526,15 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 .admin-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}.admin-tab{min-height:46px;border:1px solid rgba(248,220,134,.32);border-radius:12px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:900;cursor:pointer;padding:7px 4px}
 .admin-tab.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}.admin-pane[hidden]{display:none}
 @media(max-width:430px){.admin-grid,.admin-actions{grid-template-columns:1fr}.admin-tabs{grid-template-columns:1fr 1fr}}
+.admin-match-builder{display:grid;gap:10px}.admin-match-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:#fff;font-weight:950}.admin-match-head small{color:var(--mute);font-weight:700;text-align:right}
+.admin-match-list{display:grid;gap:10px}.admin-match-card{border:1px solid rgba(248,220,134,.38);border-radius:18px;padding:13px;background:linear-gradient(160deg,rgba(227,184,79,.12),rgba(255,255,255,.02));animation:premiumIn .3s ease both}
+.admin-match-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.admin-match-top b{color:var(--gold-hi);font-size:15px}
+.admin-match-tools{display:flex;gap:6px}.admin-match-tools button{min-height:38px;border:1px solid rgba(248,220,134,.35);border-radius:10px;background:rgba(0,0,0,.28);color:#fff;font:inherit;font-size:12.5px;font-weight:900;padding:6px 9px;cursor:pointer}
+.admin-match-tools button:disabled{opacity:.4;cursor:not-allowed}.admin-match-vs{display:grid;place-items:center;color:var(--gold-hi);font-weight:950;font-size:12px;letter-spacing:.08em}
+.admin-match-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}.admin-match-custom[hidden]{display:none!important}
+.admin-add-match{width:100%;border-style:dashed!important}.admin-ticket-summary{border:1px solid rgba(248,220,134,.35);border-radius:14px;padding:11px 13px;background:rgba(227,184,79,.09);color:#fff;font-weight:900;line-height:1.45}
+@media(max-width:430px){.admin-match-teams{grid-template-columns:1fr}.admin-match-vs{display:none}.admin-match-head{align-items:flex-start;flex-direction:column;gap:2px}.admin-match-head small{text-align:left}}
+@media(prefers-reduced-motion:reduce){.admin-match-card{animation:none!important}}
 
 /* Profil Premium type réseau social + badges fidélité */
 .profile-card{position:relative;overflow:hidden;border-color:rgba(248,220,134,.5);background:radial-gradient(circle at 92% 0,rgba(248,220,134,.22),transparent 38%),linear-gradient(160deg,rgba(227,184,79,.13),rgba(12,12,16,.98) 62%)}
@@ -925,12 +934,17 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
         <label>Statut<select id="adminTicketStatus"><option value="en_cours">En cours</option><option value="gagne">Gagné</option><option value="perdu">Perdu</option><option value="annule">Annulé</option></select></label>
       </div>
       <label>Titre / palier<input id="adminTicketTitle" required placeholder="Ex. Palier 5, Funtiket du samedi…"></label>
-      <label>Jambes — une par ligne<textarea id="adminTicketLegs" required placeholder="13:00 | Ceramica – Al Ahly | X2 | 1.13&#10;20:00 | Boston – Portland | V1 | 1.22&#10;Format : heure Haïti | match | pick | cote | score (optionnel)"></textarea></label>
+      <div class="admin-match-builder">
+        <div class="admin-match-head"><span>⚽ Matchs du ticket</span><small>Heure d’Haïti · choix pré-enregistrés</small></div>
+        <div id="adminTicketMatches" class="admin-match-list"></div>
+        <button id="adminAddMatch" class="admin-btn secondary admin-add-match" type="button">+ Ajouter un match</button>
+        <div id="adminTicketAutoSummary" class="admin-ticket-summary" aria-live="polite">Ajoute un match pour calculer la cote totale.</div>
+      </div>
       <div class="admin-grid">
         <label>Betcode<input id="adminTicketBetcode" autocomplete="off" placeholder="Optionnel"></label>
-        <label>Cote totale<input id="adminTicketOdds" type="number" min="1.01" step="0.01" placeholder="Ex. 2.50"></label>
+        <label>Cote totale (auto)<input id="adminTicketOdds" type="number" min="1.01" step="0.01" placeholder="Calculée depuis les matchs" readonly></label>
         <label>Mise (G)<input id="adminTicketStake" type="number" min="0" step="1" placeholder="Optionnel"></label>
-        <label>Retour (G)<input id="adminTicketReturn" type="number" min="0" step="1" placeholder="Auto si vide"></label>
+        <label>Retour (G, auto)<input id="adminTicketReturn" type="number" min="0" step="1" placeholder="Mise × cote totale" readonly></label>
         <label>Premier coup d’envoi (Haïti)<input id="adminTicketKickoff" type="datetime-local"></label>
         <label>Résultat<input id="adminTicketResult" placeholder="Ex. 2-1, gagné, perdu…"></label>
       </div>
@@ -991,7 +1005,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <div class="premium-services">
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🔥</span><h4>Funtikets en avance</h4><p>Reçois les Funtikets avant leur publication gratuite, avec l’heure de sortie annoncée.</p><span class="tag">Premium requis</span></article>
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">👑</span><h4>Ticket Premium du jour</h4><p>Un combiné exclusif réservé aux membres, séparé des tickets gratuits.</p><span class="tag">Premium requis</span></article>
-      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🧠</span><h4>Analyse de chaque jambe</h4><p>Forme, absences, risque et niveau de confiance expliqués simplement pour chaque sélection.</p><span class="tag">Premium requis</span></article>
+      <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🧠</span><h4>Analyse de chaque sélection</h4><p>Forme, absences, risque et niveau de confiance expliqués simplement pour chaque sélection.</p><span class="tag">Premium requis</span></article>
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🚨</span><h4>Alertes compositions</h4><p>Si un joueur clé est absent, le ticket peut être modifié ou annulé avant le coup d’envoi.</p><span class="tag">Premium requis</span></article>
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🏀</span><h4>Basket-ball Premium</h4><p>Handicaps, mi-temps et analyses basket réservés aux membres.</p><span class="tag">Premium requis</span></article>
       <article class="premium-service"><span class="lock" aria-label="Verrouillé">🔒</span><span class="ico">🧾</span><h4>Historique transparent</h4><p>Réussite par section, série en cours, gains et pertes suivis sans cacher les ratés.</p><span class="tag">Premium requis</span></article>
@@ -1060,7 +1074,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <div class="premium-promo-benefits">
       <div class="premium-promo-benefit"><span class="ico">🔥</span>Funtikets en avance</div>
       <div class="premium-promo-benefit"><span class="ico">🎟️</span>Ticket exclusif</div>
-      <div class="premium-promo-benefit"><span class="ico">🔍</span>Analyses par jambe</div>
+      <div class="premium-promo-benefit"><span class="ico">🔍</span>Analyses par sélection</div>
       <div class="premium-promo-benefit"><span class="ico">💬</span>Groupe WhatsApp</div>
     </div>
     <div class="premium-promo-prices">
@@ -2211,7 +2225,7 @@ document.querySelectorAll("[data-admin-tab]").forEach(btn=>{
   };
 });
 async function ezwAdminPublish(path,payload,label,form){
-  if(!ezwIsAdmin){ ezwAdminPublishSay("Compte admin requis."); return; }
+  if(!ezwIsAdmin){ ezwAdminPublishSay("Compte admin requis."); return false; }
   ezwAdminPublishSay("Publication…");
   try{
     await ezwFetch(path,{method:"POST",headers:{"Prefer":path.includes("on_conflict") ? "resolution=merge-duplicates,return=representation" : "return=representation"},body:JSON.stringify(payload)});
@@ -2221,41 +2235,170 @@ async function ezwAdminPublish(path,payload,label,form){
     if(typeof load==="function") await load();
     Object.keys(SHEET_SECTIONS).forEach(k=>{ sheetState[k].loaded=false; });
     if(typeof ezwAdminLoadTickets==="function") await ezwAdminLoadTickets();
-  }catch(err){ ezwAdminPublishSay(err.message||"Publication impossible."); }
+    return true;
+  }catch(err){ ezwAdminPublishSay(err.message||"Publication impossible."); return false; }
 }
 const adminTicketForm=$("adminTicketForm");
-function ezwAdminParseLegs(raw){
-  return String(raw||"").split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>{
-    const parts=line.split("|").map(x=>x.trim());
-    if(parts.length>=3) return {time:parts[0],match:parts[1],pick:parts[2],odds:parts[3]?Number(String(parts[3]).replace(",",".")):null,score:parts[4]||""};
-    return {time:"",match:parts[0]||"",pick:parts[1]||"",odds:null,score:""};
-  }).filter(l=>l.match);
+const EZW_PICK_GROUPS=[
+  ["Résultat du match",[["V1","V1 — Victoire domicile"],["X","X — Match nul"],["V2","V2 — Victoire extérieur"]]],
+  ["Double chance",[["1X","1X — Domicile ou nul"],["X2","X2 — Nul ou extérieur"],["12","12 — Pas de match nul"]]],
+  ["Buts / points",[["Plus de 0.5 but","Plus de 0.5 but"],["Plus de 1.5 but","Plus de 1.5 but"],["Plus de 2.5 buts","Plus de 2.5 buts"],["Plus de 3.5 buts","Plus de 3.5 buts"],["Moins de 2.5 buts","Moins de 2.5 buts"],["Moins de 3.5 buts","Moins de 3.5 buts"],["BTTS Oui","Les deux équipes marquent — Oui"],["BTTS Non","Les deux équipes marquent — Non"]]],
+  ["Handicaps",[["Handicap domicile +0.5","Handicap domicile +0.5"],["Handicap domicile +1.5","Handicap domicile +1.5"],["Handicap domicile +2.5","Handicap domicile +2.5"],["Handicap domicile +3.5","Handicap domicile +3.5"],["Handicap domicile +4.5","Handicap domicile +4.5"],["Handicap domicile +5.5","Handicap domicile +5.5"],["Handicap domicile +6.5","Handicap domicile +6.5"],["Handicap domicile -0.5","Handicap domicile -0.5"],["Handicap domicile -1.5","Handicap domicile -1.5"],["Handicap extérieur +0.5","Handicap extérieur +0.5"],["Handicap extérieur +1.5","Handicap extérieur +1.5"],["Handicap extérieur +2.5","Handicap extérieur +2.5"],["Handicap extérieur +3.5","Handicap extérieur +3.5"],["Handicap extérieur +4.5","Handicap extérieur +4.5"],["Handicap extérieur +5.5","Handicap extérieur +5.5"],["Handicap extérieur +6.5","Handicap extérieur +6.5"],["Handicap extérieur -0.5","Handicap extérieur -0.5"],["Handicap extérieur -1.5","Handicap extérieur -1.5"]]],
+  ["Mi-temps",[["Mi-temps V1","Mi-temps — V1"],["Mi-temps X","Mi-temps — X"],["Mi-temps V2","Mi-temps — V2"],["Mi-temps 1X","Mi-temps — 1X"],["Mi-temps X2","Mi-temps — X2"],["Mi-temps handicap domicile +2.5","Mi-temps — Handicap domicile +2.5"],["Mi-temps handicap domicile +3.5","Mi-temps — Handicap domicile +3.5"],["Mi-temps handicap domicile +4.5","Mi-temps — Handicap domicile +4.5"],["Mi-temps handicap extérieur +2.5","Mi-temps — Handicap extérieur +2.5"],["Mi-temps handicap extérieur +3.5","Mi-temps — Handicap extérieur +3.5"],["Mi-temps handicap extérieur +4.5","Mi-temps — Handicap extérieur +4.5"]]],
+  ["Autre",[["__custom","✏️ Sélection personnalisée…"]]]
+];
+function ezwAdminMatchLabel(home,away){ return [String(home||"").trim(),String(away||"").trim()].filter(Boolean).join(" – "); }
+function ezwAdminNormalizeMatch(raw){
+  const o=raw&&typeof raw==="object"?raw:{};
+  const home=String(o.home||"").trim(), away=String(o.away||"").trim();
+  const odds=o.odds===""||o.odds==null?null:Number(String(o.odds).replace(",","."));
+  return {time:String(o.time||"").trim(),home,away,match:ezwAdminMatchLabel(home,away)||String(o.match||"").trim(),
+    pick:String(o.pick||"").trim(),odds:Number.isFinite(odds)&&odds>1?Math.round(odds*100)/100:null,score:String(o.score||"").trim()};
 }
+function ezwAdminTicketTotals(matches,stake){
+  const list=(Array.isArray(matches)?matches:[]).map(ezwAdminNormalizeMatch);
+  const complete=list.length>0&&list.every(m=>m.home&&m.away&&m.pick&&m.odds);
+  const odds=complete?Math.round(list.reduce((total,m)=>total*m.odds,1)*100)/100:null;
+  const mise=stake===""||stake==null?null:Number(stake);
+  const retour=odds&&Number.isFinite(mise)&&mise>0?Math.round(odds*mise*100)/100:null;
+  return {count:list.length,complete,odds,return:retour};
+}
+function ezwAdminPickOptionsHtml(){
+  return '<option value="">Choisir la sélection…</option>'+EZW_PICK_GROUPS.map(([group,options])=>
+    '<optgroup label="'+group+'">'+options.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join("")+"</optgroup>").join("");
+}
+function ezwAdminMatchCard(values){
+  const card=document.createElement("article"); card.className="admin-match-card";
+  card.innerHTML='<div class="admin-match-top"><b class="admin-match-title">Match</b><div class="admin-match-tools">'+
+    '<button type="button" data-match-action="duplicate">⧉ Dupliquer</button>'+
+    '<button type="button" data-match-action="delete">🗑️ Supprimer</button></div></div>'+
+    '<div class="admin-grid">'+
+    '<label>Heure (Haïti)<input data-match-field="time" type="time"></label>'+
+    '<label>Cote<input data-match-field="odds" type="number" min="1.01" step="0.01" inputmode="decimal" placeholder="Ex. 1.35"></label></div>'+
+    '<div class="admin-match-teams">'+
+    '<label>Équipe domicile<input data-match-field="home" type="text" autocomplete="off" placeholder="Ex. Ceramica"></label>'+
+    '<span class="admin-match-vs">VS</span>'+
+    '<label>Équipe extérieur<input data-match-field="away" type="text" autocomplete="off" placeholder="Ex. Al Ahly"></label></div>'+
+    '<label style="margin-top:10px">Sélection<select data-match-field="pick">'+ezwAdminPickOptionsHtml()+'</select></label>'+
+    '<label class="admin-match-custom" hidden style="margin-top:10px">Sélection personnalisée<input data-match-field="customPick" type="text" autocomplete="off" placeholder="Écris ta sélection"></label>'+
+    '<label style="margin-top:10px">Score (optionnel)<input data-match-field="score" type="text" autocomplete="off" placeholder="Ex. 2-1"></label>';
+  const v=ezwAdminNormalizeMatch(values||{});
+  const set=(field,value)=>{ const input=card.querySelector('[data-match-field="'+field+'"]'); if(input) input.value=value||""; };
+  set("time",v.time); set("home",v.home); set("away",v.away); set("odds",v.odds||""); set("score",v.score);
+  const known=EZW_PICK_GROUPS.some(([,options])=>options.some(([value])=>value===v.pick));
+  if(v.pick&&known) set("pick",v.pick);
+  else if(v.pick){ set("pick","__custom"); set("customPick",v.pick); }
+  ezwAdminSyncCustomPick(card);
+  return card;
+}
+function ezwAdminSyncCustomPick(card){
+  const pick=card.querySelector('[data-match-field="pick"]'), custom=card.querySelector(".admin-match-custom");
+  if(pick&&custom) custom.hidden=pick.value!=="__custom";
+}
+function ezwAdminReadMatchCard(card){
+  const get=field=>{ const input=card.querySelector('[data-match-field="'+field+'"]'); return input?input.value.trim():""; };
+  return ezwAdminNormalizeMatch({time:get("time"),home:get("home"),away:get("away"),
+    pick:get("pick")==="__custom"?get("customPick"):get("pick"),odds:get("odds"),score:get("score")});
+}
+function ezwAdminReadMatches(){
+  const box=$("adminTicketMatches"); if(!box) return [];
+  return Array.from(box.querySelectorAll(".admin-match-card")).map(ezwAdminReadMatchCard);
+}
+function ezwAdminRefreshMatches(){
+  const box=$("adminTicketMatches"); if(!box) return;
+  const cards=Array.from(box.querySelectorAll(".admin-match-card"));
+  cards.forEach((card,i)=>{
+    card.querySelector(".admin-match-title").textContent="⚽ Match "+(i+1);
+    card.querySelector('[data-match-action="delete"]').disabled=cards.length<=1;
+    card.querySelector('[data-match-action="duplicate"]').disabled=cards.length>=20;
+    ezwAdminSyncCustomPick(card);
+  });
+  const add=$("adminAddMatch"); if(add) add.disabled=cards.length>=20;
+  const matches=ezwAdminReadMatches(), stake=ezwAdminNum("adminTicketStake");
+  const totals=ezwAdminTicketTotals(matches,stake);
+  const oddsInput=$("adminTicketOdds"), returnInput=$("adminTicketReturn"), summary=$("adminTicketAutoSummary");
+  if(oddsInput) oddsInput.value=totals.odds?totals.odds.toFixed(2):"";
+  if(returnInput) returnInput.value=totals.return==null?"":totals.return;
+  if(summary){
+    summary.textContent=totals.complete
+      ? totals.count+" match"+(totals.count>1?"s":"")+" · Cote totale "+totals.odds.toFixed(2)+(totals.return==null?" · Ajoute la mise pour le retour":" · Retour "+totals.return+" G")
+      : "Complète chaque match : équipes, sélection et cote. La cote totale se calcule toute seule.";
+  }
+  const date=ezwAdminVal("adminTicketDate"), kickoff=$("adminTicketKickoff");
+  const firstTime=matches.map(m=>m.time).filter(Boolean).sort()[0];
+  if(kickoff&&date&&firstTime&&(!kickoff.value||kickoff.dataset.auto==="1")){
+    kickoff.value=date+"T"+firstTime; kickoff.dataset.auto="1";
+  }
+}
+function ezwAdminAddMatch(values,afterCard){
+  const box=$("adminTicketMatches"); if(!box||box.children.length>=20) return null;
+  const card=ezwAdminMatchCard(values);
+  if(afterCard&&afterCard.parentNode===box) afterCard.after(card); else box.appendChild(card);
+  ezwAdminRefreshMatches();
+  return card;
+}
+function ezwAdminResetMatches(){
+  const box=$("adminTicketMatches"); if(!box) return;
+  box.innerHTML=""; ezwAdminAddMatch();
+}
+const adminTicketMatches=$("adminTicketMatches");
+if(adminTicketMatches){
+  adminTicketMatches.addEventListener("input",ezwAdminRefreshMatches);
+  adminTicketMatches.addEventListener("change",ezwAdminRefreshMatches);
+  adminTicketMatches.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-match-action]"); if(!btn) return;
+    const card=btn.closest(".admin-match-card"); if(!card) return;
+    if(btn.dataset.matchAction==="duplicate"){
+      const copy=ezwAdminAddMatch(ezwAdminReadMatchCard(card),card);
+      if(copy) copy.querySelector('[data-match-field="home"]').focus();
+    }else if(btn.dataset.matchAction==="delete"&&adminTicketMatches.children.length>1){
+      card.remove(); ezwAdminRefreshMatches();
+    }
+  });
+  ezwAdminResetMatches();
+}
+const adminAddMatch=$("adminAddMatch");
+if(adminAddMatch) adminAddMatch.onclick=()=>{
+  const card=ezwAdminAddMatch();
+  if(card) card.querySelector('[data-match-field="home"]').focus();
+};
+["adminTicketStake","adminTicketDate"].forEach(id=>{ const input=$(id); if(input) input.addEventListener("input",ezwAdminRefreshMatches); });
+const adminTicketKickoffInput=$("adminTicketKickoff");
+if(adminTicketKickoffInput) adminTicketKickoffInput.addEventListener("input",()=>{ adminTicketKickoffInput.dataset.auto=""; });
 function ezwAdminSyncTicketVisibility(){
   const sec=$("adminTicketSection"), vis=$("adminTicketVisibility");
   if(sec&&vis) vis.value=sec.value==="premium"?"premium":"free";
   const d=$("adminTicketDate");
   if(d&&!d.value) d.value=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Port-au-Prince",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  if(typeof ezwAdminRefreshMatches==="function") ezwAdminRefreshMatches();
 }
 const adminTicketSection=$("adminTicketSection");
 if(adminTicketSection) adminTicketSection.addEventListener("change",ezwAdminSyncTicketVisibility);
 ezwAdminSyncTicketVisibility();
 if(adminTicketForm) adminTicketForm.onsubmit=e=>{
   e.preventDefault();
+  const matches=ezwAdminReadMatches();
+  const stake=ezwAdminNum("adminTicketStake");
+  const totals=ezwAdminTicketTotals(matches,stake);
+  if(!totals.complete){
+    ezwAdminPublishSay("Complète chaque match : équipe domicile, équipe extérieur, sélection et cote.");
+    const firstIncomplete=Array.from(document.querySelectorAll(".admin-match-card")).find(card=>{
+      const m=ezwAdminReadMatchCard(card); return !(m.home&&m.away&&m.pick&&m.odds);
+    });
+    if(firstIncomplete) firstIncomplete.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
   const section=ezwAdminVal("adminTicketSection");
-  const odds=ezwAdminNum("adminTicketOdds"), stake=ezwAdminNum("adminTicketStake");
-  let ret=ezwAdminNum("adminTicketReturn");
-  if(ret==null&&odds&&stake) ret=Math.round(odds*stake*100)/100;
   const id=section+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
   ezwAdminPublish("/rest/v1/premium_tickets",{
     id,section,title:ezwAdminVal("adminTicketTitle"),palier:ezwAdminVal("adminTicketTitle"),
-    ticket_date:ezwAdminVal("adminTicketDate")||null,legs:ezwAdminParseLegs(ezwAdminVal("adminTicketLegs")),
-    betcode:ezwAdminVal("adminTicketBetcode")||null,odds,
-    suggested_stake_g:stake,stake_g:stake,return_g:ret,
+    ticket_date:ezwAdminVal("adminTicketDate")||null,legs:matches,
+    betcode:ezwAdminVal("adminTicketBetcode")||null,odds:totals.odds,
+    suggested_stake_g:stake,stake_g:stake,return_g:totals.return,
     kickoff_at:ezwAdminDate("adminTicketKickoff"),status:ezwAdminVal("adminTicketStatus"),
     result:ezwAdminVal("adminTicketResult")||null,notes:ezwAdminVal("adminTicketNotes")||null,
     visibility:ezwAdminVal("adminTicketVisibility"),published_at:new Date().toISOString()
-  },"Ticket",adminTicketForm).then(()=>ezwAdminSyncTicketVisibility());
+  },"Ticket",adminTicketForm).then(ok=>{ if(ok) ezwAdminResetMatches(); ezwAdminSyncTicketVisibility(); });
 };
 async function ezwAdminLoadTickets(){
   const box=$("adminTicketsList"); if(!box||!ezwIsAdmin) return;
