@@ -850,7 +850,7 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
     </a>
     <div class="app-actions">
       <button id="headerProfileBtn" class="header-profile-btn" type="button" hidden aria-label="Mon profil Premium"><span id="headerProfileAvatar" class="header-avatar" hidden aria-hidden="true">EZ</span></button>
-      <button id="headerEMoney" class="emoney-chip" type="button" hidden aria-label="Mon solde eMoney">Ə 0</button>
+      <button id="headerEMoney" class="emoney-chip" type="button" hidden aria-label="Mon solde eMoney">£ 0</button>
       <button id="notifBtn" class="notif-btn" type="button" aria-label="Notifications">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
       <button id="tkbar" type="button" aria-label="Ouvrir mon ticket">🎟️ 0</button>
       <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mainMenu">☰ Menu</button>
@@ -1035,7 +1035,7 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
       <div id="profileTierSilver" class="profile-tier locked"><span class="verified-seal silver">✓</span><br>Argent<small>2 mois cumulés</small></div>
       <div id="profileTierGold" class="profile-tier locked"><span class="verified-seal gold">✓</span><br>Or<small>3 mois cumulés</small></div>
     </div>
-    <div class="emoney-balance"><div><small>Solde eMoney (crédits fictifs)</small><b id="profileEMoney">Ə —</b></div><span aria-hidden="true" style="font-size:30px">🪙</span></div>
+    <div class="emoney-balance"><div><small>Solde eMoney (crédits fictifs)</small><b id="profileEMoney">£ —</b></div><span aria-hidden="true" style="font-size:30px">🪙</span></div>
     <div id="profileAdminActions" class="profile-admin-actions" hidden>
       <button id="profileCreateTicket" type="button">🚀 Création de tickets</button>
       <button id="profileOpenAdmin" type="button">🛠️ Panneau admin</button>
@@ -1232,10 +1232,10 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
     <h3>👑 Zone Premium</h3>
     <p>Ici, ce n’est pas la partie gratuite : tickets en avance, analyses, alertes et eMoney bonus. Un ticket marqué <b>« Disponible pour tous »</b> est libre ; <b>« Réservé aux abonnés »</b> reste Premium jusqu’à sa libération.</p>
     <div class="emoney-tiers">
-      <div><b>Ə 1 000</b><small>Compte gratuit créé</small></div>
-      <div><b>Ə 5 000</b><small>Badge Bronze</small></div>
-      <div><b>Ə 10 000</b><small>Badge Argent</small></div>
-      <div><b>Ə 50 000</b><small>Badge Or</small></div>
+      <div><b>£ 1 000</b><small>Compte gratuit créé</small></div>
+      <div><b>£ 5 000</b><small>Badge Bronze</small></div>
+      <div><b>£ 10 000</b><small>Badge Argent</small></div>
+      <div><b>£ 50 000</b><small>Badge Or</small></div>
     </div>
     <p style="margin-top:10px">eMoney = crédits fictifs, gardés même après la fin de l’abonnement. Aucune valeur réelle, aucun retrait.</p>
   </div>
@@ -1312,7 +1312,7 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
     <h3><span id="publicProfileName">Membre</span> <span id="publicProfileSeal" class="verified-seal member">✓</span></h3>
     <div id="publicProfileBadge" class="profile-badge">Membre ezWinner</div>
     <div class="public-profile-stats">
-      <div><small>Solde eMoney</small><b id="publicProfileEMoney">Ə 0</b></div>
+      <div><small>Solde eMoney</small><b id="publicProfileEMoney">£ 0</b></div>
       <div><small>Membre depuis</small><b id="publicProfileSince">—</b></div>
       <div><small>Statut</small><b id="publicProfileStatus">Membre</b></div>
       <div><small>Badge</small><b id="publicProfileTier">—</b></div>
@@ -3848,10 +3848,10 @@ function ezwNotifInit(){
 ezwNotifInit();
 
 
-// ===== v27 eMoney Ə + profils publics + admin depuis profil =====
+// ===== v28 eMoney £ + profils publics + admin depuis profil =====
 let ezwEMoney={balance:null,ledger:[],bets:[],ready:false,msg:""};
 let ezwMembers=[];
-const ezwFmtEMoney=n=>"Ə "+Math.round(Number(n)||0).toLocaleString("fr-FR");
+const ezwFmtEMoney=n=>"£ "+Math.round(Number(n)||0).toLocaleString("fr-FR");
 function ezwEMoneyLocalEstimate(){
   if(!ezwUser) return null;
   const days=ezwPremiumCumulDays(ezwSubscriptions);
@@ -3860,8 +3860,8 @@ function ezwEMoneyLocalEstimate(){
 function ezwRenderEMoney(){
   const bal=ezwEMoney.balance!=null?ezwEMoney.balance:ezwEMoneyLocalEstimate();
   const chip=$("headerEMoney");
-  if(chip){ chip.hidden=!ezwUser; chip.textContent=bal==null?"Ə —":ezwFmtEMoney(bal); }
-  if($("profileEMoney")) $("profileEMoney").textContent=bal==null?"Ə —":ezwFmtEMoney(bal);
+  if(chip){ chip.hidden=!ezwUser; chip.textContent=bal==null?"£ —":ezwFmtEMoney(bal); }
+  if($("profileEMoney")) $("profileEMoney").textContent=bal==null?"£ —":ezwFmtEMoney(bal);
   const acts=$("profileAdminActions"); if(acts) acts.hidden=!ezwIsAdmin;
   ezwRenderEMoneyBankroll(bal);
 }
@@ -3915,7 +3915,7 @@ function ezwRenderMembers(){
     const av=el("div","room-avatar"+(m.role==="admin"?" admin":"")); ezwSetAvatar(av,m.display_name,m.avatar_url);
     card.append(av,el("b","",m.display_name||"Membre"),
       el("span","profile-badge "+badge.cls,badge.icon+" "+badge.label),
-      el("span","member-emoney",m.emoney_balance==null?"Ə —":ezwFmtEMoney(m.emoney_balance)),
+      el("span","member-emoney",m.emoney_balance==null?"£ —":ezwFmtEMoney(m.emoney_balance)),
       el("small","",m.premium_active?"👑 Premium actif":"Compte gratuit"));
     card.onclick=()=>ezwOpenPublicProfile(m.id,m);
     grid.appendChild(card);
@@ -3932,7 +3932,7 @@ window.ezwOpenPublicProfile=function(id,fallback){
   $("publicProfileName").textContent=m.display_name||"Membre";
   const seal=$("publicProfileSeal"); seal.className="verified-seal "+badge.cls;
   const b=$("publicProfileBadge"); b.className="profile-badge "+badge.cls; b.textContent=badge.icon+" "+badge.label;
-  $("publicProfileEMoney").textContent=m.emoney_balance==null?"Ə —":ezwFmtEMoney(m.emoney_balance);
+  $("publicProfileEMoney").textContent=m.emoney_balance==null?"£ —":ezwFmtEMoney(m.emoney_balance);
   $("publicProfileSince").textContent=m.member_since?ezwFmtDate(m.member_since):"—";
   $("publicProfileStatus").textContent=m.role==="admin"?"Admin ezWinner":(m.premium_active?"Premium actif":"Compte gratuit");
   $("publicProfileTier").textContent=badge.label;
@@ -3941,15 +3941,15 @@ window.ezwOpenPublicProfile=function(id,fallback){
 function ezwRenderEMoneyBankroll(bal){
   const box=$("emoneyBankroll"); if(!box) return;
   box.innerHTML="";
-  box.appendChild(el("h3","","🪙 Bankroll eMoney Ə"));
+  box.appendChild(el("h3","","🪙 Bankroll eMoney £"));
   box.appendChild(el("div","sub2","Crédits fictifs seulement : mise sur les tickets de l’app, suis tes gains et pertes en eMoney. Aucune valeur réelle, aucun retrait, aucune promesse."));
   if(!ezwUser){
-    box.appendChild(el("div","","Crée un compte gratuit pour recevoir Ə 1 000. Bronze Ə 5 000 · Argent Ə 10 000 · Or Ə 50 000, gardés après expiration."));
+    box.appendChild(el("div","","Crée un compte gratuit pour recevoir £ 1 000. Bronze £ 5 000 · Argent £ 10 000 · Or £ 50 000, gardés après expiration."));
     const go=el("button","emoney-bet-btn","Créer mon compte gratuit"); go.type="button";
     go.onclick=()=>showView("premium"); box.appendChild(go); return;
   }
   const head=el("div","emoney-balance");
-  const left=el("div"); left.append(el("small","","Solde eMoney"),el("b","",bal==null?"Ə —":ezwFmtEMoney(bal)));
+  const left=el("div"); left.append(el("small","","Solde eMoney"),el("b","",bal==null?"£ —":ezwFmtEMoney(bal)));
   head.append(left,el("span","","🪙")); box.appendChild(head);
   if(ezwEMoney.msg) box.appendChild(el("div","sub2",ezwEMoney.msg));
   const bets=ezwEMoney.bets||[];
@@ -4015,7 +4015,7 @@ function ezwRenderEMoneyBankroll(bal){
     box.appendChild(el("h3","","Historique eMoney"));
     [...led].reverse().slice(0,10).forEach(x=>{
       const row=el("div","emoney-row");
-      row.append(el("span","",x.label||x.kind),
+      row.append(el("span","",String(x.label||x.kind).replaceAll("\u018f","£")),
         el("span",Number(x.amount)>=0?"pos":"neg",(Number(x.amount)>=0?"+":"")+ezwFmtEMoney(x.amount)));
       box.appendChild(row);
     });
