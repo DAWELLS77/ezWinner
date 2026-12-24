@@ -511,6 +511,24 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(max-width:430px){.premium-services{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.premium-service{animation:none!important}}
 
+
+/* Panneau admin Premium : rendu seulement si profiles.role='admin' */
+.admin-panel{border-color:rgba(248,220,134,.72);background:linear-gradient(180deg,rgba(35,28,10,.96),rgba(12,12,16,.98))}
+.admin-panel[hidden]{display:none}.admin-badge{display:inline-flex;padding:5px 10px;border-radius:999px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font-size:12px;font-weight:900}
+.admin-form{display:grid;gap:10px;margin-top:12px}.admin-form label{display:grid;gap:6px;color:#e9e1ca;font-size:13.5px;font-weight:800}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;box-sizing:border-box;min-height:50px;border:1px solid #403821;border-radius:14px;background:#0d0d11;color:#fff;padding:11px 13px;font:inherit}
+.admin-form textarea{min-height:82px;resize:vertical}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-btn{min-height:52px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font:inherit;font-weight:900;cursor:pointer;padding:10px 14px}
+.admin-btn.secondary{border:1px solid rgba(248,220,134,.42);background:transparent;color:#fff}.admin-btn.danger{border:1px solid rgba(255,120,120,.55);background:rgba(120,20,20,.25);color:#ffd7d7}
+.admin-btn:disabled{opacity:.55;cursor:not-allowed}.admin-result{margin-top:12px;border:1px dashed rgba(248,220,134,.55);border-radius:16px;padding:14px;background:rgba(227,184,79,.08)}
+.admin-result[hidden]{display:none}.admin-code{display:block;color:#fff;font-size:clamp(19px,6vw,27px);font-weight:900;letter-spacing:.04em;overflow-wrap:anywhere;margin:6px 0 12px}
+.admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions a{display:grid;place-items:center;min-height:52px;border-radius:14px;background:#1faa55;color:#fff;text-decoration:none;font-weight:900;padding:10px}
+.admin-list{display:grid;gap:9px;margin-top:12px}.admin-row{border:1px solid rgba(227,184,79,.24);border-radius:15px;padding:12px;background:rgba(255,255,255,.025)}
+.admin-row b{color:#fff}.admin-row small{display:block;color:var(--mute);line-height:1.45;margin-top:3px;overflow-wrap:anywhere}.admin-row .admin-btn{min-height:44px;margin-top:9px;width:100%}
+.admin-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}.admin-tab{min-height:46px;border:1px solid rgba(248,220,134,.32);border-radius:12px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:900;cursor:pointer;padding:7px 4px}
+.admin-tab.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}.admin-pane[hidden]{display:none}
+@media(max-width:430px){.admin-grid,.admin-actions{grid-template-columns:1fr}.admin-tabs{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -659,6 +677,105 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     </form>
     <button id="premiumLogout" class="premium-logout" type="button" hidden>Se déconnecter</button>
     <div id="premiumAuthMsg" class="premium-msg" aria-live="polite"></div>
+  </div>
+
+  <div id="premiumAdminPanel" class="premium-card admin-panel" hidden>
+    <span class="admin-badge">🛠️ Admin seulement</span>
+    <h3 style="margin-top:10px">Panneau admin Premium</h3>
+    <p>Après vérification Natcash : génère le code, copie-le ou envoie-le au client sur WhatsApp. Le code complet n’est affiché qu’une fois.</p>
+    <form id="adminCodeForm" class="admin-form">
+      <div class="admin-grid">
+        <label>Formule
+          <select id="adminPlan" required>
+            <option value="semaine" data-amount="250" data-label="1 semaine">1 semaine — 250 G</option>
+            <option value="mois" data-amount="750" data-label="1 mois">1 mois — 750 G</option>
+            <option value="trimestre" data-amount="1800" data-label="3 mois">3 mois — 1 800 G</option>
+          </select>
+        </label>
+        <label>Montant reçu (G)<input id="adminAmount" type="number" min="0" step="1" value="250" readonly></label>
+      </div>
+      <label>Nom du client<input id="adminClientName" type="text" autocomplete="off" required placeholder="Nom du client"></label>
+      <label>Référence Natcash<input id="adminReference" type="text" autocomplete="off" required placeholder="Référence du message Natcash"></label>
+      <label>WhatsApp du client (optionnel)<input id="adminClientPhone" type="tel" autocomplete="off" placeholder="+509 ..."></label>
+      <button id="adminGenerateBtn" class="admin-btn" type="submit">🎟️ Générer le code unique</button>
+    </form>
+    <div id="adminCodeResult" class="admin-result" hidden aria-live="polite">
+      <small>Code à envoyer au client — affiché une seule fois :</small>
+      <span id="adminGeneratedCode" class="admin-code"></span>
+      <div class="admin-actions">
+        <button id="adminCopyCode" class="admin-btn secondary" type="button">Copier le code</button>
+        <a id="adminWhatsappCode" href="#" target="_blank" rel="noopener" hidden>Envoyer sur WhatsApp</a>
+      </div>
+    </div>
+    <div id="adminMsg" class="premium-msg" aria-live="polite"></div>
+
+    <h3 style="margin-top:22px">Derniers codes</h3>
+    <button id="adminRefreshCodes" class="admin-btn secondary" type="button" style="width:100%">↻ Actualiser la liste</button>
+    <div id="adminCodesList" class="admin-list" aria-live="polite"></div>
+
+    <h3 style="margin-top:24px">Publier du contenu Premium</h3>
+    <p>Publication directe dans Supabase. Seuls les comptes Premium actifs et l’admin peuvent le lire.</p>
+    <div class="admin-tabs" role="tablist" aria-label="Type de contenu Premium">
+      <button class="admin-tab on" type="button" data-admin-tab="ticket">🎟️ Ticket</button>
+      <button class="admin-tab" type="button" data-admin-tab="analysis">🧠 Analyse</button>
+      <button class="admin-tab" type="button" data-admin-tab="alert">🚨 Alerte</button>
+      <button class="admin-tab" type="button" data-admin-tab="history">🧾 Historique</button>
+    </div>
+
+    <form id="adminTicketForm" class="admin-form admin-pane" data-admin-pane="ticket">
+      <div class="admin-grid">
+        <label>Section<select id="adminTicketSection"><option>Premium</option><option>Funtikets</option><option>Montante</option><option>Basket-ball</option></select></label>
+        <label>Statut<select id="adminTicketStatus"><option value="en_cours">En cours</option><option value="gagne">Gagné</option><option value="perdu">Perdu</option><option value="annule">Annulé</option></select></label>
+      </div>
+      <label>Titre<input id="adminTicketTitle" required placeholder="Ex. Ticket Premium du jour"></label>
+      <div class="admin-grid">
+        <label>Betcode<input id="adminTicketBetcode" autocomplete="off" placeholder="Optionnel"></label>
+        <label>Cote<input id="adminTicketOdds" type="number" min="1.01" step="0.01" placeholder="Ex. 2.50"></label>
+        <label>Mise conseillée (G)<input id="adminTicketStake" type="number" min="0" step="1" placeholder="Optionnel"></label>
+        <label>Premier coup d’envoi<input id="adminTicketKickoff" type="datetime-local"></label>
+      </div>
+      <label>Notes / jambes<textarea id="adminTicketNotes" placeholder="Matchs, sélections, avertissements…"></textarea></label>
+      <button class="admin-btn" type="submit">Publier le ticket Premium</button>
+    </form>
+
+    <form id="adminAnalysisForm" class="admin-form admin-pane" data-admin-pane="analysis" hidden>
+      <label>Match<input id="adminAnalysisMatch" required placeholder="Équipe A – Équipe B"></label>
+      <label>Sélection<input id="adminAnalysisSelection" required placeholder="Ex. V1, X2, plus de 2,5 buts"></label>
+      <div class="admin-grid">
+        <label>Cote<input id="adminAnalysisOdds" type="number" min="1.01" step="0.01"></label>
+        <label>Confiance /5<input id="adminAnalysisConfidence" type="number" min="1" max="5" step="1"></label>
+      </div>
+      <label>Forme<input id="adminAnalysisFormText" placeholder="Forme récente"></label>
+      <label>Absences<input id="adminAnalysisAbsences" placeholder="Absents / incertains"></label>
+      <label>Risque<input id="adminAnalysisRisk" placeholder="Risque principal"></label>
+      <label>Analyse courte<textarea id="adminAnalysisText" placeholder="Pourquoi cette sélection ?"></textarea></label>
+      <button class="admin-btn" type="submit">Publier l’analyse</button>
+    </form>
+
+    <form id="adminAlertForm" class="admin-form admin-pane" data-admin-pane="alert" hidden>
+      <div class="admin-grid">
+        <label>Type<select id="adminAlertType"><option>Composition</option><option>Ticket modifié</option><option>Ticket annulé</option><option>Coup d’envoi</option><option>Résultat</option><option>Info Premium</option></select></label>
+        <label>Heure prévue<input id="adminAlertScheduled" type="datetime-local"></label>
+      </div>
+      <label>Match<input id="adminAlertMatch" placeholder="Optionnel"></label>
+      <label>Message<textarea id="adminAlertMessage" required placeholder="Message visible par les membres Premium"></textarea></label>
+      <button class="admin-btn" type="submit">Publier l’alerte</button>
+    </form>
+
+    <form id="adminHistoryForm" class="admin-form admin-pane" data-admin-pane="history" hidden>
+      <label>Section<input id="adminHistorySection" required placeholder="Ex. Premium, Funtikets, Basket-ball"></label>
+      <div class="admin-grid">
+        <label>Tickets<input id="adminHistoryTickets" type="number" min="0" step="1" value="0" required></label>
+        <label>Gagnés<input id="adminHistoryWon" type="number" min="0" step="1" value="0" required></label>
+        <label>Perdus<input id="adminHistoryLost" type="number" min="0" step="1" value="0" required></label>
+        <label>Série<input id="adminHistoryStreak" placeholder="Ex. W3 ou L1"></label>
+        <label>Mises totales (G)<input id="adminHistoryStakes" type="number" step="1" value="0" required></label>
+        <label>Retours totaux (G)<input id="adminHistoryReturns" type="number" step="1" value="0" required></label>
+      </div>
+      <p>Le profit est calculé automatiquement : retours − mises. Même section = mise à jour.</p>
+      <button class="admin-btn" type="submit">Publier / mettre à jour l’historique</button>
+    </form>
+    <div id="adminPublishMsg" class="premium-msg" aria-live="polite"></div>
   </div>
   <div class="premium-grid" role="group" aria-label="Formules Premium">
     <button class="premium-plan on" type="button" data-premium-plan="1 semaine — 250 G" aria-pressed="true"><small>Semaine</small><b>250 G</b><span>7 jours</span></button>
@@ -1187,7 +1304,7 @@ const EZW_SUPABASE_URL = "https://hlkfztinnmhnyxwzrcww.supabase.co";
 const EZW_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GA4-LBN0lcvuDwrh4-kVbA_93SgV9Ph";
 const EZW_SESSION_KEY = "ezwinner-supabase-session-v1";
 const EZW_DEVICE_KEY = "ezwinner-device-id-v1";
-let ezwSession = null, ezwUser = null, ezwSubscription = null, ezwPremiumActive = false;
+let ezwSession = null, ezwUser = null, ezwSubscription = null, ezwPremiumActive = false, ezwIsAdmin = false;
 let ezwSelectedPlan = "1 semaine — 250 G";
 function ezwConfigured(){
   return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(EZW_SUPABASE_URL.trim()) &&
@@ -1280,15 +1397,18 @@ function ezwRenderAccount(){
     if(text) text.textContent="Connecte-toi pour voir ton statut Premium. L’app gratuite reste accessible sans compte.";
     if(hero) hero.textContent="Compte requis · activation manuelle";
   }
+  const adminPanel=$("premiumAdminPanel");
+  if(adminPanel) adminPanel.hidden=!ezwIsAdmin;
   document.querySelectorAll(".premium-service").forEach(card=>{
-    card.classList.toggle("unlocked", ezwPremiumActive);
+    card.classList.toggle("unlocked", ezwPremiumActive || ezwIsAdmin);
     const lock=card.querySelector(".lock"), tag=card.querySelector(".tag");
-    if(lock) lock.textContent=ezwPremiumActive ? "✓" : "🔒";
-    if(tag) tag.textContent=ezwPremiumActive ? "Déverrouillé" : "Premium requis";
+    if(lock) lock.textContent=(ezwPremiumActive || ezwIsAdmin) ? "✓" : "🔒";
+    if(tag) tag.textContent=(ezwPremiumActive || ezwIsAdmin) ? "Déverrouillé" : "Premium requis";
   });
   const st=$("premiumServicesText");
   if(st) st.textContent=ezwPremiumActive
     ? "Ton abonnement est actif : le contenu Premium ci-dessous vient du serveur."
+    : ezwIsAdmin ? "Compte admin : tu peux publier et prévisualiser le contenu Premium ci-dessous."
     : "Contenu réservé aux comptes Premium actifs. Le serveur vérifie ton abonnement avant d’envoyer les tickets et analyses.";
   ezwUpdateWhatsapp();
 }
@@ -1301,7 +1421,7 @@ function ezwItem(title, lines){
 async function ezwLoadPremiumContent(){
   const box=$("premiumContent"); if(!box) return;
   box.innerHTML="";
-  if(!ezwPremiumActive) return;
+  if(!ezwPremiumActive && !ezwIsAdmin) return;
   box.appendChild(el("div","msg","Chargement du contenu Premium…"));
   try{
     const [tickets,analyses,alerts,history]=await Promise.all([
@@ -1335,11 +1455,15 @@ async function ezwLoadPremiumContent(){
   }
 }
 async function ezwLoadAccount(){
-  ezwUser=null; ezwSubscription=null; ezwPremiumActive=false;
+  ezwUser=null; ezwSubscription=null; ezwPremiumActive=false; ezwIsAdmin=false;
   if(!ezwConfigured()){ ezwRenderAccount(); return; }
   if(!(await ezwEnsureSession())){ ezwRenderAccount(); return; }
   try{
     ezwUser=await ezwFetch("/auth/v1/user");
+    try{
+      const profiles=await ezwFetch("/rest/v1/profiles?select=role&id=eq."+encodeURIComponent(ezwUser.id)+"&limit=1");
+      ezwIsAdmin=!!(profiles && profiles[0] && profiles[0].role==="admin");
+    }catch(profileErr){ ezwIsAdmin=false; }
     const subs=await ezwFetch("/rest/v1/premium_subscriptions?select=*&order=ends_at.desc&limit=5");
     const now=Date.now();
     ezwSubscription=(subs||[]).find(s=>s.status==="active" && new Date(s.starts_at).getTime()<=now && new Date(s.ends_at).getTime()>now) || (subs||[])[0] || null;
@@ -1353,11 +1477,12 @@ async function ezwLoadAccount(){
       const promo=$("premiumPromo"); if(promo) promo.hidden=true;
     }
   }catch(e){
-    ezwSaveSession(null); ezwUser=null;
+    ezwSaveSession(null); ezwUser=null; ezwIsAdmin=false;
     ezwMsg("Session expirée ou serveur indisponible. Reconnecte-toi.");
   }
   ezwRenderAccount();
   await ezwLoadPremiumContent();
+  if(ezwIsAdmin) await ezwAdminLoadCodes();
 }
 document.querySelectorAll("[data-premium-plan]").forEach(btn=>{
   btn.onclick=()=>{
@@ -1395,7 +1520,7 @@ if(premiumSignup) premiumSignup.onclick=async()=>{
 const premiumLogout=$("premiumLogout");
 if(premiumLogout) premiumLogout.onclick=async()=>{
   try{ await ezwFetch("/auth/v1/logout",{method:"POST",body:"{}"}); }catch(e){}
-  ezwSaveSession(null); ezwUser=null; ezwSubscription=null; ezwPremiumActive=false;
+  ezwSaveSession(null); ezwUser=null; ezwSubscription=null; ezwPremiumActive=false; ezwIsAdmin=false;
   ezwMsg("Déconnecté."); ezwRenderAccount(); await ezwLoadPremiumContent();
 };
 const premiumNatcashCopy=$("premiumNatcashCopy");
@@ -1428,6 +1553,167 @@ if(premiumCodeForm) premiumCodeForm.onsubmit=async e=>{
     else say(m||"Activation impossible. Vérifie ton code.");
   }finally{ if(btn) btn.disabled=false; }
 };
+
+// ===== Panneau admin Premium (visible seulement si role=admin; serveur revérifie) =====
+function ezwAdminSay(text){ const m=$("adminMsg"); if(m) m.textContent=text||""; }
+function ezwAdminPublishSay(text){ const m=$("adminPublishMsg"); if(m) m.textContent=text||""; }
+function ezwAdminVal(id){ const n=$(id); return n ? n.value.trim() : ""; }
+function ezwAdminNum(id){ const v=ezwAdminVal(id); return v==="" ? null : Number(v); }
+function ezwAdminDate(id){ const v=ezwAdminVal(id); return v ? new Date(v).toISOString() : null; }
+function ezwAdminPhone(raw){
+  let digits=String(raw||"").replace(/\D/g,"");
+  if(digits.startsWith("00")) digits=digits.slice(2);
+  if(digits.length===8) digits="509"+digits;
+  return digits.length>=10 ? digits : "";
+}
+function ezwAdminSyncAmount(){
+  const plan=$("adminPlan"), amount=$("adminAmount");
+  if(plan && amount) amount.value=plan.selectedOptions[0].dataset.amount;
+}
+const adminPlan=$("adminPlan");
+if(adminPlan) adminPlan.addEventListener("change",ezwAdminSyncAmount);
+ezwAdminSyncAmount();
+
+async function ezwAdminLoadCodes(){
+  const box=$("adminCodesList"); if(!box || !ezwIsAdmin) return;
+  box.innerHTML=""; box.appendChild(el("div","msg","Chargement des codes…"));
+  try{
+    const rows=await ezwFetch("/rest/v1/rpc/admin_list_premium_codes",{
+      method:"POST",body:JSON.stringify({p_limit:30})
+    });
+    box.innerHTML="";
+    if(!rows || !rows.length){ box.appendChild(el("div","msg","Aucun code généré pour le moment.")); return; }
+    rows.forEach(row=>{
+      const card=el("article","admin-row");
+      const status={available:"Disponible",redeemed:"Utilisé",revoked:"Révoqué"}[row.status]||row.status;
+      card.appendChild(el("b","","•••• "+(row.code_hint||"")+" · "+status));
+      card.appendChild(el("small","",[row.plan_code,row.amount_g!=null?row.amount_g+" G":"",row.notes||"",row.payment_reference?"Réf. "+row.payment_reference:""].filter(Boolean).join(" · ")));
+      card.appendChild(el("small","","Créé le "+new Date(row.created_at).toLocaleString("fr-FR")+" · expire le "+ezwFmtDate(row.expires_at)+(row.redeemed_email?" · utilisé par "+row.redeemed_email:"")));
+      if(row.status==="available"){
+        const btn=el("button","admin-btn danger","Révoquer ce code"); btn.type="button";
+        btn.onclick=async()=>{
+          if(!confirm("Révoquer définitivement le code se terminant par "+row.code_hint+" ?")) return;
+          btn.disabled=true;
+          try{
+            const ok=await ezwFetch("/rest/v1/rpc/admin_revoke_premium_code",{
+              method:"POST",body:JSON.stringify({p_code_id:row.id})
+            });
+            ezwAdminSay(ok ? "Code révoqué ✓" : "Code déjà utilisé ou révoqué.");
+            await ezwAdminLoadCodes();
+          }catch(err){ ezwAdminSay(err.message||"Révocation impossible."); btn.disabled=false; }
+        };
+        card.appendChild(btn);
+      }
+      box.appendChild(card);
+    });
+  }catch(err){
+    box.innerHTML=""; box.appendChild(el("div","msg",err.message||"Liste des codes indisponible."));
+  }
+}
+const adminRefreshCodes=$("adminRefreshCodes");
+if(adminRefreshCodes) adminRefreshCodes.onclick=ezwAdminLoadCodes;
+
+const adminCodeForm=$("adminCodeForm");
+if(adminCodeForm) adminCodeForm.onsubmit=async e=>{
+  e.preventDefault();
+  if(!ezwIsAdmin){ ezwAdminSay("Compte admin requis."); return; }
+  const btn=$("adminGenerateBtn"), plan=$("adminPlan");
+  const planCode=plan.value, amount=Number(plan.selectedOptions[0].dataset.amount);
+  const planLabel=plan.selectedOptions[0].dataset.label;
+  const client=ezwAdminVal("adminClientName"), reference=ezwAdminVal("adminReference");
+  const phone=ezwAdminPhone(ezwAdminVal("adminClientPhone"));
+  if(ezwAdminVal("adminClientPhone") && !phone){ ezwAdminSay("Numéro WhatsApp invalide. Exemple : +509 37 00 00 00."); return; }
+  btn.disabled=true; ezwAdminSay("Génération du code…");
+  try{
+    const code=await ezwFetch("/rest/v1/rpc/admin_generate_premium_code",{
+      method:"POST",body:JSON.stringify({
+        p_plan_code:planCode,p_payment_reference:reference,p_amount_g:amount,
+        p_notes:client,p_valid_days:30
+      })
+    });
+    $("adminGeneratedCode").textContent=code;
+    $("adminCodeResult").hidden=false;
+    const wa=$("adminWhatsappCode");
+    if(phone){
+      wa.hidden=false;
+      wa.href="https://wa.me/"+phone+"?text="+encodeURIComponent(
+        "Bonjour "+client+", merci de soutenir ezWinner 👑\n\nTon code Premium "+planLabel+" : "+code+
+        "\n\nConnecte-toi à ton compte dans ezWinner > Premium, entre ce code et appuie sur Activer. Il est à usage unique et active Premium sur ton compte.");
+    }else wa.hidden=true;
+    ezwAdminSay("Code généré ✓ Copie-le ou envoie-le maintenant : il ne sera plus affiché en entier.");
+    adminCodeForm.reset(); ezwAdminSyncAmount();
+    await ezwAdminLoadCodes();
+  }catch(err){ ezwAdminSay(err.message||"Génération impossible."); }
+  finally{ btn.disabled=false; }
+};
+const adminCopyCode=$("adminCopyCode");
+if(adminCopyCode) adminCopyCode.onclick=async()=>{
+  const code=$("adminGeneratedCode").textContent.trim(); if(!code) return;
+  try{ await navigator.clipboard.writeText(code); adminCopyCode.textContent="Code copié ✓"; }
+  catch(err){ adminCopyCode.textContent=code; }
+  setTimeout(()=>adminCopyCode.textContent="Copier le code",2200);
+};
+
+document.querySelectorAll("[data-admin-tab]").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("on",b===btn));
+    document.querySelectorAll("[data-admin-pane]").forEach(p=>p.hidden=p.dataset.adminPane!==btn.dataset.adminTab);
+  };
+});
+async function ezwAdminPublish(path,payload,label,form){
+  if(!ezwIsAdmin){ ezwAdminPublishSay("Compte admin requis."); return; }
+  ezwAdminPublishSay("Publication…");
+  try{
+    await ezwFetch(path,{method:"POST",headers:{"Prefer":path.includes("on_conflict") ? "resolution=merge-duplicates,return=representation" : "return=representation"},body:JSON.stringify(payload)});
+    ezwAdminPublishSay(label+" publié ✓ Les membres Premium peuvent le voir.");
+    if(form) form.reset();
+    await ezwLoadPremiumContent();
+  }catch(err){ ezwAdminPublishSay(err.message||"Publication impossible."); }
+}
+const adminTicketForm=$("adminTicketForm");
+if(adminTicketForm) adminTicketForm.onsubmit=e=>{
+  e.preventDefault();
+  const id="premium-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+  ezwAdminPublish("/rest/v1/premium_tickets",{
+    id,section:ezwAdminVal("adminTicketSection"),title:ezwAdminVal("adminTicketTitle"),
+    betcode:ezwAdminVal("adminTicketBetcode")||null,odds:ezwAdminNum("adminTicketOdds"),
+    suggested_stake_g:ezwAdminNum("adminTicketStake"),kickoff_at:ezwAdminDate("adminTicketKickoff"),
+    status:ezwAdminVal("adminTicketStatus"),notes:ezwAdminVal("adminTicketNotes")||null,
+    visibility:"premium",published_at:new Date().toISOString()
+  },"Ticket Premium",adminTicketForm);
+};
+const adminAnalysisForm=$("adminAnalysisForm");
+if(adminAnalysisForm) adminAnalysisForm.onsubmit=e=>{
+  e.preventDefault();
+  ezwAdminPublish("/rest/v1/premium_analyses",{
+    match_label:ezwAdminVal("adminAnalysisMatch"),selection:ezwAdminVal("adminAnalysisSelection"),
+    odds:ezwAdminNum("adminAnalysisOdds"),confidence:ezwAdminNum("adminAnalysisConfidence"),
+    form:ezwAdminVal("adminAnalysisFormText")||null,absences:ezwAdminVal("adminAnalysisAbsences")||null,
+    risk:ezwAdminVal("adminAnalysisRisk")||null,analysis:ezwAdminVal("adminAnalysisText")||null,
+    status:"publie"
+  },"Analyse Premium",adminAnalysisForm);
+};
+const adminAlertForm=$("adminAlertForm");
+if(adminAlertForm) adminAlertForm.onsubmit=e=>{
+  e.preventDefault();
+  ezwAdminPublish("/rest/v1/premium_alerts",{
+    type:ezwAdminVal("adminAlertType"),match_label:ezwAdminVal("adminAlertMatch")||null,
+    message:ezwAdminVal("adminAlertMessage"),scheduled_at:ezwAdminDate("adminAlertScheduled"),
+    channel:"app",status:"publie"
+  },"Alerte Premium",adminAlertForm);
+};
+const adminHistoryForm=$("adminHistoryForm");
+if(adminHistoryForm) adminHistoryForm.onsubmit=e=>{
+  e.preventDefault();
+  const stakes=Number(ezwAdminVal("adminHistoryStakes")||0), returns=Number(ezwAdminVal("adminHistoryReturns")||0);
+  ezwAdminPublish("/rest/v1/premium_history?on_conflict=section",{
+    section:ezwAdminVal("adminHistorySection"),tickets:Number(ezwAdminVal("adminHistoryTickets")||0),
+    won:Number(ezwAdminVal("adminHistoryWon")||0),lost:Number(ezwAdminVal("adminHistoryLost")||0),
+    streak:ezwAdminVal("adminHistoryStreak")||null,stakes_g:stakes,returns_g:returns,
+    profit_g:returns-stakes,updated_at:new Date().toISOString()
+  },"Historique Premium",adminHistoryForm);
+};
+
 ezwRenderAccount();
 ezwLoadAccount();
 
