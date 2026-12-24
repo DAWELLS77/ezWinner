@@ -2,7 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script>
+/* Plein écran exact (comme iFutiball v43) : choix persisté appliqué
+   avant le premier rendu. Activé par défaut ; désactivé dans le menu,
+   le zoom navigateur redevient libre (accessibilité). */
+(function(){
+  var exact=true;
+  try{
+    var parsed=JSON.parse(localStorage.getItem("ezwinner-affichage-v1")||"null");
+    if(parsed&&typeof parsed.exact==="boolean") exact=parsed.exact;
+  }catch(e){}
+  document.documentElement.classList.toggle("ezwinner-exact",exact);
+  document.documentElement.classList.toggle("ezwinner-zoom-libre",!exact);
+  if(!exact) document.querySelector('meta[name="viewport"]').setAttribute("content","width=device-width,initial-scale=1,viewport-fit=cover");
+})();
+</script>
 <meta name="theme-color" content="#07070a">
 <meta name="description" content="ezWinner — pronostics sportifs du jour : Montante, Funtikets, Basket-ball et betcodes. Statistiques de réussite et bilan en temps réel. 18+, joue avec modération.">
 <meta property="og:type" content="website">
@@ -418,6 +433,25 @@ details.xgdetails[open] summary::after{content:"−"}
 @media(max-width:360px){.menu-item{padding:13px 10px;gap:9px}.menu-item .mi{width:40px;height:40px;font-size:19px}.menu-item b{font-size:14.5px}.menu-item small{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.mainmenu,.menu-item,.menu-item.on .mi,.badge,.score{animation:none!important;transition:none!important}}
 
+/* ===== Plein écran exact téléphone (recadrage iFutiball v43) ===== */
+html.ezwinner-exact{font-size:clamp(15px,4.35vw,17px);-webkit-text-size-adjust:100%;text-size-adjust:100%;width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+html.ezwinner-exact body{width:100%;max-width:640px;min-height:100svh;min-height:100dvh;font-size:1rem;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-x pan-y;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+html.ezwinner-exact .appbar{margin-left:calc(-1 * max(14px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(14px,env(safe-area-inset-right,0px)));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));touch-action:pan-x pan-y}
+html.ezwinner-exact .mainmenu{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 92px);overscroll-behavior:contain;touch-action:pan-x pan-y}
+html.ezwinner-exact .screen,html.ezwinner-exact .panel,html.ezwinner-exact .xgpanel,html.ezwinner-exact .slip,html.ezwinner-exact .support-card{max-width:100%;min-width:0}
+html.ezwinner-exact .stats,html.ezwinner-exact .bkgrid,html.ezwinner-exact .tkgrid,html.ezwinner-exact .xggrid,html.ezwinner-exact .xgmkts{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+html.ezwinner-exact .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.ezwinner-exact table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html.ezwinner-exact input,html.ezwinner-exact select,html.ezwinner-exact textarea{font-size:max(16px,1rem)}
+html.ezwinner-exact .sheet{width:min(560px,100%);max-height:calc(100dvh - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.display-toggle{grid-column:1/-1;display:flex;align-items:center;gap:13px;border:1px solid rgba(227,184,79,.28);border-radius:18px;padding:14px;background:linear-gradient(135deg,rgba(227,184,79,.12),rgba(255,255,255,.018));cursor:pointer;min-height:64px}
+.display-toggle .mi{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(248,220,134,.24),rgba(227,184,79,.08));font-size:21px}
+.display-toggle .mc{flex:1;min-width:0}.display-toggle b{display:block;color:#fff;font-size:15px}.display-toggle small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.display-toggle input{flex:none;width:24px;height:24px;accent-color:var(--gold)}
+@media(max-width:430px){html.ezwinner-exact body{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}html.ezwinner-exact .appbar{margin-left:calc(-1 * max(12px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(12px,env(safe-area-inset-right,0px)));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
+@media(orientation:landscape) and (max-height:500px){html.ezwinner-exact .mainmenu{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 76px)}html.ezwinner-exact .menu-item{min-height:82px}}
+
 </style>
 </head>
 <body>
@@ -441,6 +475,7 @@ details.xgdetails[open] summary::after{content:"−"}
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique du modèle</b><small>Résultats mesurés, réussites et ratés</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir ezWinner</b><small>Garder l’application gratuite et la faire grandir</small></span><span class="chev">›</span></button>
+    <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>Verrouille l’agrandissement, l’app épouse ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
 </header>
 
@@ -576,6 +611,28 @@ const NBA_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBVGQOquwm
 // Lien court : le Betcode est ajouté à la fin (ex. https://ks.gy/1KN00S905139)
 const BET_LINK = "https://ks.gy/1KN00S";
 const betUrl = c => BET_LINK + encodeURIComponent(c);
+
+
+/* ===== Plein écran exact : réglage, persistance, gestes ===== */
+const EZW_DISPLAY_KEY = "ezwinner-affichage-v1";
+const EZW_VIEWPORT_LOCKED = "width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover";
+const EZW_VIEWPORT_FREE = "width=device-width,initial-scale=1,viewport-fit=cover";
+let ezwExact = document.documentElement.classList.contains("ezwinner-exact");
+function ezwApplyDisplay(exact, persist){
+  ezwExact = Boolean(exact);
+  document.documentElement.classList.toggle("ezwinner-exact", ezwExact);
+  document.documentElement.classList.toggle("ezwinner-zoom-libre", !ezwExact);
+  const meta = document.querySelector('meta[name="viewport"]');
+  if(meta) meta.setAttribute("content", ezwExact ? EZW_VIEWPORT_LOCKED : EZW_VIEWPORT_FREE);
+  const box = document.getElementById("exactDisplay");
+  if(box) box.checked = ezwExact;
+  if(persist){ try{ localStorage.setItem(EZW_DISPLAY_KEY, JSON.stringify({exact:ezwExact})); }catch(e){} }
+  requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+}
+["gesturestart","gesturechange","gestureend"].forEach(type =>
+  document.addEventListener(type, event => { if(ezwExact) event.preventDefault(); }, {passive:false}));
+document.getElementById("exactDisplay")?.addEventListener("change", event => ezwApplyDisplay(event.target.checked, true));
+ezwApplyDisplay(ezwExact, false);
 
 const $ = id => document.getElementById(id);
 function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
