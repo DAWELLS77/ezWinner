@@ -629,6 +629,36 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 .profile-save-btn:disabled,.profile-remove-btn:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:430px){.profile-edit-actions{grid-template-columns:1fr}.profile-photo-row{align-items:flex-start}}
 
+
+/* Header v19 : une seule ligne cohérente, rien ne tombe sous le header */
+.appbar{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;animation:headerIn .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes headerIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.appbar-row{flex-wrap:nowrap;gap:8px;min-height:44px}
+.brand{gap:8px;flex:1 1 auto;min-width:0}
+.brand .logo{width:38px;height:38px;animation:none}
+.brand-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.brand-name{display:flex;align-items:center;gap:0;white-space:nowrap;font-size:21px;line-height:1.05}
+.brand-sub{margin-top:2px;font-size:10px}
+.header-badge{margin:0 0 0 5px;vertical-align:0;width:18px;height:18px}
+.app-actions{align-items:center;gap:6px}
+.header-profile-btn{flex:none;width:36px;height:36px;min-height:36px;padding:2px;border-radius:50%;border:1.5px solid rgba(227,184,79,.65);background:#17171d;display:grid;place-items:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.header-profile-btn[hidden]{display:none}
+.header-profile-btn:active{transform:scale(.93)}
+.header-avatar{width:30px;height:30px;margin:0;vertical-align:0;border-width:1.5px}
+#tkbar,.menu-btn{min-height:38px;padding:7px 11px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+@media(max-width:430px){
+ .appbar-row{gap:6px}.brand{gap:7px}.brand .logo{width:34px;height:34px}
+ .brand-name{font-size:19px}.app-actions{gap:5px}
+ .header-profile-btn{width:34px;height:34px;min-height:34px}.header-avatar{width:28px;height:28px}
+ #tkbar,.menu-btn{padding:7px 9px;font-size:12.5px}
+}
+@media(max-width:370px){
+ .brand{gap:6px}.brand .logo{width:30px;height:30px}.brand-name{font-size:17px}
+ .header-badge{width:16px;height:16px}
+ .header-profile-btn{width:30px;height:30px;min-height:30px}.header-avatar{width:24px;height:24px}
+ #tkbar,.menu-btn{padding:6px 7px;font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){.appbar{animation:none!important}.header-profile-btn{transition:none!important}}
 </style>
 </head>
 <body>
@@ -636,9 +666,10 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   <div class="appbar-row">
     <a class="brand" href="#montante" aria-label="ezWinner — accueil">
       <img class="logo" src="logo.png" alt="" onload="this.dataset.ok=1" onerror="this.remove()">
-      <span class="brand-copy"><span class="brand-name">ez<b>Winner</b><span id="headerProfileAvatar" class="header-avatar" hidden aria-hidden="true">EZ</span><span id="headerPremiumBadge" class="header-badge" hidden aria-label="Badge Premium">✓</span></span><span class="brand-sub">Montante · Analyse · Bankroll</span></span>
+      <span class="brand-copy"><span class="brand-name">ez<b>Winner</b><span id="headerPremiumBadge" class="header-badge" hidden aria-label="Badge Premium">✓</span></span><span class="brand-sub">Montante · Analyse · Bankroll</span></span>
     </a>
     <div class="app-actions">
+      <button id="headerProfileBtn" class="header-profile-btn" type="button" hidden aria-label="Mon profil Premium"><span id="headerProfileAvatar" class="header-avatar" hidden aria-hidden="true">EZ</span></button>
       <button id="tkbar" type="button" aria-label="Ouvrir mon ticket">🎟️ 0</button>
       <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mainMenu">☰ Menu</button>
     </div>
@@ -1454,6 +1485,7 @@ function showView(v, pushHash = true){
   window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 }
 $("menuBtn").onclick = () => setMenu($("mainMenu").hidden);
+$("headerProfileBtn").onclick = () => showView("premium");
 document.querySelectorAll(".menu-item").forEach(item => { item.onclick = () => showView(item.dataset.view); });
 window.addEventListener("hashchange", () => showView(location.hash.slice(1), false));
 $("natcashCopy").onclick = async () => {
@@ -1597,6 +1629,7 @@ function ezwRenderProfile(){
     if(headerBadge) headerBadge.hidden=true;
     if(menuBadge) menuBadge.hidden=true;
     if(headerAvatar) headerAvatar.hidden=true;
+    if($("headerProfileBtn")) $("headerProfileBtn").hidden=true;
     if(menuAvatar) menuAvatar.hidden=true;
     return;
   }
@@ -1642,6 +1675,7 @@ function ezwRenderProfile(){
   }
   if(menuBadge){ menuBadge.hidden=false; menuBadge.textContent=badge.icon+" "+badge.label; }
   if(headerAvatar){ headerAvatar.hidden=false; ezwSetAvatar(headerAvatar,name,ezwProfile&&ezwProfile.avatar_url); }
+  if($("headerProfileBtn")) $("headerProfileBtn").hidden=false;
   if(menuAvatar){ menuAvatar.hidden=false; ezwSetAvatar(menuAvatar,name,ezwProfile&&ezwProfile.avatar_url); }
 }
 function ezwRenderAccount(){
