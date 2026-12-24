@@ -478,6 +478,20 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(max-width:430px){.premium-grid{grid-template-columns:1fr}.premium-plan{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:14px 15px}.premium-plan b{margin:0}.premium-plan span{grid-column:2}.premium-code{flex-direction:column}.premium-code button{min-height:50px}}
 @media(prefers-reduced-motion:reduce){.premium-hero,.premium-plan,.premium-card{animation:none!important;transition:none!important}}
 
+
+/* Promo Premium à l’ouverture : fermable, non bloquante */
+.premium-promo{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;padding:max(14px,env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:promoFade .25s ease both}
+.premium-promo[hidden]{display:none}
+@keyframes promoFade{from{opacity:0}to{opacity:1}}
+.premium-promo-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;border:1px solid rgba(248,220,134,.58);border-radius:24px;padding:22px;background:radial-gradient(circle at 90% 0,rgba(248,220,134,.32),transparent 42%),linear-gradient(160deg,#211a0d,#111116 58%,#0c0c10);box-shadow:0 26px 70px rgba(0,0,0,.65);animation:promoUp .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes promoUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.premium-promo-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border:1px solid rgba(248,220,134,.35);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.premium-promo-card h3{margin:0 48px 8px 0;color:#fff;font-size:25px;line-height:1.15}.premium-promo-card p{color:#ddd5bd;font-size:15px;line-height:1.55;margin:0 0 14px}
+.premium-promo-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.premium-promo-prices span{border:1px solid rgba(227,184,79,.28);border-radius:14px;padding:10px 6px;text-align:center;color:var(--gold-hi);font-weight:900;background:rgba(227,184,79,.08)}.premium-promo-prices small{display:block;color:var(--mute);font-weight:700;margin-top:2px}
+.premium-promo-actions{display:grid;gap:10px}.premium-free-btn{min-height:52px;border:1px solid rgba(248,220,134,.38);border-radius:14px;background:transparent;color:#fff;font:inherit;font-weight:900;cursor:pointer}.premium-free-btn:active,.premium-promo-close:active{transform:scale(.97)}
+@media(max-width:430px){.premium-promo-prices{grid-template-columns:1fr}.premium-promo-prices span{text-align:left;padding:11px 13px}.premium-promo-prices small{display:inline;margin-left:6px}}
+@media(prefers-reduced-motion:reduce){.premium-promo,.premium-promo-card{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -608,8 +622,8 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   </div>
   <div class="premium-hero">
     <h3>👑 Premium arrive bientôt</h3>
-    <p>La section est préparée. Aucun paiement n’est encore intégré dans l’application et aucun accès Premium n’est actif pour le moment.</p>
-    <span class="premium-status">Préparation · activation manuelle à venir</span>
+    <p>Soutiens ezWinner et débloque Premium après confirmation manuelle. Aucun paiement n’est encaissé dans l’application.</p>
+    <span class="premium-status">Soutien Premium · activation manuelle</span>
   </div>
   <div class="premium-grid" role="group" aria-label="Formules Premium">
     <button class="premium-plan on" type="button" data-premium-plan="1 semaine — 250 G" aria-pressed="true"><small>Semaine</small><b>250 G</b><span>7 jours</span></button>
@@ -639,11 +653,12 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <h3>📱 Comment l’activation fonctionnera</h3>
     <ol class="premium-steps">
       <li>Choisis ta formule ci-dessus.</li>
-      <li>Paie par Natcash ou Moncash selon les instructions reçues sur WhatsApp.</li>
-      <li>Envoie la preuve de paiement sur WhatsApp.</li>
-      <li>Tu recevras un code personnel à durée limitée, valable sur un seul appareil.</li>
+      <li>Paie uniquement par Natcash au <b>+509 41 58 33 97</b>.</li>
+      <li>Envoie ton nom et la capture du message de paiement sur WhatsApp.</li>
+      <li>Après vérification, tu recevras ton code personnel d’activation, valable sur un seul appareil.</li>
     </ol>
-    <a id="premiumWhatsapp" class="support-btn wa-btn" href="https://wa.me/50937908878?text=Bonjour%2C%20je%20veux%20ezWinner%20Premium%20%3A%201%20semaine%20%E2%80%94%20250%20G" target="_blank" rel="noopener" style="margin-top:15px">Demander Premium sur WhatsApp</a>
+    <button id="premiumNatcashCopy" class="support-btn copy-btn" type="button" style="margin-top:15px">Copier le numéro Natcash</button>
+    <a id="premiumWhatsapp" class="support-btn wa-btn" href="https://wa.me/50937908878?text=Bonjour%2C%20je%20soutiens%20ezWinner%20avec%20Premium%20%3A%201%20semaine%20%E2%80%94%20250%20G.%0ANom%20%3A%20%0AJe%20joins%20la%20capture%20du%20message%20de%20paiement%20Natcash." target="_blank" rel="noopener" style="margin-top:15px">Envoyer mon nom + la capture sur WhatsApp</a>
     <p style="margin-top:12px">L’activation par code sera vérifiée côté serveur avant l’ouverture officielle. Aucun code secret n’est stocké dans l’application publique.</p>
     <form id="premiumCodeForm" class="premium-code">
       <input id="premiumCode" type="text" inputmode="text" autocomplete="off" placeholder="Code Premium" aria-label="Code Premium">
@@ -675,6 +690,20 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   </div>
   <p class="support-note">Le soutien est entièrement volontaire et ne change rien à l’accès : les fonctionnalités gratuites restent accessibles à tout le monde. Il ne garantit aucun gain et n’influence pas les tickets.</p>
 </section>
+
+<div id="premiumPromo" class="premium-promo" role="dialog" aria-modal="true" aria-labelledby="premiumPromoTitle" hidden>
+  <div class="premium-promo-card">
+    <button id="premiumPromoClose" class="premium-promo-close" type="button" aria-label="Fermer">✕</button>
+    <div class="eyebrow">Soutenir ezWinner</div>
+    <h3 id="premiumPromoTitle">👑 Passe en Premium</h3>
+    <p>Funtikets en avance, analyses avancées, alertes avant les matchs et historique détaillé. Paiement simple par Natcash, activation après envoi de ton nom et de la capture du message de paiement sur WhatsApp.</p>
+    <div class="premium-promo-prices"><span>250 G<small>1 semaine</small></span><span>750 G<small>1 mois</small></span><span>1 800 G<small>3 mois</small></span></div>
+    <div class="premium-promo-actions">
+      <button id="premiumPromoSee" class="support-btn copy-btn" type="button">Voir Premium</button>
+      <button id="premiumPromoFree" class="premium-free-btn" type="button">Continuer gratuitement</button>
+    </div>
+  </div>
+</div>
 
 <p class="warn">Les tickets ne garantissent aucun gain. Les paris comportent des risques : joue avec modération, 18 ans et plus.</p>
 
@@ -1110,7 +1139,7 @@ document.querySelectorAll("[data-premium-plan]").forEach(btn => {
       b.setAttribute("aria-pressed", String(on));
     });
     const wa = $("premiumWhatsapp");
-    if(wa) wa.href = "https://wa.me/50937908878?text=" + encodeURIComponent("Bonjour, je veux ezWinner Premium : " + btn.dataset.premiumPlan);
+    if(wa) wa.href = "https://wa.me/50937908878?text=" + encodeURIComponent("Bonjour, je soutiens ezWinner avec Premium : " + btn.dataset.premiumPlan + ".\nNom : \nJe joins la capture du message de paiement Natcash.");
   };
 });
 const premiumCodeForm = $("premiumCodeForm");
@@ -1119,6 +1148,38 @@ if(premiumCodeForm) premiumCodeForm.onsubmit = e => {
   const msg = $("premiumMsg");
   if(msg) msg.textContent = "L’activation Premium n’est pas encore ouverte. Aucun code n’a été vérifié et aucun accès n’a été activé.";
 };
+
+const premiumNatcashCopy = $("premiumNatcashCopy");
+if(premiumNatcashCopy) premiumNatcashCopy.onclick = async () => {
+  try { await navigator.clipboard.writeText("41583397"); premiumNatcashCopy.textContent = "Numéro copié ✓"; }
+  catch(e){ premiumNatcashCopy.textContent = "+509 41 58 33 97"; }
+  setTimeout(() => premiumNatcashCopy.textContent = "Copier le numéro Natcash", 2200);
+};
+// Promo Premium : une fois, puis silence 3 jours après fermeture.
+const EZW_PREMIUM_PROMO_KEY = "ezwinner-premium-promo-fermee-v1";
+const EZW_PREMIUM_PROMO_DELAY = 3 * 24 * 60 * 60 * 1000;
+function closePremiumPromo(){
+  const promo = $("premiumPromo");
+  if(promo) promo.hidden = true;
+  try { localStorage.setItem(EZW_PREMIUM_PROMO_KEY, String(Date.now())); } catch(e){}
+}
+function maybeShowPremiumPromo(){
+  const promo = $("premiumPromo");
+  if(!promo || location.hash === "#premium") return;
+  let last = 0;
+  try { last = Number(localStorage.getItem(EZW_PREMIUM_PROMO_KEY) || 0); } catch(e){}
+  if(Date.now() - last >= EZW_PREMIUM_PROMO_DELAY) promo.hidden = false;
+}
+const premiumPromoClose = $("premiumPromoClose");
+if(premiumPromoClose) premiumPromoClose.onclick = closePremiumPromo;
+const premiumPromoFree = $("premiumPromoFree");
+if(premiumPromoFree) premiumPromoFree.onclick = closePremiumPromo;
+const premiumPromoSee = $("premiumPromoSee");
+if(premiumPromoSee) premiumPromoSee.onclick = () => { closePremiumPromo(); showView("premium"); };
+const premiumPromo = $("premiumPromo");
+if(premiumPromo) premiumPromo.addEventListener("click", e => { if(e.target === premiumPromo) closePremiumPromo(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && premiumPromo && !premiumPromo.hidden) closePremiumPromo(); });
+setTimeout(maybeShowPremiumPromo, 650);
 window.addEventListener("popstate", () => showView(location.hash.slice(1), false));
 const xgFmt = n => n == null ? "–" : Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
 function xgTeamBox(name, venue, stats, form){
