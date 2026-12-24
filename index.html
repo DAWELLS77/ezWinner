@@ -839,6 +839,91 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
 .teaser-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:34px;text-shadow:0 4px 18px #000}
 .teaser-lock b{font-size:15px;color:#ffe9a8}
 .teaser-cta{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:13px;background:linear-gradient(180deg,var(--gold-hi,#f8dc86),var(--gold-lo,#c99a2e));color:#151005;font:inherit;font-weight:900;cursor:pointer}
+
+/* ===== v29 : header prioritaire, nom jamais coupé ===== */
+.appbar-row{justify-content:space-between}
+.brand{flex:0 0 auto;overflow:visible}
+.brand-copy{flex:none}
+.brand-name{white-space:nowrap}
+.app-actions{flex:0 1 auto;margin-left:auto;align-items:center}
+.emoney-chip{flex:none}
+@media(max-width:700px){
+ .brand-sub{display:none}
+ .emoney-chip{min-height:36px;padding:0 8px;font-size:12px}
+}
+@media(max-width:430px){
+ .appbar{padding-left:10px;padding-right:10px}
+ .appbar-row{gap:4px}
+ .brand{gap:5px}.brand .logo{width:28px;height:28px}
+ .brand-name{font-size:17px}
+ .header-badge{width:15px;height:15px;margin-left:4px}
+ .app-actions{gap:4px}
+ .header-profile-btn{width:30px;height:30px;min-height:30px}
+ .header-avatar{width:24px;height:24px}
+ .emoney-chip{min-height:34px;padding:0 7px;font-size:11.5px}
+ .notif-btn{min-height:34px;padding:5px 7px;font-size:13px}
+ #tkbar,.menu-btn{min-height:34px;padding:5px 7px;font-size:11.5px}
+}
+@media(max-width:400px){
+ /* Ticket secondaire : accessible via le menu « Mon ticket » */
+ #tkbar{display:none!important}
+}
+@media(max-width:370px){
+ .appbar{padding-left:8px;padding-right:8px}
+ .brand .logo{width:26px;height:26px}
+ .brand-name{font-size:16px}
+ .header-badge{width:14px;height:14px;margin-left:3px}
+ .header-profile-btn{width:28px;height:28px;min-height:28px}
+ .header-avatar{width:22px;height:22px}
+ .emoney-chip{padding:0 6px;font-size:11px}
+ .notif-btn{padding:5px 6px}
+ .menu-btn{padding:5px 6px;font-size:11px}
+}
+
+/* ===== v29 : bankroll/journal digeste ===== */
+.bk-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.bk-summary div{border:1px solid rgba(248,220,134,.28);border-radius:14px;padding:10px 6px;text-align:center;background:rgba(255,255,255,.03);min-width:0}
+.bk-summary b{display:block;font-size:17px;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-summary small{opacity:.75;font-size:11px}
+.bk-fold{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:0 14px;background:rgba(255,255,255,.025)}
+.bk-fold summary{cursor:pointer;font-weight:850;padding:14px 0;list-style:none}
+.bk-fold summary::-webkit-details-marker{display:none}
+.bk-fold summary::after{content:"›";float:right;transition:transform .2s}
+.bk-fold[open] summary::after{transform:rotate(90deg)}
+.bk-fold .bkgrid{padding-bottom:14px}
+.bk-alerts{margin-top:10px}
+.bk-alerts .notice{margin-top:8px;padding:10px 12px}
+.jcard{border:1px solid rgba(255,255,255,.14);border-left:3px solid #e3b84f;border-radius:16px;padding:13px 14px;margin-top:10px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.jcard.won{border-left-color:#63c67d}.jcard.lost{border-left-color:#d96a63}
+.jcard-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jcard-head small{opacity:.75;font-weight:700}
+.jbadge{flex:none;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900}
+.jbadge.won{background:rgba(60,180,90,.18);color:#8fe6a8}.jbadge.lost{background:rgba(217,106,99,.16);color:#ff9a9a}.jbadge.pending{background:rgba(248,220,134,.14);color:#ffe9a8}
+.jcard-sels{margin:9px 0;padding:0;list-style:none;display:grid;gap:5px;font-weight:650;line-height:1.35}
+.jcard-meta{display:flex;flex-wrap:wrap;gap:6px 14px;opacity:.9;font-size:13px}
+.jcard-meta b{color:#ffe9a8}
+.jactions{display:flex;gap:6px;margin-top:11px}
+.jactions button{flex:1;min-height:40px;border:1px solid rgba(255,255,255,.18);background:#0b0b0d;color:#e8e0c8;border-radius:10px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:6px 2px}
+.jactions button.on{border-color:#e3b84f;background:rgba(227,184,79,.16);color:#ffe9a8}
+.jactions button.del{flex:0 0 42px}
+.jmore{width:100%;min-height:46px;margin-top:12px;border-radius:12px;border:1px solid rgba(248,220,134,.45);background:transparent;color:#ffe9a8;font:inherit;font-weight:850;cursor:pointer}
+.bk-table-wrap{overflow-x:auto}
+@media(max-width:430px){.bk-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bk-summary b{font-size:16px}}
+
+/* v29 mise eMoney sur chaque ticket ouvert */
+.emoney-betbox{margin-top:12px;border:1px solid rgba(248,220,134,.4);border-radius:14px;padding:0 12px;background:rgba(248,220,134,.06)}
+.emoney-betbox summary{cursor:pointer;font-weight:900;color:#ffe9a8;padding:12px 0;list-style:none}
+.emoney-betbox summary::-webkit-details-marker{display:none}
+.emoney-quick{display:flex;gap:7px;flex-wrap:wrap}
+.emoney-quick button{flex:1;min-width:70px;min-height:42px;border-radius:11px;border:1px solid rgba(248,220,134,.5);background:#0b0b0d;color:#ffe9a8;font:inherit;font-weight:900;cursor:pointer}
+.emoney-quick button.on{background:linear-gradient(180deg,#f8dc86,#c99a2e);color:#151005}
+.emoney-betbox input{width:100%;min-height:44px;margin-top:8px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:#101016;color:#fff;font:inherit;padding:0 10px;box-sizing:border-box}
+.emoney-bet-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:9px 0;font-size:13px}
+.emoney-bet-meta b{color:#ffe9a8}
+.emoney-bet-confirm{width:100%;min-height:48px;margin-bottom:12px;border:0;border-radius:12px;background:linear-gradient(180deg,#f8dc86,#c99a2e);color:#151005;font:inherit;font-weight:950;cursor:pointer}
+.emoney-bet-confirm:disabled{opacity:.6}
+.emoney-bet-done{margin-top:12px;padding:11px 12px;border-radius:12px;border:1px solid rgba(60,180,90,.5);background:rgba(60,180,90,.12);color:#8fe6a8;font-weight:850}
+.emoney-bet-done button{margin-left:8px;border:0;background:none;color:#ffe9a8;font:inherit;font-weight:900;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -966,7 +1051,7 @@ html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hi
   <div class="screen-head">
     <div class="eyebrow">Protéger le capital</div>
     <h2>Bankroll</h2>
-    <p>Règle ton capital, simule la montante avant de la subir et suis tes propres résultats sur cet appareil.</p>
+    <p>Capital, eMoney et journal personnel, en un coup d’œil.</p>
   </div>
   <div id="emoneyBankroll" class="xgpanel emoney-panel"></div>
   <div id="tkbank" class="xgpanel"></div>
@@ -1616,6 +1701,8 @@ function ticketCard(t, delay){
       const stk = el("div", "stk", t.etat === "win" ? "😄" : t.etat === "lose" ? "😢" : "🤞");
       bet.append(stk, L, R); s.appendChild(bet);
     }
+    if(t.appId && t.etat==="wait" && parseFloat(t.cote)>1 && typeof ezwEMoneyBetBox==="function")
+      s.appendChild(ezwEMoneyBetBox(t.appId,parseFloat(t.cote)));
     return s;
 }
 function renderTicketItems(box, items, emptyText){
@@ -2055,12 +2142,14 @@ async function ezwLoadPremiumContent(){
       box.appendChild(ezwItem("Premium actif", ["Aucun contenu Premium publié pour le moment."]));
       return;
     }
-    tickets.forEach(t=>box.appendChild(ezwItem("🎟️ "+(t.title||t.section||"Ticket Premium"),[
+    tickets.forEach(t=>{ const item=ezwItem("🎟️ "+(t.title||t.section||"Ticket Premium"),[
       [t.section,t.betcode?"Betcode "+t.betcode:"",t.odds?"Cote "+t.odds:"",t.suggested_stake_g?"Mise conseillée "+t.suggested_stake_g+" G":""].filter(Boolean).join(" · "),
       t.kickoff_at ? "Coup d’envoi : "+new Date(t.kickoff_at).toLocaleString("fr-FR",{timeZone:"America/Port-au-Prince"})+" (Haïti)" : "",
       ...(Array.isArray(t.legs)?t.legs.map(l=>[l.time,l.match,l.pick,l.odds?"@ "+l.odds:"",l.score].filter(Boolean).join(" · ")) : []),
       [t.status,t.result,t.notes].filter(Boolean).join(" · ")
-    ])));
+    ]);
+      if(t.status==="en_cours" && Number(t.odds)>1) item.appendChild(ezwEMoneyBetBox(t.id,Number(t.odds)));
+      box.appendChild(item); });
     analyses.forEach(a=>box.appendChild(ezwItem("🧠 "+a.match_label+" — "+a.selection,[
       [a.odds?"Cote "+a.odds:"",a.confidence?"Confiance "+a.confidence+"/5":"",a.risk?"Risque : "+a.risk:""].filter(Boolean).join(" · "),
       a.form ? "Forme : "+a.form : "", a.absences ? "Absences : "+a.absences : "", a.analysis||""
@@ -3456,24 +3545,36 @@ function renderTicketKeepFocus(inp){
   const n = $("tkticket").querySelector("input");
   if(n){ n.focus(); n.value = v; try{ n.setSelectionRange(pos, pos); }catch(e){} }
 }
+let bkJournalShown=10;
+function bkFold(title,open){const d=document.createElement("details");d.className="bk-fold";if(open)d.open=true;const sm=document.createElement("summary");sm.textContent=title;d.appendChild(sm);return d;}
 function renderBank(){
   const box = $("tkbank"); if(!box) return;
   box.innerHTML = "";
-  box.appendChild(el("h3", "", "Réglages et protection du capital"));
-  box.appendChild(el("div", "sub2", "Réglages et journal stockés uniquement sur cet appareil (localStorage), aucun compte. La mise conseillée suit le quart de Kelly, plafonné à 5 % du capital ; value négative = 0 G, on passe."));
+  box.appendChild(el("h3", "", "Capital réel (G)"));
+  const settled = tkJournal.filter(j => j.status !== "pending");
+  const profit = settled.reduce((a,j)=>a+(j.status==="won"?j.stake*((j.odds||1)-1):-j.stake),0);
+  const sum=el("div","bk-summary");
+  [[tkFmtG(Number(tkBank.capital)||0),"Capital"],["Palier "+(tkBank.palier||1),"Montante"],
+   [tkFmtG(Number(tkBank.base)||0),"Mise de base"],
+   [(profit>=0?"+":"")+tkFmtG(profit),"Profit journal"]]
+   .forEach(([v,l])=>{const d=el("div");d.append(el("b","",v),el("small","",l));sum.appendChild(d);});
+  box.appendChild(sum);
+  const fold=bkFold("⚙️ Réglages du capital");
+  fold.appendChild(el("div","sub2","Stockés sur cet appareil. Mise conseillée : quart de Kelly, plafonnée à 5 % du capital."));
   const grid = el("div", "bkgrid");
   [["capital", "Capital total (G)"], ["base", "Mise de base palier 1 (G)"], ["palier", "Palier actuel"], ["target", "Cote cible montante"]].forEach(([k, label]) => {
     const d = el("div");
     d.appendChild(el("label", "", label));
     const inp = document.createElement("input");
     inp.type = "text"; inp.inputMode = "decimal"; inp.value = String(tkBank[k]).replace(".", ",");
+    inp.setAttribute("aria-label",label);
     inp.oninput = () => {
       const v = parseFloat(String(inp.value).replace(",", "."));
       if(v > 0){ tkBank[k] = v; tkStore.set("ezw_bankroll_v1", tkBank); renderBankSim(); renderTicket(); }
     };
     d.appendChild(inp); grid.appendChild(d);
   });
-  box.appendChild(grid);
+  fold.appendChild(grid); box.appendChild(fold);
   const sim = el("div"); sim.id = "bksim"; box.appendChild(sim);
   const jbox = el("div"); jbox.id = "bkjournal"; box.appendChild(jbox);
   renderBankSim(); renderJournal();
@@ -3482,66 +3583,88 @@ function renderBankSim(){
   const sim = $("bksim"); if(!sim) return;
   const cap = Number(tkBank.capital) || 0, base = Number(tkBank.base) || 100, odds = Number(tkBank.target) || 1.65;
   sim.innerHTML = "";
-  sim.appendChild(el("h3", "", "Simulateur de montante (cote " + String(odds).replace(".", ",") + ")"));
-  sim.appendChild(el("div", "sub2", "Chaque palier vise à récupérer les pertes précédentes + le bénéfice du palier 1. Le risque honnête : enchaîner les pertes arrive, et la mise explose."));
+  const fold=bkFold("📈 Simulateur de montante · cote " + String(odds).replace(".", ","));
+  const wrap=el("div","bk-table-wrap");
   const table = el("table");
   const head = el("tr"); ["Palier", "Mise", "Risque cumulé", "% capital"].forEach(t => head.appendChild(el("th", "", t)));
   table.appendChild(head);
-  let lost = 0;
-  const simNotices = [];
+  let lost = 0; const alerts=[];
   for(let i = 1; i <= 6; i++){
-    const stake = lost / (odds - 1) + base;
-    lost += stake;
+    const stake = lost / (odds - 1) + base; lost += stake;
     const tr = el("tr");
     tr.append(el("td", "", "Palier " + i + (i === Number(tkBank.palier) ? " ← actuel" : "")), el("td", "", tkFmtG(stake)), el("td", "", tkFmtG(lost)), el("td", "", cap ? Math.round(stake / cap * 100) + " %" : "–"));
     table.appendChild(tr);
-    if(cap && stake > cap * 0.10) simNotices.push(noticeBox("warn", "Mise élevée au palier " + i, "La mise (" + tkFmtG(stake) + ") dépasse 10 % de ton capital. Réduis ou arrête la montante, ne force pas."));
-    if(cap && lost > cap){ simNotices.push(noticeBox("bad", "Risque maximal au palier " + i, "Le risque cumulé dépasse tout ton capital : cette montante peut te ruiner.")); break; }
+    if(cap && stake > cap * 0.10) alerts.push(["warn","Palier "+i+" : mise > 10 % du capital ("+tkFmtG(stake)+"). Réduis ou arrête."]);
+    if(cap && lost > cap){ alerts.push(["bad","Palier "+i+" : risque cumulé > capital. Cette montante peut te ruiner."]); break; }
   }
-  sim.appendChild(table);
-  simNotices.forEach(n => sim.appendChild(n));
+  wrap.appendChild(table); fold.appendChild(wrap);
   const pLose = 1 - 1 / odds;
-  sim.appendChild(noticeBox("neutral", "Séries de pertes", "3 pertes d'affilée : " + xgPct(Math.pow(pLose, 3)) + " · 5 pertes : " + xgPct(Math.pow(pLose, 5)) + " (à cote juste). Dimensionne pour survivre, pas pour rêver."));
+  alerts.push(["neutral","Séries de pertes : 3 d’affilée "+xgPct(Math.pow(pLose,3))+" · 5 : "+xgPct(Math.pow(pLose,5))+" (à cote juste)."]);
+  const af=bkFold("⚠️ Alertes risque ("+alerts.length+")"); af.classList.add("bk-alerts");
+  alerts.forEach(([lvl,txt])=>af.appendChild(noticeBox(lvl,"",txt)));
+  fold.appendChild(af); sim.appendChild(fold);
 }
 function renderJournal(){
   const jbox = $("bkjournal"); if(!jbox) return;
   jbox.innerHTML = "";
-  jbox.appendChild(el("h3", "", "Journal personnel (cet appareil)"));
+  jbox.appendChild(el("h3", "", "🧾 Journal personnel"));
+  if(!tkJournal.length){ jbox.appendChild(el("div","sub2","Aucun ticket enregistré. Compose un ticket dans Mon ticket, puis « Enregistrer au journal ».")); return; }
   const settled = tkJournal.filter(j => j.status !== "pending");
-  if(!tkJournal.length){ jbox.appendChild(el("div", "", "Aucun ticket enregistré. Compose un ticket dans Mon ticket, puis « Enregistrer au journal ».")); return; }
-  const staked = settled.reduce((a, j) => a + j.stake, 0);
-  const profit = settled.reduce((a, j) => a + (j.status === "won" ? j.stake * ((j.odds || 1) - 1) : -j.stake), 0);
-  jbox.appendChild(el("div", "", settled.length + " ticket(s) réglé(s) · profit " + (profit >= 0 ? "+" : "") + tkFmtG(profit) +
-    (staked ? " · ROI personnel " + (profit / staked * 100).toFixed(1).replace(".", ",") + " %" : "") + "."));
-  if(settled.length < 30) jbox.appendChild(noticeBox("warn", "Échantillon faible", "Trop tôt pour conclure sur ton ROI : attends au moins 30 tickets réglés."));
-  if(settled.length > 1){
-    let cum = 0; const pts = settled.slice().reverse().map(j => { cum += j.status === "won" ? j.stake * ((j.odds || 1) - 1) : -j.stake; return cum; });
-    const min = Math.min(0, ...pts), max = Math.max(0, ...pts), rg = (max - min) || 1;
-    const coords = pts.map((v, i) => (i / (pts.length - 1) * 300).toFixed(1) + "," + (58 - (v - min) / rg * 52).toFixed(1)).join(" ");
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 300 64"); svg.setAttribute("style", "width:100%;height:64px;margin-top:6px");
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-    line.setAttribute("points", coords); line.setAttribute("fill", "none");
-    line.setAttribute("stroke", profit >= 0 ? "#63c67d" : "#d96a63"); line.setAttribute("stroke-width", "2.5");
+  const won = settled.filter(j=>j.status==="won").length;
+  const staked = settled.reduce((a,j)=>a+j.stake,0);
+  const profit = settled.reduce((a,j)=>a+(j.status==="won"?j.stake*((j.odds||1)-1):-j.stake),0);
+  const sum=el("div","bk-summary");
+  [[settled.length+" réglé(s)","Tickets"],[settled.length?Math.round(won/settled.length*100)+" %":"—","Réussite"],
+   [(profit>=0?"+":"")+tkFmtG(profit),"Profit"],
+   [staked?(profit/staked*100).toFixed(1).replace(".",",")+" %":"—","ROI"]]
+   .forEach(([v,l])=>{const d=el("div");d.append(el("b","",v),el("small","",l));sum.appendChild(d);});
+  jbox.appendChild(sum);
+  if(settled.length>1){
+    let cum=0; const pts=settled.slice().reverse().map(j=>cum+=j.status==="won"?j.stake*((j.odds||1)-1):-j.stake);
+    const min=Math.min(0,...pts),max=Math.max(0,...pts),rg=(max-min)||1;
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 300 64"); svg.setAttribute("style","width:100%;height:56px");
+    const line=document.createElementNS("http://www.w3.org/2000/svg","polyline");
+    line.setAttribute("points",pts.map((v,i)=>(i/(pts.length-1)*300).toFixed(1)+","+(58-(v-min)/rg*52).toFixed(1)).join(" "));
+    line.setAttribute("fill","none"); line.setAttribute("stroke",profit>=0?"#63c67d":"#d96a63"); line.setAttribute("stroke-width","2.5");
     svg.appendChild(line); jbox.appendChild(svg);
-    jbox.appendChild(el("div", "sub2", "Courbe de profit cumulé (tickets réglés, du plus ancien au plus récent)."));
   }
-  tkJournal.slice(0, 10).forEach(j => {
-    const d = el("div", "jentry");
-    d.appendChild(el("div", "", new Date(j.date).toLocaleDateString("fr-FR") + " · " + j.sels.join(" + ") + " · cote " + (j.odds ? String(j.odds).replace(".", ",") : "–") + " · mise " + tkFmtG(j.stake) + " · " +
-      (j.status === "won" ? "✅ Gagné" : j.status === "lost" ? "❌ Perdu" : "⏳ En cours")));
-    const jb = el("div", "jb");
-    [["won", "Gagné"], ["lost", "Perdu"], ["pending", "En cours"], ["del", "Supprimer"]].forEach(([st, label]) => {
-      const b = el("button", "", label);
-      b.onclick = () => {
-        if(st === "del") tkJournal = tkJournal.filter(x => x.id !== j.id);
-        else j.status = st;
-        tkStore.set("ezw_journal_v1", tkJournal); renderJournal();
-      };
-      jb.appendChild(b);
+  if(settled.length<30){
+    const af=bkFold("ℹ️ Échantillon faible"); af.classList.add("bk-alerts");
+    af.appendChild(noticeBox("warn","","Trop tôt pour conclure sur ton ROI : vise au moins 30 tickets réglés."));
+    jbox.appendChild(af);
+  }
+  tkJournal.slice(0,bkJournalShown).forEach(j=>{
+    const card=el("article","jcard "+(j.status==="won"?"won":j.status==="lost"?"lost":"pending"));
+    const head=el("div","jcard-head");
+    head.append(el("small","",new Date(j.date).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})),
+      el("span","jbadge "+(j.status==="won"?"won":j.status==="lost"?"lost":"pending"),
+        j.status==="won"?"✅ Gagné":j.status==="lost"?"❌ Perdu":"⏳ En cours"));
+    card.appendChild(head);
+    const ul=el("ul","jcard-sels");
+    (j.sels||[]).forEach(sel=>ul.appendChild(el("li","","• "+sel)));
+    card.appendChild(ul);
+    const meta=el("div","jcard-meta");
+    meta.append(el("span","","Cote ",),el("span","","Mise "));
+    meta.children[0].appendChild(el("b","",j.odds?String(j.odds).replace(".",","):"–"));
+    meta.children[1].appendChild(el("b","",tkFmtG(j.stake)));
+    if(j.odds){const r=el("span","","Retour ");r.appendChild(el("b","",tkFmtG(j.stake*j.odds)));meta.appendChild(r);}
+    card.appendChild(meta);
+    const acts=el("div","jactions");
+    [["won","Gagné"],["lost","Perdu"],["pending","En cours"]].forEach(([st,label])=>{
+      const b=el("button",j.status===st?"on":"",label); b.type="button";
+      b.onclick=()=>{j.status=st;tkStore.set("ezw_journal_v1",tkJournal);renderJournal();};
+      acts.appendChild(b);
     });
-    d.appendChild(jb); jbox.appendChild(d);
+    const del=el("button","del","🗑"); del.type="button"; del.setAttribute("aria-label","Supprimer ce ticket du journal");
+    del.onclick=()=>{tkJournal=tkJournal.filter(x=>x.id!==j.id);tkStore.set("ezw_journal_v1",tkJournal);renderJournal();};
+    acts.appendChild(del); card.appendChild(acts); jbox.appendChild(card);
   });
+  if(tkJournal.length>bkJournalShown){
+    const more=el("button","jmore","Voir plus de tickets ("+(tkJournal.length-bkJournalShown)+" restants)"); more.type="button";
+    more.onclick=()=>{bkJournalShown+=10;renderJournal();};
+    jbox.appendChild(more);
+  }
 }
 renderSections(); renderTabs(); renderTicket(); renderBank();
 showView(location.hash.slice(1) || "montante", false);
@@ -3852,6 +3975,7 @@ ezwNotifInit();
 let ezwEMoney={balance:null,ledger:[],bets:[],ready:false,msg:""};
 let ezwMembers=[];
 const ezwFmtEMoney=n=>"£ "+Math.round(Number(n)||0).toLocaleString("fr-FR");
+const ezwFmtEMoneyCompact=n=>{const v=Math.round(Number(n)||0);if(Math.abs(v)<10000)return ezwFmtEMoney(v);const k=v/1000;return "£"+(Number.isInteger(k)?k:k.toFixed(1).replace(".",","))+"k";};
 function ezwEMoneyLocalEstimate(){
   if(!ezwUser) return null;
   const days=ezwPremiumCumulDays(ezwSubscriptions);
@@ -3860,8 +3984,9 @@ function ezwEMoneyLocalEstimate(){
 function ezwRenderEMoney(){
   const bal=ezwEMoney.balance!=null?ezwEMoney.balance:ezwEMoneyLocalEstimate();
   const chip=$("headerEMoney");
-  if(chip){ chip.hidden=!ezwUser; chip.textContent=bal==null?"£ —":ezwFmtEMoney(bal); }
+  if(chip){ chip.hidden=!ezwUser; chip.textContent=bal==null?"£ —":ezwFmtEMoneyCompact(bal); chip.title=bal==null?"Mon solde eMoney":"Solde eMoney : "+ezwFmtEMoney(bal); chip.setAttribute("aria-label",chip.title); }
   if($("profileEMoney")) $("profileEMoney").textContent=bal==null?"£ —":ezwFmtEMoney(bal);
+  window.__ezwBal=bal; window.__ezwBetIds=new Set((ezwEMoney.bets||[]).map(b=>b.ticket_id));
   const acts=$("profileAdminActions"); if(acts) acts.hidden=!ezwIsAdmin;
   ezwRenderEMoneyBankroll(bal);
 }
@@ -3938,11 +4063,65 @@ window.ezwOpenPublicProfile=function(id,fallback){
   $("publicProfileTier").textContent=badge.label;
   $("publicProfile").hidden=false;
 };
+
+function ezwEMoneyBetBox(ticketId,odds){
+  if(window.__ezwBetIds && window.__ezwBetIds.has(ticketId)){
+    const done=el("div","emoney-bet-done","✅ Pari eMoney déjà placé sur ce ticket.");
+    const go=el("button","","Voir dans Bankroll"); go.type="button"; go.onclick=()=>showView("bankroll");
+    done.appendChild(go); return done;
+  }
+  const box=document.createElement("details"); box.className="emoney-betbox";
+  const sm=document.createElement("summary"); sm.textContent="🪙 Miser en eMoney £"; box.appendChild(sm);
+  if(!ezwUser){
+    box.appendChild(el("div","sub2","Crée un compte gratuit : £ 1 000 offerts pour miser en fictif."));
+    const go=el("button","emoney-bet-confirm","Créer mon compte gratuit"); go.type="button";
+    go.onclick=()=>showView("premium"); box.appendChild(go); return box;
+  }
+  let stake=100;
+  const quick=el("div","emoney-quick");
+  const input=document.createElement("input"); input.type="number"; input.min="10"; input.step="10";
+  input.placeholder="Mise personnalisée (£)"; input.setAttribute("aria-label","Mise eMoney personnalisée");
+  const meta=el("div","emoney-bet-meta");
+  const msg=el("div","premium-msg"); msg.setAttribute("aria-live","polite");
+  const confirmBtn=el("button","emoney-bet-confirm",""); confirmBtn.type="button";
+  function refresh(){
+    const bal=window.__ezwBal;
+    meta.innerHTML="";
+    const r=el("span","","Retour potentiel "); r.appendChild(el("b","",ezwFmtEMoney(Math.floor(stake*odds))));
+    const a=el("span","","Solde après "); a.appendChild(el("b","",bal==null?"£ —":ezwFmtEMoney(bal-stake)));
+    meta.append(r,a);
+    confirmBtn.textContent="Confirmer la mise de "+ezwFmtEMoney(stake);
+    confirmBtn.disabled=!(stake>0)||(bal!=null&&stake>bal);
+    if(bal!=null&&stake>bal) msg.textContent="Solde eMoney insuffisant.";
+    else if(msg.textContent==="Solde eMoney insuffisant.") msg.textContent="";
+  }
+  [100,500,1000].forEach(v=>{
+    const b=el("button",v===stake?"on":"","£ "+v); b.type="button";
+    b.onclick=()=>{stake=v;input.value="";quick.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));refresh();};
+    quick.appendChild(b);
+  });
+  input.oninput=()=>{const v=Math.round(Number(input.value)||0); if(v>0){stake=v;quick.querySelectorAll("button").forEach(x=>x.classList.remove("on"));} refresh();};
+  confirmBtn.onclick=async()=>{
+    if(!confirm("Miser "+ezwFmtEMoney(stake)+" fictifs sur ce ticket ? Retour potentiel "+ezwFmtEMoney(Math.floor(stake*odds))+".")) return;
+    confirmBtn.disabled=true; msg.textContent="Mise eMoney…";
+    try{
+      const data=await ezwFetch("/rest/v1/rpc/emoney_place_bet",{method:"POST",
+        body:JSON.stringify({p_ticket_id:ticketId,p_stake:stake})});
+      ezwEMoney={balance:data.balance,ledger:data.ledger||[],bets:data.bets||[],ready:true,msg:""};
+      ezwRenderEMoney();
+      const done=el("div","emoney-bet-done","✅ Mise placée : "+ezwFmtEMoney(stake)+" · retour potentiel "+ezwFmtEMoney(Math.floor(stake*odds))+" · nouveau solde "+ezwFmtEMoney(data.balance)+".");
+      const go=el("button","","Historique Bankroll"); go.type="button"; go.onclick=()=>showView("bankroll");
+      done.appendChild(go); box.replaceWith(done);
+    }catch(err){ msg.textContent=err.message||"Mise impossible."; confirmBtn.disabled=false; }
+  };
+  box.append(quick,input,meta,msg,confirmBtn); refresh();
+  return box;
+}
 function ezwRenderEMoneyBankroll(bal){
   const box=$("emoneyBankroll"); if(!box) return;
   box.innerHTML="";
   box.appendChild(el("h3","","🪙 Bankroll eMoney £"));
-  box.appendChild(el("div","sub2","Crédits fictifs seulement : mise sur les tickets de l’app, suis tes gains et pertes en eMoney. Aucune valeur réelle, aucun retrait, aucune promesse."));
+  box.appendChild(el("div","sub2","Crédits fictifs, aucune valeur réelle."));
   if(!ezwUser){
     box.appendChild(el("div","","Crée un compte gratuit pour recevoir £ 1 000. Bronze £ 5 000 · Argent £ 10 000 · Or £ 50 000, gardés après expiration."));
     const go=el("button","emoney-bet-btn","Créer mon compte gratuit"); go.type="button";
@@ -4012,13 +4191,15 @@ function ezwRenderEMoneyBankroll(bal){
     });
   }
   if(led.length){
-    box.appendChild(el("h3","","Historique eMoney"));
+    const fold=document.createElement("details"); fold.className="bk-fold";
+    const sm=document.createElement("summary"); sm.textContent="Historique eMoney"; fold.appendChild(sm);
     [...led].reverse().slice(0,10).forEach(x=>{
       const row=el("div","emoney-row");
       row.append(el("span","",String(x.label||x.kind).replaceAll("\u018f","£")),
         el("span",Number(x.amount)>=0?"pos":"neg",(Number(x.amount)>=0?"+":"")+ezwFmtEMoney(x.amount)));
-      box.appendChild(row);
+      fold.appendChild(row);
     });
+    box.appendChild(fold);
   }
 }
 window.ezwCollapseProfileEdit=function(){
