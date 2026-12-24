@@ -44,6 +44,23 @@ h1 b{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-ba
   text-decoration:none;cursor:pointer;white-space:nowrap;
 }
 .top-links a{color:#8ee6a8;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+.bell{position:relative;min-width:42px;padding-left:8px!important;padding-right:8px!important;font-size:18px!important}
+.badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;border:2px solid #07070a}
+.badge[hidden]{display:none}
+.notifs{margin:0 0 14px;padding:16px;border:1px solid rgba(224,178,74,.35);border-radius:17px;background:linear-gradient(180deg,#1a1710,#0f0f12);box-shadow:0 14px 32px rgba(0,0,0,.5)}
+.notifs[hidden]{display:none}.notifs h2{font-size:22px}.notifs p{color:#ddd5bd;font-size:13.5px;line-height:1.5;margin-top:7px}
+.notif-tools{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.notif-tools button,.notif-enable{min-height:40px;border:1px solid #4a3d1c;border-radius:11px;background:rgba(224,178,74,.09);color:var(--gold-hi);padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.notif-enable{width:100%;border:0;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;margin-top:10px}
+.notif-list{display:grid;gap:8px;margin-top:12px}
+.notif-item{width:100%;text-align:left;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.03);color:var(--ink);padding:11px 12px;font:inherit;cursor:pointer}
+.notif-item.unread{border-color:rgba(224,178,74,.65);background:rgba(224,178,74,.09)}
+.notif-item b{display:block;color:#fff;font-size:14.5px}.notif-item span{display:block;color:#cfc7ae;font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.notif-item small{display:block;color:var(--mute);font-size:11.5px;margin-top:5px}
+.notif-settings{display:grid;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.notif-settings label{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#eee5cc;font-size:14px;font-weight:700;cursor:pointer}
+.notif-settings input{width:46px;height:26px;accent-color:#e0b24a;flex:none}
+.notif-empty{color:var(--mute);text-align:center;padding:18px 8px;border:1px dashed #3a3320;border-radius:13px}
 .sub{margin-top:9px;text-align:center;color:var(--gold);font-size:11px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}
 .support{
   margin:0 0 14px;padding:16px;border:1px solid rgba(224,178,74,.35);border-radius:17px;
@@ -218,12 +235,31 @@ h2{color:#fff;font-size:31px;line-height:1.1;letter-spacing:-.7px;margin-top:3px
         <h1>ez<b>Winner</b></h1>
       </div>
       <div class="top-links">
+        <button class="bell" id="notifToggle" type="button" aria-expanded="false" aria-controls="notifs" aria-label="Notifications">🔔<span class="badge" id="notifBadge" hidden>0</span></button>
         <button id="supportToggle" type="button" aria-expanded="false" aria-controls="support">⭐ Soutenir</button>
         <a href="https://chat.whatsapp.com/BVqs6UZzItY47C5e2UWDuw?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">💬 Groupe</a>
       </div>
     </div>
     <div class="sub">Montante · Funtikets · Basket-ball</div>
   </header>
+
+  <section class="notifs" id="notifs" hidden aria-label="Notifications">
+    <div class="eyebrow">Résultats des tickets</div>
+    <h2>Notifications</h2>
+    <p>Nouveau ticket, résultat gagné/perdu, match bientôt et coup d’envoi. Les alertes arrivent quand l’app est ouverte, et les changements sont rattrapés à la réouverture.</p>
+    <button class="notif-enable" id="notifEnable" type="button">Activer les notifications du téléphone</button>
+    <div class="notif-tools">
+      <button id="notifReadAll" type="button">Tout marquer lu</button>
+      <button id="notifClear" type="button">Effacer</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+    <div class="notif-settings" aria-label="Réglages des notifications">
+      <label>Résultats gagné / perdu <input type="checkbox" data-notif-setting="result"></label>
+      <label>Nouveaux tickets <input type="checkbox" data-notif-setting="new"></label>
+      <label>Match bientôt / coup d’envoi <input type="checkbox" data-notif-setting="kickoff"></label>
+      <label>Alerte sur le téléphone <input type="checkbox" data-notif-setting="browser"></label>
+    </div>
+  </section>
 
   <section class="support" id="support" hidden aria-label="Soutenir ezWinner">
     <div class="eyebrow">ezWinner reste gratuit</div>
@@ -310,8 +346,8 @@ try {
 function saveCollapsed() {
   try { localStorage.setItem(COLLAPSED_KEY, JSON.stringify(collapsedTickets)); } catch (e) {}
 }
-function ticketId(t) {
-  return [current, t.date || "", t.betcode || "", t.match1 || "", t.cote || ""].join("|");
+function ticketId(t, section) {
+  return [section || current, t.date || "", t.betcode || "", t.match1 || "", t.cote || ""].join("|");
 }
 const state = {};
 Object.keys(SECTIONS).forEach(key => { state[key] = { tickets: [], loaded: false, loading: false }; });
@@ -761,6 +797,210 @@ function ticketCard(t, index) {
   return card;
 }
 
+
+/* Notifications résultats : comparaison des CSV publiés, sans serveur. */
+const NOTIF_KEY = "ezwinner-v34-notifications";
+const NOTIF_SETTINGS_KEY = "ezwinner-v34-notification-settings";
+const NOTIF_SEEN_KEY = "ezwinner-v34-notification-seen";
+const NOTIF_SNAPSHOT_KEY = "ezwinner-v34-notification-snapshot";
+const NOTIF_TYPES = { result: "Résultat", new: "Nouveau ticket", kickoff: "Coup d’envoi" };
+let notifSettings = { result: true, new: true, kickoff: true, browser: true };
+let notifications = [];
+let notifSeen = {};
+let notifSnapshot = null;
+try {
+  const savedSettings = JSON.parse(localStorage.getItem(NOTIF_SETTINGS_KEY) || "{}");
+  if (savedSettings && typeof savedSettings === "object") notifSettings = { ...notifSettings, ...savedSettings };
+  const savedList = JSON.parse(localStorage.getItem(NOTIF_KEY) || "[]");
+  if (Array.isArray(savedList)) notifications = savedList.slice(0, 50);
+  const savedSeen = JSON.parse(localStorage.getItem(NOTIF_SEEN_KEY) || "{}");
+  if (savedSeen && typeof savedSeen === "object" && !Array.isArray(savedSeen)) notifSeen = savedSeen;
+  const savedSnapshot = JSON.parse(localStorage.getItem(NOTIF_SNAPSHOT_KEY) || "null");
+  if (savedSnapshot && typeof savedSnapshot === "object" && !Array.isArray(savedSnapshot)) notifSnapshot = savedSnapshot;
+} catch (e) {}
+
+function saveNotifications() {
+  try {
+    localStorage.setItem(NOTIF_KEY, JSON.stringify(notifications.slice(0, 50)));
+    localStorage.setItem(NOTIF_SETTINGS_KEY, JSON.stringify(notifSettings));
+    const seenKeys = Object.keys(notifSeen).slice(-400);
+    const trimmed = {};
+    seenKeys.forEach(key => { trimmed[key] = notifSeen[key]; });
+    notifSeen = trimmed;
+    localStorage.setItem(NOTIF_SEEN_KEY, JSON.stringify(notifSeen));
+    if (notifSnapshot) localStorage.setItem(NOTIF_SNAPSHOT_KEY, JSON.stringify(notifSnapshot));
+  } catch (e) {}
+}
+
+function ticketMatches(t) {
+  const matches = [];
+  for (let n = 1; n <= 20; n++) {
+    if (t["match" + n]) matches.push([t["match" + n], t["prono" + n] || "–", t["score" + n] || "", t["date" + n] || t.date || ""]);
+  }
+  return matches;
+}
+function ticketSignature(t) {
+  return [t.etat, t.statut || "", t.resultat || "", ticketMatches(t).map(m => m[2]).join("~")].join("|");
+}
+function ticketNotifTitle(section, t) {
+  const label = SECTIONS[section].label;
+  if (section === "montante" && t.palier) return label + " · " + t.palier;
+  if (section === "funtikets" && t.titre) return label + " · " + t.titre;
+  return label;
+}
+function ticketNotifBody(t) {
+  const scores = ticketMatches(t).map(m => m[2]).filter(Boolean).join(" · ");
+  return [t.betcode ? "Betcode " + t.betcode : "", t.cote ? "cote " + t.cote : "", scores].filter(Boolean).join(" · ");
+}
+
+async function browserNotify(item) {
+  if (!notifSettings.browser || !("Notification" in window) || Notification.permission !== "granted") return;
+  const options = {
+    body: item.body,
+    tag: item.id,
+    icon: "icon-192.png",
+    badge: "icon-192.png",
+    data: { section: item.section, url: "./#" + item.section }
+  };
+  try {
+    if ("serviceWorker" in navigator) {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.showNotification(item.title, options);
+      return;
+    }
+  } catch (e) {}
+  try { new Notification(item.title, options); } catch (e) {}
+}
+
+function addNotification(type, section, title, body, dedupKey) {
+  if (!notifSettings[type] || notifSeen[dedupKey]) return false;
+  notifSeen[dedupKey] = Date.now();
+  const item = {
+    id: dedupKey, type, section, title, body,
+    at: new Date().toISOString(), read: false
+  };
+  notifications = [item, ...notifications.filter(n => n.id !== dedupKey)].slice(0, 50);
+  saveNotifications();
+  renderNotifications();
+  browserNotify(item);
+  return true;
+}
+
+function checkTicketChanges(section, tickets) {
+  const previous = notifSnapshot && notifSnapshot[section];
+  const next = {};
+  tickets.forEach(t => { next[ticketId(t, section)] = ticketSignature(t); });
+  if (!notifSnapshot) notifSnapshot = {};
+  notifSnapshot[section] = next;
+  saveNotifications();
+  if (!previous) return; /* Premier lancement : référence silencieuse, pas de spam. */
+
+  tickets.forEach(t => {
+    const id = ticketId(t, section);
+    const old = previous[id];
+    const title = ticketNotifTitle(section, t);
+    const body = ticketNotifBody(t);
+    if (!old) {
+      if (t.etat === "win" || t.etat === "lose") {
+        addNotification("result", section,
+          (t.etat === "win" ? "✅ Ticket gagné · " : "❌ Ticket perdu · ") + title,
+          body, "result|" + id + "|" + t.etat);
+      } else {
+        addNotification("new", section, "🎟️ Nouveau ticket · " + title, body, "new|" + id);
+      }
+      return;
+    }
+    const oldEtat = String(old).split("|")[0];
+    if (oldEtat !== t.etat && (t.etat === "win" || t.etat === "lose")) {
+      addNotification("result", section,
+        (t.etat === "win" ? "✅ Ticket gagné · " : "❌ Ticket perdu · ") + title,
+        body, "result|" + id + "|" + t.etat);
+    }
+  });
+}
+
+function matchKickoff(match) {
+  const score = String(match[2] || "");
+  const time = score.match(/(\d{1,2})h(\d{2})/i);
+  if (!time || !match[3]) return null;
+  const date = new Date(match[3] + "T00:00:00");
+  if (Number.isNaN(date.getTime())) return null;
+  date.setHours(Number(time[1]), Number(time[2]), 0, 0);
+  return date;
+}
+
+function checkKickoffs() {
+  if (!notifSettings.kickoff) return;
+  const now = Date.now();
+  Object.keys(SECTIONS).forEach(section => {
+    state[section].tickets.filter(t => t.etat === "wait").forEach(t => {
+      ticketMatches(t).forEach((match, index) => {
+        const kickoff = matchKickoff(match);
+        if (!kickoff) return;
+        const diff = kickoff.getTime() - now;
+        const base = "kickoff|" + ticketId(t, section) + "|" + index + "|" + kickoff.toISOString();
+        const body = match[0] + " · " + match[1] + (t.betcode ? " · Betcode " + t.betcode : "");
+        if (diff > 0 && diff <= 30 * 60 * 1000) {
+          addNotification("kickoff", section, "⏰ Match bientôt · " + SECTIONS[section].label, body, base + "|soon");
+        } else if (diff <= 0 && diff >= -10 * 60 * 1000) {
+          addNotification("kickoff", section, "⚽ Coup d’envoi · " + SECTIONS[section].label, body, base + "|start");
+        }
+      });
+    });
+  });
+}
+
+function renderNotifications() {
+  const unread = notifications.filter(n => !n.read).length;
+  const badge = $("notifBadge");
+  badge.hidden = unread === 0;
+  badge.textContent = unread > 99 ? "99+" : String(unread);
+  $("notifToggle").setAttribute("aria-label", unread ? "Notifications, " + unread + " non lues" : "Notifications");
+  document.querySelectorAll("[data-notif-setting]").forEach(input => {
+    input.checked = !!notifSettings[input.dataset.notifSetting];
+  });
+  const enable = $("notifEnable");
+  if (!("Notification" in window)) {
+    enable.textContent = "Alertes téléphone non disponibles sur ce navigateur";
+    enable.disabled = true;
+  } else if (Notification.permission === "granted") {
+    enable.textContent = "✓ Alertes téléphone activées";
+    enable.disabled = true;
+  } else if (Notification.permission === "denied") {
+    enable.textContent = "Alertes bloquées dans les réglages du navigateur";
+    enable.disabled = true;
+  } else {
+    enable.textContent = "Activer les notifications du téléphone";
+    enable.disabled = false;
+  }
+  const list = $("notifList");
+  list.innerHTML = "";
+  if (!notifications.length) {
+    list.appendChild(el("div", "notif-empty", "Aucune notification pour le moment."));
+    return;
+  }
+  notifications.forEach(item => {
+    const button = el("button", "notif-item" + (item.read ? "" : " unread"));
+    button.type = "button";
+    const when = new Date(item.at);
+    button.append(
+      el("b", "", item.title),
+      el("span", "", item.body || NOTIF_TYPES[item.type] || ""),
+      el("small", "", (SECTIONS[item.section] ? SECTIONS[item.section].label + " · " : "") +
+        (Number.isNaN(when.getTime()) ? "" : when.toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })))
+    );
+    button.onclick = () => {
+      item.read = true;
+      saveNotifications();
+      $("notifs").hidden = true;
+      $("notifToggle").setAttribute("aria-expanded", "false");
+      showSection(item.section, true);
+      renderNotifications();
+    };
+    list.appendChild(button);
+  });
+}
+
 function renderStats() {
   const tickets = state[current].tickets;
   const won = tickets.filter(t => t.etat === "win").length;
@@ -870,6 +1110,8 @@ async function loadSection(key, force) {
   }
   st.tickets = toTickets(csv);
   st.loaded = true;
+  checkTicketChanges(key, st.tickets);
+  checkKickoffs();
   if (key === current) {
     $("updated").textContent = (fromCache ? "Dernière copie enregistrée · " : "Mis à jour à ") +
       new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -900,6 +1142,37 @@ $("collapseAll").onclick = () => {
   saveCollapsed();
   renderList();
 };
+$("notifToggle").onclick = () => {
+  const panel = $("notifs");
+  panel.hidden = !panel.hidden;
+  $("notifToggle").setAttribute("aria-expanded", String(!panel.hidden));
+  if (!panel.hidden) {
+    renderNotifications();
+    panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+};
+$("notifEnable").onclick = async () => {
+  if (!("Notification" in window)) return;
+  try { await Notification.requestPermission(); } catch (e) {}
+  renderNotifications();
+};
+$("notifReadAll").onclick = () => {
+  notifications.forEach(n => { n.read = true; });
+  saveNotifications();
+  renderNotifications();
+};
+$("notifClear").onclick = () => {
+  notifications = [];
+  saveNotifications();
+  renderNotifications();
+};
+document.querySelectorAll("[data-notif-setting]").forEach(input => {
+  input.onchange = () => {
+    notifSettings[input.dataset.notifSetting] = input.checked;
+    saveNotifications();
+    renderNotifications();
+  };
+});
 $("supportToggle").onclick = () => {
   const panel = $("support");
   panel.hidden = !panel.hidden;
@@ -920,7 +1193,25 @@ $("refresh").onclick = () => loadSection(current, true);
 window.addEventListener("hashchange", () => showSection(location.hash.slice(1), false));
 window.addEventListener("popstate", () => showSection(location.hash.slice(1), false));
 
+renderNotifications();
 showSection(location.hash.slice(1), false);
+Object.keys(SECTIONS).forEach(key => loadSection(key, false));
+setInterval(() => {
+  if (document.visibilityState === "visible") {
+    Object.keys(SECTIONS).forEach(key => loadSection(key, true));
+  }
+  checkKickoffs();
+}, 60000);
+setInterval(checkKickoffs, 30000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    Object.keys(SECTIONS).forEach(key => loadSection(key, true));
+    checkKickoffs();
+  }
+});
+window.addEventListener("focus", () => {
+  Object.keys(SECTIONS).forEach(key => loadSection(key, true));
+});
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

@@ -1,5 +1,5 @@
-/* ezWinner v33 — Montante, Funtikets, Basket-ball. */
-const CACHE_VERSION = "ezwinner-v33";
+/* ezWinner v34 — Montante, Funtikets, Basket-ball. */
+const CACHE_VERSION = "ezwinner-v34";
 const CRITICAL = ["./", "index.html", "manifest.webmanifest"];
 const OPTIONAL = ["logo.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fond.webp"];
 
@@ -62,5 +62,22 @@ self.addEventListener("fetch", event => {
       cache.put(request, fresh.clone());
     }
     return fresh;
+  })());
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const section = event.notification.data && event.notification.data.section;
+  const target = new URL(section ? "./#" + section : "./", self.location.href).href;
+  event.waitUntil((async () => {
+    const windows = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if (new URL(client.url).origin === self.location.origin) {
+        await client.focus();
+        if ("navigate" in client) await client.navigate(target);
+        return;
+      }
+    }
+    await clients.openWindow(target);
   })());
 });
