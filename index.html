@@ -740,6 +740,50 @@ html,body{max-width:100%;overflow-x:clip}
  .menu-item small,.display-toggle small{font-size:11px}
  .menu-item .chev{display:none}
 }
+
+/* ===== v26 : carte menu Premium, avatar + badge sans chevauchement ===== */
+.menu-item-premium .mc{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}
+.menu-item-premium b{max-width:100%}
+.menu-premium-meta{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;margin-top:7px}
+.menu-premium-meta[hidden]{display:none!important}
+.menu-item-premium .menu-avatar{flex:none;width:22px;height:22px;margin:0;vertical-align:baseline}
+.menu-item-premium .menu-badge{flex:0 1 auto;min-width:0;max-width:100%;margin:0;padding:3px 8px;font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item-premium small{margin-top:6px;max-width:100%}
+.menu-item-premium .chev{flex:none;align-self:center;margin-left:2px}
+@media(max-width:370px){.menu-premium-meta{gap:5px;margin-top:6px}.menu-item-premium .menu-avatar{width:20px;height:20px}.menu-item-premium .menu-badge{padding:2px 7px;font-size:10px}}
+
+/* ===== v26 : menu pleine largeur, grandes cartes lisibles ===== */
+html:has(.mainmenu:not([hidden])) body,html.ezwinner-exact:has(.mainmenu:not([hidden])) body{max-width:1100px}
+.mainmenu{width:calc(100% + 28px);max-width:none;margin-left:-14px;margin-top:10px;padding:14px;gap:12px;border-left:0;border-right:0;border-radius:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.menu-item,.display-toggle{min-height:132px;padding:16px 14px;gap:12px;border-radius:20px;align-items:flex-start}
+.menu-item:nth-child(1){min-height:108px}
+.menu-item .mi,.display-toggle .mi{width:54px;height:54px;font-size:25px;border-radius:17px}
+.menu-item b,.display-toggle b{font-size:17px;line-height:1.18}
+.menu-item small,.display-toggle small{font-size:13.5px;line-height:1.38;margin-top:4px}
+.menu-item .chev{font-size:22px;align-self:center}
+.display-toggle{grid-column:1/-1;min-height:92px;align-items:center}
+@media(min-width:700px){.mainmenu{grid-template-columns:repeat(3,minmax(0,1fr));padding:18px;gap:14px}.menu-item:nth-child(1){grid-column:1/-1}.display-toggle{grid-column:1/-1}}
+@media(max-width:430px){.mainmenu{width:calc(100% + 24px);margin-left:-12px;padding:12px;gap:10px}.menu-item,.display-toggle{min-height:126px;padding:15px 12px}.menu-item .mi,.display-toggle .mi{width:50px;height:50px;font-size:23px}.menu-item b,.display-toggle b{font-size:16px}.menu-item small,.display-toggle small{font-size:13px}}
+@media(max-width:370px){.mainmenu{padding:10px;gap:9px}.menu-item,.display-toggle{min-height:118px;padding:13px 10px;gap:9px}.menu-item .mi,.display-toggle .mi{width:44px;height:44px;font-size:21px;border-radius:14px}.menu-item b,.display-toggle b{font-size:15px}.menu-item small,.display-toggle small{font-size:12.5px}.menu-item .chev{display:block;font-size:18px}}
+@media(orientation:landscape) and (max-height:500px){.menu-item,.display-toggle{min-height:96px;padding:12px}.menu-item:nth-child(1){min-height:84px}}
+
+.menu-item-premium .chev{display:none}
+.menu-item-premium .mi{width:46px;height:46px;font-size:22px}
+.menu-item-premium .menu-badge{font-size:10px;padding:3px 7px}
+@media(max-width:430px){.menu-item-premium .mi{width:42px;height:42px}}
+@media(max-width:370px){.menu-item-premium .mi{width:38px;height:38px;font-size:19px}.menu-item-premium .menu-avatar{width:19px;height:19px}.menu-item-premium .menu-badge{font-size:9.5px;padding:2px 6px}}
+
+/* v26 cartes colonne : texte pleine largeur de carte */
+.menu-item{position:relative;flex-direction:column;align-items:flex-start;gap:10px;min-height:148px}
+.menu-item .mi{width:48px;height:48px;font-size:24px}
+.menu-item .mc{width:100%}
+.menu-item b,.menu-item small{overflow-wrap:normal;hyphens:none;word-break:normal}
+.menu-item .chev{position:absolute;top:14px;right:12px}
+.menu-item:nth-child(1){flex-direction:row;align-items:center;min-height:104px}
+.menu-item:nth-child(1) .mc{width:auto}
+.display-toggle{flex-direction:row;min-height:92px}
+@media(max-width:430px){.menu-item{min-height:142px;padding:14px 12px}.menu-item .mi{width:46px;height:46px}.menu-item b{font-size:16px}.menu-item small{font-size:13px}}
+@media(max-width:370px){.menu-item{min-height:136px;padding:12px 10px;gap:8px}.menu-item .mi{width:42px;height:42px;font-size:21px}.menu-item b{font-size:15px}.menu-item small{font-size:12.5px}.menu-item .chev{display:block;top:10px;right:9px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -764,7 +808,7 @@ html,body{max-width:100%;overflow-x:clip}
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité, cote juste, note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente et journal</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique</b><small>Résultats du modèle</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium<span id="menuProfileAvatar" class="menu-avatar" hidden aria-hidden="true">EZ</span><span id="menuPremiumBadge" class="menu-badge" hidden></span></b><small>Ticket exclusif et alertes</small></span><span class="chev">›</span></button>
+    <button class="menu-item menu-item-premium" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium</b><span id="menuPremiumMeta" class="menu-premium-meta" hidden><span id="menuProfileAvatar" class="menu-avatar" hidden aria-hidden="true">EZ</span><span id="menuPremiumBadge" class="menu-badge" hidden></span></span><small>Ticket exclusif et alertes</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir</b><small>Garder l’app gratuite</small></span><span class="chev">›</span></button>
     <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>App ajustée à ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
@@ -1765,6 +1809,7 @@ function ezwRenderProfile(){
     if(headerAvatar) headerAvatar.hidden=true;
     if($("headerProfileBtn")) $("headerProfileBtn").hidden=true;
     if(menuAvatar) menuAvatar.hidden=true;
+    if($("menuPremiumMeta")) $("menuPremiumMeta").hidden=true;
     return;
   }
   const days=ezwPremiumCumulDays(ezwSubscriptions);
@@ -1811,6 +1856,7 @@ function ezwRenderProfile(){
   if(headerAvatar){ headerAvatar.hidden=false; ezwSetAvatar(headerAvatar,name,ezwProfile&&ezwProfile.avatar_url); }
   if($("headerProfileBtn")) $("headerProfileBtn").hidden=false;
   if(menuAvatar){ menuAvatar.hidden=false; ezwSetAvatar(menuAvatar,name,ezwProfile&&ezwProfile.avatar_url); }
+  if($("menuPremiumMeta")) $("menuPremiumMeta").hidden=false;
 }
 function ezwRenderAccount(){
   const accountCard=$("premiumAccountCard"), form=$("premiumAuthForm"), logout=$("premiumLogout"), text=$("premiumAccountText"), hero=$("premiumHeroStatus");
