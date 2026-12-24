@@ -479,7 +479,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 @media(prefers-reduced-motion:reduce){.premium-hero,.premium-plan,.premium-card{animation:none!important;transition:none!important}}
 
 
-.premium-auth{display:grid;gap:10px}.premium-auth label{display:grid;gap:6px;color:#e9e1ca;font-size:13.5px;font-weight:800}.premium-auth input{min-height:52px;border:1px solid #403821;border-radius:14px;background:#0d0d11;color:#fff;padding:0 13px;font:inherit}.premium-auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.premium-auth-actions button,.premium-logout{min-height:52px;border-radius:14px;font:inherit;font-weight:900;cursor:pointer}.premium-auth-actions .primary{border:0;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}.premium-auth-actions .secondary,.premium-logout{border:1px solid rgba(248,220,134,.38);background:transparent;color:#fff}.premium-auth-actions button:disabled,.premium-logout:disabled{opacity:.55;cursor:not-allowed}.premium-content{display:grid;gap:10px;margin-top:12px}.premium-item{border:1px solid rgba(227,184,79,.24);border-radius:16px;padding:14px;background:rgba(255,255,255,.025)}.premium-item b{color:#fff}.premium-item small{display:block;color:var(--mute);margin-top:4px;line-height:1.45}.premium-service.unlocked{border-color:rgba(99,199,125,.55)}.premium-service.unlocked .lock{background:rgba(99,199,125,.18)}@media(max-width:430px){.premium-auth-actions{grid-template-columns:1fr}}
+.premium-account-card[hidden],.premium-auth[hidden],.premium-logout[hidden]{display:none!important}.premium-auth{display:grid;gap:10px}.premium-logout{width:100%;margin-top:14px}.premium-auth label{display:grid;gap:6px;color:#e9e1ca;font-size:13.5px;font-weight:800}.premium-auth input{min-height:52px;border:1px solid #403821;border-radius:14px;background:#0d0d11;color:#fff;padding:0 13px;font:inherit}.premium-auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.premium-auth-actions button,.premium-logout{min-height:52px;border-radius:14px;font:inherit;font-weight:900;cursor:pointer}.premium-auth-actions .primary{border:0;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005}.premium-auth-actions .secondary,.premium-logout{border:1px solid rgba(248,220,134,.38);background:transparent;color:#fff}.premium-auth-actions button:disabled,.premium-logout:disabled{opacity:.55;cursor:not-allowed}.premium-content{display:grid;gap:10px;margin-top:12px}.premium-item{border:1px solid rgba(227,184,79,.24);border-radius:16px;padding:14px;background:rgba(255,255,255,.025)}.premium-item b{color:#fff}.premium-item small{display:block;color:var(--mute);margin-top:4px;line-height:1.45}.premium-service.unlocked{border-color:rgba(99,199,125,.55)}.premium-service.unlocked .lock{background:rgba(99,199,125,.18)}@media(max-width:430px){.premium-auth-actions{grid-template-columns:1fr}}
 /* Promo Premium à l’ouverture : visuelle, courte, fermable, non bloquante */
 .premium-promo{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;padding:max(14px,env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:promoFade .25s ease both}
 .premium-promo[hidden]{display:none}
@@ -793,7 +793,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <p>Crée ton compte, paie par Natcash, envoie ton nom et la capture sur WhatsApp. Tu reçois un code à usage unique : entre-le connecté à ton compte et Premium s’active.</p>
     <span id="premiumHeroStatus" class="premium-status">Compte requis · activation manuelle</span>
   </div>
-  <div class="premium-card">
+  <div id="premiumAccountCard" class="premium-card premium-account-card" hidden>
     <h3>👤 Mon compte ezWinner</h3>
     <p id="premiumAccountText">Connecte-toi pour voir ton statut Premium. L’app gratuite reste accessible sans compte.</p>
     <form id="premiumAuthForm" class="premium-auth">
@@ -806,7 +806,6 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
         <button id="premiumSignup" class="secondary" type="button">Créer mon compte</button>
       </div>
     </form>
-    <button id="premiumLogout" class="premium-logout" type="button" hidden>Se déconnecter</button>
     <div id="premiumAuthMsg" class="premium-msg" aria-live="polite"></div>
   </div>
 
@@ -854,6 +853,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
       </div>
       <div id="profileEditMsg" class="premium-msg" aria-live="polite"></div>
     </form>
+    <button id="premiumLogout" class="premium-logout" type="button" hidden>Se déconnecter</button>
   </div>
 
 
@@ -1679,21 +1679,24 @@ function ezwRenderProfile(){
   if(menuAvatar){ menuAvatar.hidden=false; ezwSetAvatar(menuAvatar,name,ezwProfile&&ezwProfile.avatar_url); }
 }
 function ezwRenderAccount(){
-  const form=$("premiumAuthForm"), logout=$("premiumLogout"), text=$("premiumAccountText"), hero=$("premiumHeroStatus");
+  const accountCard=$("premiumAccountCard"), form=$("premiumAuthForm"), logout=$("premiumLogout"), text=$("premiumAccountText"), hero=$("premiumHeroStatus");
   if(!ezwConfigured()){
+    if(accountCard) accountCard.hidden=false;
+    if(form) form.hidden=false;
+    if(logout) logout.hidden=true;
     if(text) text.textContent="Le compte Premium n’est pas encore branché au serveur. L’app gratuite fonctionne normalement.";
     if(hero) hero.textContent="Configuration serveur en attente";
     ["premiumLogin","premiumSignup"].forEach(id=>{ const b=$(id); if(b) b.disabled=true; });
     return;
   }
   if(ezwUser){
+    if(accountCard) accountCard.hidden=true;
     if(form) form.hidden=true;
     if(logout) logout.hidden=false;
-    if(text) text.textContent="Connecté : "+(ezwUser.email||"compte ezWinner")+
-      (ezwPremiumActive ? " · Premium actif jusqu’au "+ezwFmtDate(ezwSubscription && ezwSubscription.ends_at)+"."
-                        : " · Premium pas encore actif sur ce compte.");
+    if(text) text.textContent="";
     if(hero) hero.textContent=ezwPremiumActive ? "👑 Premium actif" : "Compte connecté · Premium à activer";
   }else{
+    if(accountCard) accountCard.hidden=false;
     if(form) form.hidden=false;
     if(logout) logout.hidden=true;
     if(text) text.textContent="Connecte-toi pour voir ton statut Premium. L’app gratuite reste accessible sans compte.";
