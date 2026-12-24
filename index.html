@@ -602,6 +602,32 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
 .room-guest small{width:100%;color:var(--mute)}
 .room-refresh{width:100%;min-height:44px;margin-top:10px;border:1px solid rgba(248,220,134,.32);border-radius:13px;background:transparent;color:#fff;font:inherit;font-weight:850;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.room-live::before,.room-msg{animation:none!important}}
+/* Profil v18 : nom modifiable + photo */
+.profile-avatar,.room-avatar,.header-avatar,.menu-avatar{overflow:hidden}
+.profile-avatar img,.room-avatar img,.header-avatar img,.menu-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.header-avatar{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;margin-left:7px;vertical-align:-7px;border-radius:50%;background:radial-gradient(circle at 30% 22%,#fff3bd,#e3b84f 55%,#8a6414);color:#171006;font-size:10px;font-weight:950;border:2px solid rgba(255,243,189,.8)}
+.header-avatar[hidden],.menu-avatar[hidden]{display:none}
+.menu-avatar{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;margin-left:6px;vertical-align:-6px;border-radius:50%;background:radial-gradient(circle at 30% 22%,#fff3bd,#e3b84f 55%,#8a6414);color:#171006;font-size:9px;font-weight:950;border:2px solid rgba(255,243,189,.8)}
+.profile-edit{margin-top:16px;border-top:1px solid rgba(248,220,134,.22);padding-top:15px;display:grid;gap:11px}
+.profile-edit h4{margin:0;color:#fff;font-size:16px}
+.profile-edit label{display:grid;gap:6px;color:#e9e1ca;font-size:13.5px;font-weight:850}
+.profile-edit input[type=text]{width:100%;box-sizing:border-box;min-height:52px;border:1px solid #403821;border-radius:14px;background:#0d0d11;color:#fff;padding:12px 13px;font:inherit}
+.profile-photo-row{display:flex;gap:13px;align-items:center}
+.profile-crop{flex:none;width:104px;height:104px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 22%,#fff3bd,#e3b84f 55%,#8a6414);color:#171006;font-size:30px;font-weight:950;border:3px solid rgba(255,243,189,.9)}
+.profile-crop canvas{width:100%;height:100%;display:block}
+.profile-photo-actions{flex:1;min-width:0;display:grid;gap:8px}
+.profile-file-btn{display:grid;place-items:center;min-height:50px;border-radius:14px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font-weight:950;cursor:pointer;padding:10px;text-align:center}
+.profile-file-btn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.profile-edit small{color:var(--mute);line-height:1.45}
+.profile-crop-controls{display:grid;gap:8px}
+.profile-crop-controls[hidden]{display:none}
+.profile-crop-controls label{grid-template-columns:86px 1fr;align-items:center}
+.profile-crop-controls input[type=range]{width:100%;accent-color:var(--gold)}
+.profile-edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.profile-save-btn{min-height:52px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#151005;font:inherit;font-weight:950;cursor:pointer;padding:10px}
+.profile-remove-btn{min-height:52px;border:1px solid rgba(255,120,120,.5);border-radius:14px;background:transparent;color:#ffd7d7;font:inherit;font-weight:900;cursor:pointer;padding:10px}
+.profile-save-btn:disabled,.profile-remove-btn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:430px){.profile-edit-actions{grid-template-columns:1fr}.profile-photo-row{align-items:flex-start}}
 
 </style>
 </head>
@@ -610,7 +636,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
   <div class="appbar-row">
     <a class="brand" href="#montante" aria-label="ezWinner — accueil">
       <img class="logo" src="logo.png" alt="" onload="this.dataset.ok=1" onerror="this.remove()">
-      <span class="brand-copy"><span class="brand-name">ez<b>Winner</b><span id="headerPremiumBadge" class="header-badge" hidden aria-label="Badge Premium">✓</span></span><span class="brand-sub">Montante · Analyse · Bankroll</span></span>
+      <span class="brand-copy"><span class="brand-name">ez<b>Winner</b><span id="headerProfileAvatar" class="header-avatar" hidden aria-hidden="true">EZ</span><span id="headerPremiumBadge" class="header-badge" hidden aria-label="Badge Premium">✓</span></span><span class="brand-sub">Montante · Analyse · Bankroll</span></span>
     </a>
     <div class="app-actions">
       <button id="tkbar" type="button" aria-label="Ouvrir mon ticket">🎟️ 0</button>
@@ -625,7 +651,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <button class="menu-item" type="button" data-view="ticket"><span class="mi">🎟️</span><span class="mc"><b>Mon ticket</b><small>Probabilité combinée, cote juste et note</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="bankroll"><span class="mi">🛡️</span><span class="mc"><b>Bankroll</b><small>Mise prudente, montante et journal personnel</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="historique"><span class="mi">🧾</span><span class="mc"><b>Historique du modèle</b><small>Résultats mesurés, réussites et ratés</small></span><span class="chev">›</span></button>
-    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium<span id="menuPremiumBadge" class="menu-badge" hidden></span></b><small>Ticket exclusif, analyses, alertes et groupe privé</small></span><span class="chev">›</span></button>
+    <button class="menu-item" type="button" data-view="premium"><span class="mi">👑</span><span class="mc"><b>ezWinner Premium<span id="menuProfileAvatar" class="menu-avatar" hidden aria-hidden="true">EZ</span><span id="menuPremiumBadge" class="menu-badge" hidden></span></b><small>Ticket exclusif, analyses, alertes et groupe privé</small></span><span class="chev">›</span></button>
     <button class="menu-item" type="button" data-view="soutenir"><span class="mi">⭐</span><span class="mc"><b>Soutenir ezWinner</b><small>Garder l’application gratuite et la faire grandir</small></span><span class="chev">›</span></button>
     <label class="display-toggle" for="exactDisplay"><span class="mi">📱</span><span class="mc"><b>Plein écran exact</b><small>Verrouille l’agrandissement, l’app épouse ton téléphone</small></span><input id="exactDisplay" type="checkbox" checked></label>
   </nav>
@@ -740,7 +766,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <h3>👤 Mon compte ezWinner</h3>
     <p id="premiumAccountText">Connecte-toi pour voir ton statut Premium. L’app gratuite reste accessible sans compte.</p>
     <form id="premiumAuthForm" class="premium-auth">
-      <label>Nom<input id="premiumName" type="text" autocomplete="name" placeholder="Ton nom"></label>
+      <label>Nom affiché (optionnel)<input id="premiumName" type="text" autocomplete="nickname" maxlength="40" placeholder="Ton pseudo public"></label>
       <label>Email<input id="premiumEmail" type="email" autocomplete="email" required placeholder="ton@email.com"></label>
       <label>Mot de passe<input id="premiumPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="6 caractères minimum"></label>
       <label>WhatsApp (optionnel)<input id="premiumPhone" type="tel" autocomplete="tel" placeholder="+509 ..."></label>
@@ -758,7 +784,7 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
     <div class="profile-top">
       <div id="profileAvatar" class="profile-avatar" aria-hidden="true">EZ</div>
       <div class="profile-id">
-        <div class="profile-name"><span id="profileName">Membre ezWinner</span><span id="profileSeal" class="verified-seal member" aria-label="Badge membre">✓</span></div>
+        <div class="profile-name"><span id="profileName">Membre</span><span id="profileSeal" class="verified-seal member" aria-label="Badge membre">✓</span></div>
         <div id="profileEmail" class="profile-email"></div>
       </div>
     </div>
@@ -776,6 +802,27 @@ html.ezwinner-exact .ov{padding-left:env(safe-area-inset-left,0px);padding-right
       <div id="profileTierSilver" class="profile-tier locked"><span class="verified-seal silver">✓</span><br>Argent<small>2 mois cumulés</small></div>
       <div id="profileTierGold" class="profile-tier locked"><span class="verified-seal gold">✓</span><br>Or<small>3 mois cumulés</small></div>
     </div>
+    <form id="profileEditForm" class="profile-edit">
+      <h4>✏️ Modifier mon profil</h4>
+      <label>Nom affiché<input id="profileDisplayName" type="text" maxlength="40" autocomplete="nickname" placeholder="ezWinner"></label>
+      <div class="profile-photo-row">
+        <div id="profileCropPreview" class="profile-crop" aria-hidden="true">EZ</div>
+        <div class="profile-photo-actions">
+          <label class="profile-file-btn">📷 Choisir une photo<input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <small>JPG, PNG ou WebP, 5 Mo max. La photo est recadrée en carré et compressée avant envoi.</small>
+        </div>
+      </div>
+      <div id="profileCropControls" class="profile-crop-controls" hidden>
+        <label>Zoom<input id="profileCropZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+        <label>Horizontal<input id="profileCropX" type="range" min="-50" max="50" step="1" value="0"></label>
+        <label>Vertical<input id="profileCropY" type="range" min="-50" max="50" step="1" value="0"></label>
+      </div>
+      <div class="profile-edit-actions">
+        <button id="profileSaveBtn" class="profile-save-btn" type="submit">Enregistrer le profil</button>
+        <button id="profileRemovePhoto" class="profile-remove-btn" type="button">Retirer la photo</button>
+      </div>
+      <div id="profileEditMsg" class="premium-msg" aria-live="polite"></div>
+    </form>
   </div>
 
 
@@ -1519,11 +1566,24 @@ function ezwBadgeForDays(days,active){
     : {key:"member",label:"Membre",days:0,icon:"👤",name:"Membre ezWinner"};
 }
 function ezwProfileDisplayName(){
-  const meta=(ezwUser && ezwUser.user_metadata)||{};
-  const raw=(ezwProfile && ezwProfile.display_name)||meta.display_name||meta.name||"";
-  if(String(raw).trim()) return String(raw).trim();
-  const email=(ezwUser && ezwUser.email)||"";
-  return email ? email.split("@")[0] : "Membre ezWinner";
+  const raw=(ezwProfile && ezwProfile.display_name)||"";
+  if(String(raw).trim()) return String(raw).trim().slice(0,40);
+  return ezwIsAdmin ? "ezWinner" : "Membre";
+}
+function ezwSafeAvatarUrl(url){
+  const u=String(url||"").trim();
+  return /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/avatars\//i.test(u) ? u : "";
+}
+function ezwSetAvatar(node,name,url){
+  if(!node) return;
+  const safe=ezwSafeAvatarUrl(url);
+  node.innerHTML="";
+  if(safe){
+    const img=document.createElement("img");
+    img.src=safe; img.alt=""; img.loading="lazy"; img.decoding="async";
+    img.onerror=()=>{ node.innerHTML=""; node.textContent=ezwInitials(name); };
+    node.appendChild(img);
+  }else node.textContent=ezwInitials(name);
 }
 function ezwInitials(name){
   const parts=String(name||"EZ").trim().split(/[\s._-]+/).filter(Boolean);
@@ -1531,10 +1591,13 @@ function ezwInitials(name){
 }
 function ezwRenderProfile(){
   const card=$("premiumProfileCard"), headerBadge=$("headerPremiumBadge"), menuBadge=$("menuPremiumBadge");
+  const headerAvatar=$("headerProfileAvatar"), menuAvatar=$("menuProfileAvatar");
   if(!ezwUser){
     if(card) card.hidden=true;
     if(headerBadge) headerBadge.hidden=true;
     if(menuBadge) menuBadge.hidden=true;
+    if(headerAvatar) headerAvatar.hidden=true;
+    if(menuAvatar) menuAvatar.hidden=true;
     return;
   }
   const days=ezwPremiumCumulDays(ezwSubscriptions);
@@ -1544,9 +1607,11 @@ function ezwRenderProfile(){
   const pct=next ? Math.max(0,Math.min(100,Math.round(((days-prevDays)/(next.days-prevDays))*100))) : 100;
   const name=ezwProfileDisplayName();
   if(card) card.hidden=false;
-  if($("profileAvatar")) $("profileAvatar").textContent=ezwInitials(name);
+  ezwSetAvatar($("profileAvatar"),name,ezwProfile&&ezwProfile.avatar_url);
   if($("profileName")) $("profileName").textContent=name;
-  if($("profileEmail")) $("profileEmail").textContent=(ezwUser.email||"")+(ezwIsAdmin?" · Admin":"");
+  if($("profileEmail")) $("profileEmail").textContent=ezwIsAdmin?"Admin ezWinner":"Membre ezWinner";
+  const nameInput=$("profileDisplayName"); if(nameInput && document.activeElement!==nameInput) nameInput.value=name;
+  if(!ezwCropImage) ezwSetAvatar($("profileCropPreview"),name,ezwProfile&&ezwProfile.avatar_url);
   const seal=$("profileSeal");
   if(seal){ seal.className="verified-seal "+badge.key; seal.setAttribute("aria-label",badge.name); seal.title=badge.name; }
   const badgeEl=$("profileBadge");
@@ -1576,6 +1641,8 @@ function ezwRenderProfile(){
     headerBadge.setAttribute("aria-label",badge.name);
   }
   if(menuBadge){ menuBadge.hidden=false; menuBadge.textContent=badge.icon+" "+badge.label; }
+  if(headerAvatar){ headerAvatar.hidden=false; ezwSetAvatar(headerAvatar,name,ezwProfile&&ezwProfile.avatar_url); }
+  if(menuAvatar){ menuAvatar.hidden=false; ezwSetAvatar(menuAvatar,name,ezwProfile&&ezwProfile.avatar_url); }
 }
 function ezwRenderAccount(){
   const form=$("premiumAuthForm"), logout=$("premiumLogout"), text=$("premiumAccountText"), hero=$("premiumHeroStatus");
@@ -1663,7 +1730,12 @@ async function ezwLoadAccount(){
   try{
     ezwUser=await ezwFetch("/auth/v1/user");
     try{
-      const profiles=await ezwFetch("/rest/v1/profiles?select=role,display_name,created_at&id=eq."+encodeURIComponent(ezwUser.id)+"&limit=1");
+      let profiles;
+      try{ profiles=await ezwFetch("/rest/v1/profiles?select=role,display_name,avatar_url,created_at&id=eq."+encodeURIComponent(ezwUser.id)+"&limit=1"); }
+      catch(avatarErr){
+        if(!/avatar_url|PGRST204|schema cache/i.test(String(avatarErr.message||""))) throw avatarErr;
+        profiles=await ezwFetch("/rest/v1/profiles?select=role,display_name,created_at&id=eq."+encodeURIComponent(ezwUser.id)+"&limit=1");
+      }
       ezwProfile=(profiles && profiles[0])||null;
       ezwIsAdmin=!!(ezwProfile && ezwProfile.role==="admin");
     }catch(profileErr){ ezwIsAdmin=false; ezwProfile=null; }
@@ -1760,6 +1832,98 @@ if(premiumCodeForm) premiumCodeForm.onsubmit=async e=>{
 };
 
 
+// ===== Profil v18 : nom affiché + photo recadrée =====
+let ezwCropImage=null, ezwCropObjectUrl="";
+function ezwProfileSay(t){ const m=$("profileEditMsg"); if(m) m.textContent=t||""; }
+function ezwDrawCrop(){
+  const box=$("profileCropPreview"); if(!box||!ezwCropImage) return;
+  let canvas=box.querySelector("canvas");
+  if(!canvas){ box.innerHTML=""; canvas=document.createElement("canvas"); canvas.width=512; canvas.height=512; box.appendChild(canvas); }
+  const ctx=canvas.getContext("2d");
+  const zoom=Number(($("profileCropZoom")||{}).value||1);
+  const offX=Number(($("profileCropX")||{}).value||0)/100;
+  const offY=Number(($("profileCropY")||{}).value||0)/100;
+  const side=Math.min(ezwCropImage.naturalWidth,ezwCropImage.naturalHeight)/zoom;
+  const maxX=ezwCropImage.naturalWidth-side, maxY=ezwCropImage.naturalHeight-side;
+  const sx=Math.max(0,Math.min(maxX,maxX/2+offX*maxX));
+  const sy=Math.max(0,Math.min(maxY,maxY/2+offY*maxY));
+  ctx.clearRect(0,0,512,512);
+  ctx.drawImage(ezwCropImage,sx,sy,side,side,0,0,512,512);
+  return canvas;
+}
+const profilePhotoInput=$("profilePhotoInput");
+if(profilePhotoInput) profilePhotoInput.onchange=()=>{
+  const file=profilePhotoInput.files&&profilePhotoInput.files[0];
+  if(!file) return;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){ ezwProfileSay("Format refusé : JPG, PNG ou WebP seulement."); profilePhotoInput.value=""; return; }
+  if(file.size>5*1024*1024){ ezwProfileSay("Photo trop lourde : 5 Mo maximum."); profilePhotoInput.value=""; return; }
+  if(ezwCropObjectUrl) URL.revokeObjectURL(ezwCropObjectUrl);
+  ezwCropObjectUrl=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{ ezwCropImage=img; if($("profileCropControls")) $("profileCropControls").hidden=false; ezwDrawCrop(); ezwProfileSay("Ajuste le zoom et la position, puis Enregistrer."); };
+  img.onerror=()=>{ ezwCropImage=null; ezwProfileSay("Photo illisible, choisis-en une autre."); };
+  img.src=ezwCropObjectUrl;
+};
+["profileCropZoom","profileCropX","profileCropY"].forEach(id=>{ const n=$(id); if(n) n.addEventListener("input",ezwDrawCrop); });
+async function ezwUploadAvatar(){
+  const canvas=ezwDrawCrop(); if(!canvas) throw new Error("Choisis une photo d’abord.");
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.88));
+  const finalBlob=blob&&blob.type==="image/webp" ? blob
+    : await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.88));
+  if(!finalBlob) throw new Error("Compression de la photo impossible.");
+  if(finalBlob.size>2*1024*1024) throw new Error("Photo compressée encore trop lourde (2 Mo max).");
+  const ext=finalBlob.type==="image/webp"?"webp":"jpg";
+  const path=ezwUser.id+"/avatar-"+Date.now()+"."+ext;
+  await ezwFetch("/storage/v1/object/avatars/"+path,{
+    method:"POST",
+    headers:{"Content-Type":finalBlob.type,"x-upsert":"true","cache-control":"3600"},
+    body:finalBlob
+  });
+  return EZW_SUPABASE_URL.trim().replace(/\/$/,"")+"/storage/v1/object/public/avatars/"+path;
+}
+const profileEditForm=$("profileEditForm");
+if(profileEditForm) profileEditForm.onsubmit=async e=>{
+  e.preventDefault();
+  if(!ezwUser){ ezwProfileSay("Connecte-toi d’abord."); return; }
+  const name=($("profileDisplayName").value||"").trim().replace(/\s+/g," ").slice(0,40);
+  if(!name){ ezwProfileSay("Entre un nom affiché."); return; }
+  const btn=$("profileSaveBtn"); btn.disabled=true; ezwProfileSay("Enregistrement…");
+  try{
+    const payload={display_name:name,display_name_set:true};
+    if(ezwCropImage) payload.avatar_url=await ezwUploadAvatar();
+    const rows=await ezwFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(ezwUser.id),{
+      method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(payload)
+    });
+    if(rows&&rows[0]) ezwProfile=Object.assign({},ezwProfile||{},rows[0]);
+    else ezwProfile=Object.assign({},ezwProfile||{},payload);
+    ezwCropImage=null; if(profilePhotoInput) profilePhotoInput.value="";
+    if($("profileCropControls")) $("profileCropControls").hidden=true;
+    ezwRenderProfile(); ezwProfileSay("Profil enregistré ✓ Ton nouveau nom et ta photo apparaîtront dans le room.");
+    await ezwLoadRoom();
+  }catch(err){
+    const m=String(err.message||"");
+    ezwProfileSay(/avatar|bucket|storage|display_name_set|schema cache|PGRST/i.test(m)
+      ? "Photo pas encore activée côté serveur. Garde ta photo, réessaie très vite."
+      : (m||"Enregistrement impossible."));
+  }finally{ btn.disabled=false; }
+};
+const profileRemovePhoto=$("profileRemovePhoto");
+if(profileRemovePhoto) profileRemovePhoto.onclick=async()=>{
+  if(!ezwUser) return;
+  profileRemovePhoto.disabled=true; ezwProfileSay("Retrait de la photo…");
+  try{
+    const rows=await ezwFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(ezwUser.id),{
+      method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({avatar_url:null})
+    });
+    if(rows&&rows[0]) ezwProfile=Object.assign({},ezwProfile||{},rows[0]);
+    else if(ezwProfile) ezwProfile.avatar_url=null;
+    ezwCropImage=null; if(profilePhotoInput) profilePhotoInput.value="";
+    if($("profileCropControls")) $("profileCropControls").hidden=true;
+    ezwRenderProfile(); ezwProfileSay("Photo retirée ✓ Tes initiales reviennent.");
+  }catch(err){ ezwProfileSay(err.message||"Retrait impossible."); }
+  finally{ profileRemovePhoto.disabled=false; }
+};
+
 // ===== Room Premium (membres actifs + admin; badge calculé serveur) =====
 let ezwRoomReady=false, ezwRoomLoading=false;
 const EZW_ROOM_BADGES={
@@ -1790,7 +1954,12 @@ async function ezwLoadRoom(){
   ezwRoomSyncGuestBox();
   ezwRoomLoading=true;
   try{
-    const rows=await ezwFetch("/rest/v1/premium_room_messages?select=id,author_id,author_name,author_badge,message,pinned,created_at&order=pinned.desc,created_at.desc&limit=100");
+    let rows;
+    try{ rows=await ezwFetch("/rest/v1/premium_room_messages?select=id,author_id,author_name,author_badge,author_avatar_url,message,pinned,created_at&order=pinned.desc,created_at.desc&limit=100"); }
+    catch(avatarErr){
+      if(!/author_avatar_url|PGRST204|schema cache/i.test(String(avatarErr.message||""))) throw avatarErr;
+      rows=await ezwFetch("/rest/v1/premium_room_messages?select=id,author_id,author_name,author_badge,message,pinned,created_at&order=pinned.desc,created_at.desc&limit=100");
+    }
     ezwRoomReady=true;
     if($("roomComposer")) $("roomComposer").hidden=false;
     if($("roomRefresh")) $("roomRefresh").hidden=false;
@@ -1806,11 +1975,12 @@ async function ezwLoadRoom(){
     [...pinned,...normal].forEach(row=>{
       const badge=EZW_ROOM_BADGES[row.author_badge]||EZW_ROOM_BADGES.member;
       const wrap=el("article","room-msg"+(row.pinned?" pinned":""));
-      const avatar=el("div","room-avatar"+(row.author_badge==="admin"?" admin":""),ezwInitials(row.author_name));
+      const avatar=el("div","room-avatar"+(row.author_badge==="admin"?" admin":""));
+      ezwSetAvatar(avatar,row.author_name,row.author_avatar_url);
       avatar.setAttribute("aria-hidden","true");
       const bubble=el("div","room-bubble");
       const meta=el("div","room-meta");
-      meta.appendChild(el("span","",row.author_name||"Membre ezWinner"));
+      meta.appendChild(el("span","",row.author_name||(row.author_badge==="admin"?"ezWinner":"Membre")));
       if(row.author_badge!=="guest"){
         const seal=el("span","verified-seal "+badge.cls,"✓"); seal.title=badge.label; seal.setAttribute("aria-label","Badge "+badge.label);
         seal.style.width="18px"; seal.style.height="18px"; seal.style.fontSize="10px";
