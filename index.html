@@ -208,6 +208,49 @@ h2{color:#fff;font-size:31px;line-height:1.1;letter-spacing:-.7px;margin-top:3px
   border:1px dashed #3a3320;border-radius:16px;background:rgba(255,255,255,.02);
 }
 .warn{margin-top:26px;text-align:center;color:var(--mute);font-size:12.5px}
+
+/* Animations tickets v36 */
+.slip{position:relative;isolation:isolate;transition:border-color .25s,box-shadow .25s,transform .18s}
+.slip.win{border-color:rgba(34,197,94,.55);box-shadow:0 0 0 1px rgba(224,178,74,.22),0 16px 38px rgba(34,197,94,.16),0 14px 32px rgba(0,0,0,.55)}
+.slip.win::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px 150px at 88% -30px,rgba(247,217,126,.28),transparent 70%),linear-gradient(115deg,transparent 35%,rgba(247,217,126,.10) 50%,transparent 65%);background-size:100% 100%,240% 100%;animation:goldShine 3.8s ease-in-out infinite}
+.slip.win::after{content:"✨  ·  ✨";position:absolute;top:7px;right:112px;color:rgba(247,217,126,.85);font-size:12px;letter-spacing:8px;pointer-events:none;animation:sparkle 1.8s ease-in-out infinite}
+@keyframes goldShine{0%,100%{background-position:0 0,130% 0}50%{background-position:0 0,-30% 0}}
+@keyframes sparkle{0%,100%{opacity:.25;transform:translateY(2px) scale(.92)}50%{opacity:1;transform:translateY(-2px) scale(1.08)}}
+.etat.win{background:linear-gradient(135deg,#f7d97e,#22c55e 58%,#16a34a);box-shadow:0 0 16px rgba(34,197,94,.55),0 0 10px rgba(224,178,74,.45);animation:winBadge 1.7s ease-in-out infinite}
+@keyframes winBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.fire{display:inline-block;margin-right:3px;animation:fireDance .72s ease-in-out infinite alternate;transform-origin:50% 85%}
+@keyframes fireDance{from{transform:rotate(-7deg) scale(.96)}to{transform:rotate(7deg) scale(1.14)}}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.confetti i{position:absolute;top:-14px;width:7px;height:11px;border-radius:2px;opacity:0;animation:confettiFall 2.8s ease-in infinite}
+@keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-12px,0) rotate(0)}12%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),250px,0) rotate(620deg)}}
+.slip.wait{border-color:rgba(224,178,74,.42)}
+.etat.wait{animation:waitPulse 1.8s ease-in-out infinite}
+@keyframes waitPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,178,74,.45)}55%{box-shadow:0 0 0 7px rgba(224,178,74,0)}}
+.clock{display:inline-block;margin-right:4px;animation:clockTick 1.6s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes clockTick{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.slip.lose{filter:saturate(.58);border-color:#333;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.slip.lose .top b,.slip.lose .match strong{color:#d8d2c2}
+.etat.lose{background:#4b3434;color:#f0d7d7}
+.row{animation:rowIn .38s ease both}
+@keyframes rowIn{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:none}}
+.score{transition:transform .2s,background .2s,color .2s}
+.score.good{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.55);color:#7cf0a4;animation:scorePop .65s cubic-bezier(.2,1.6,.4,1) both}
+.score.bad{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.32);color:#f2a3a3}
+@keyframes scorePop{0%{transform:scale(.82)}55%{transform:scale(1.13)}100%{transform:scale(1)}}
+button,a{-webkit-tap-highlight-color:transparent}
+.top:active,.share-main:active,.share-download:active,.code:active,.open:active,.filters button:active,nav button:active,.collapse-all:active,.refresh:active{transform:scale(.97)}
+.share-main,.share-download,.code,.open,.filters button,nav button,.collapse-all,.refresh{transition:transform .14s,filter .14s,box-shadow .2s}
+.share-main:hover,.code:hover{filter:brightness(1.06)}
+.chev{transition:transform .28s cubic-bezier(.2,1.4,.4,1)}
+.slip.collapsed .chev{transform:rotate(-90deg)}
+.slip:not(.collapsed) .slip-body{animation:bodyIn .3s ease both}
+@keyframes bodyIn{from{opacity:.35;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .confetti{display:none}.slip.win::after{display:none}
+}
+
 @media(max-width:430px){
   body{padding-left:11px;padding-right:11px}
   h1{font-size:23px}h2{font-size:28px}
@@ -758,7 +801,11 @@ function ticketCard(t, index) {
   ].filter(Boolean).join(" · ");
   topMain.append(el("b", "", ticketTitle(t)), el("small", "", summary));
   const topEnd = el("span", "top-end");
-  topEnd.append(el("span", "etat " + t.etat, LABELS[t.etat]), el("span", "chev", "⌄"));
+  const badge = el("span", "etat " + t.etat);
+  if (t.etat === "win") badge.append(el("span", "fire", "🔥"), document.createTextNode(LABELS[t.etat]));
+  else if (t.etat === "wait") badge.append(el("span", "clock", "⏳"), document.createTextNode(LABELS[t.etat]));
+  else badge.textContent = LABELS[t.etat];
+  topEnd.append(badge, el("span", "chev", "⌄"));
   top.append(topMain, topEnd);
   top.onclick = () => {
     const nowCollapsed = !card.classList.contains("collapsed");
@@ -770,6 +817,20 @@ function ticketCard(t, index) {
     saveCollapsed();
     updateCollapseAll();
   };
+  if (t.etat === "win" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const confetti = el("span", "confetti");
+    confetti.setAttribute("aria-hidden", "true");
+    const colors = ["#f7d97e", "#22c55e", "#fff7ed", "#e0b24a", "#7cf0a4"];
+    for (let i = 0; i < 16; i++) {
+      const piece = document.createElement("i");
+      piece.style.left = (4 + (i * 61) % 92) + "%";
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = ((i * 37) % 24) / 10 + "s";
+      piece.style.setProperty("--drift", ((i % 5) - 2) * 22 + "px");
+      confetti.appendChild(piece);
+    }
+    card.appendChild(confetti);
+  }
   card.appendChild(top);
   const body = el("div", "slip-body");
   card.appendChild(body);
@@ -779,7 +840,13 @@ function ticketCard(t, index) {
     const match = el("div", "match");
     match.append(el("small", "", m[0]), el("strong", "", m[1]));
     row.append(el("span", "num", String(i + 1)), match);
-    if (m[2]) row.appendChild(el("span", "score", m[2]));
+    if (m[2]) {
+      const scoreCls = m[2].includes("🟢") ? "score good" : m[2].includes("🔴") ? "score bad" : "score";
+      const scoreEl = el("span", scoreCls, m[2]);
+      scoreEl.style.animationDelay = Math.min(i, 8) * 70 + "ms";
+      row.appendChild(scoreEl);
+    }
+    row.style.animationDelay = Math.min(i, 8) * 55 + "ms";
     body.appendChild(row);
   });
 

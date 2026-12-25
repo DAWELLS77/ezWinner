@@ -1,5 +1,5 @@
 /* ezWinner v34 — Montante, Funtikets, Basket-ball. */
-const CACHE_VERSION = "ezwinner-v35";
+const CACHE_VERSION = "ezwinner-v36";
 const CRITICAL = ["./", "index.html", "manifest.webmanifest"];
 const OPTIONAL = ["logo.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fond.webp"];
 
